@@ -17,6 +17,9 @@
   
   <!-- Supabase JS Client v2 -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- SheetJS (Exportación a Excel .xlsx) -->
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   
   <!-- Tailwind Config for Apple Design System -->
   <script>
@@ -104,6 +107,47 @@
       -webkit-overflow-scrolling: touch;
       -ms-overflow-style: none;
       scrollbar-width: none;
+    }
+
+    /* Print / PDF Styles for Rendición de Cuentas */
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        color: #0f172a !important;
+      }
+      body > *:not(#modal-rendicion) {
+        display: none !important;
+      }
+      #modal-rendicion {
+        position: static !important;
+        inset: auto !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #modal-rendicion-card {
+        box-shadow: none !important;
+        border: none !important;
+        max-width: 100% !important;
+        max-height: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+      }
+      #modal-rendicion-header,
+      #modal-rendicion-actions {
+        display: none !important;
+      }
+      #rendicion-printable-area {
+        overflow: visible !important;
+        max-height: none !important;
+        padding: 0 !important;
+      }
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
     }
   </style>
 </head>
@@ -405,6 +449,9 @@
 
               <!-- Total Quick Actions -->
               <div class="flex flex-wrap items-center gap-2.5">
+                <button id="btn-quick-rendicion" class="px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2" title="Ver, imprimir PDF o exportar a Excel la rendición de cuentas oficial">
+                  <span>📄 Rendición de Cuentas</span>
+                </button>
                 <button id="btn-quick-card-studio" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2">
                   <span>🎨 Crear Tarjeta PNG</span>
                 </button>
@@ -828,6 +875,9 @@
 
               <!-- Action buttons -->
               <div class="flex flex-wrap items-center gap-2.5">
+                <button type="button" id="btn-gastos-rendicion" class="px-3.5 py-2.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs transition-all flex items-center gap-1.5 shadow-sm" title="Abrir vista de Rendición de Cuentas y exportar a PDF o Excel">
+                  <span>📊 Exportar PDF / Excel</span>
+                </button>
                 <button type="button" id="btn-open-plantillas-gastos" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all flex items-center gap-1.5" title="Ver sugerencias habituales para la quinta">
                   <span>⚡ Plantillas Rápidas</span>
                 </button>
@@ -1144,10 +1194,15 @@
               <p class="text-xs text-slate-500 mt-0.5">Registro contable individual de transferencias y aportes por nombre del aportante</p>
             </div>
 
-            <button id="btn-add-aporte-modal" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-1.5">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-              + Cargar Aporte de Aportante
-            </button>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="btn-aportes-rendicion" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs shadow-sm transition-all flex items-center justify-center gap-1.5" title="Ver Rendición de Cuentas y exportar PDF o Excel">
+                <span>📄 Rendición / Exportar</span>
+              </button>
+              <button id="btn-add-aporte-modal" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                + Cargar Aporte de Aportante
+              </button>
+            </div>
           </div>
 
           <!-- Resumen Rápido Contable de Aportantes -->
@@ -2434,6 +2489,50 @@
   <!-- MODALS (APPLE STYLE DIALOGS)               -->
   <!-- ========================================== -->
 
+  <!-- Modal: Rendición de Cuentas Oficial & Exportación (PDF / Excel) -->
+  <div id="modal-rendicion" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm transition-all">
+    <div id="modal-rendicion-card" class="bg-white rounded-3xl max-w-4xl w-full p-6 sm:p-7 shadow-apple-float border border-slate-100 space-y-4 max-h-[92vh] flex flex-col">
+      
+      <!-- Modal Header (Hidden on Print) -->
+      <div id="modal-rendicion-header" class="flex justify-between items-center border-b border-slate-100 pb-3 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg shadow-sm">
+            📄
+          </div>
+          <div>
+            <h3 class="font-extrabold text-slate-900 text-base sm:text-lg">Rendición de Cuentas Oficial</h3>
+            <p class="text-xs text-slate-500">Resumen contable completo listo para imprimir en PDF, exportar a Excel o enviar por WhatsApp</p>
+          </div>
+        </div>
+        <button type="button" id="btn-close-modal-rendicion" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl transition-all">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <!-- Export Action Toolbar (Hidden on Print) -->
+      <div id="modal-rendicion-actions" class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200/80 shrink-0">
+        <span class="text-xs font-semibold text-slate-600 pl-1">Elegí el formato de exportación:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-rendicion-print" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
+            <span>🖨️ Imprimir / Guardar PDF</span>
+          </button>
+          <button type="button" id="btn-rendicion-excel" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
+            <span>📊 Descargar Excel (.xlsx)</span>
+          </button>
+          <button type="button" id="btn-rendicion-whatsapp" class="px-4 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 font-bold text-xs transition-all flex items-center gap-1.5">
+            <span>📲 Copiar Resumen WhatsApp</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable Area -->
+      <div id="rendicion-printable-area" class="flex-1 overflow-y-auto space-y-6 pr-1 text-xs sm:text-sm">
+        <!-- Populated dynamically by renderRendicionPreview() -->
+      </div>
+
+    </div>
+  </div>
+
     <!-- Modal: Disambiguation / Clarificación de Integrante o Familia -->
   <div id="modal-disambiguation" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-all">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-apple-float border border-slate-100 space-y-4 max-h-[85vh] flex flex-col">
@@ -2526,13 +2625,6 @@
               Cancelar
             </button>
           </div>
-        </div>
-
-        <!-- Live Sync & Clear Cache Button for iPhone -->
-        <div class="pt-2 text-center border-t border-slate-100">
-          <button type="button" id="btn-force-refresh-login" class="text-xs font-semibold text-slate-500 hover:text-blue-600 transition-all inline-flex items-center gap-1.5 p-1.5 rounded-xl hover:bg-slate-50">
-            <span>🔄</span> <span>Actualizar datos en vivo (Limpiar caché de iPhone)</span>
-          </button>
         </div>
       </form>
 
@@ -3414,11 +3506,9 @@ ON CONFLICT (id) DO NOTHING;
         if (stored) {
           const parsed = JSON.parse(stored);
           if (parsed && Array.isArray(parsed.asistentes) && Array.isArray(parsed.familias)) {
-            // Strictly preserve user gastos from Supabase/storage without injecting dummy data
             parsed.gastos = Array.isArray(parsed.gastos) ? parsed.gastos : [];
             parsed.aportes = parsed.aportes || [];
 
-            // Integrity check on aportantes: must have the 11 active grandchildren organizers
             if (!Array.isArray(parsed.aportantes) || parsed.aportantes.length < 11) {
               parsed.aportantes = ['a_4', 'a_5', 'a_6', 'a_9', 'a_15', 'a_16', 'a_17', 'a_23', 'a_28', 'a_31', 'a_32'];
             }
@@ -3472,7 +3562,6 @@ ON CONFLICT (id) DO NOTHING;
         const stored = localStorage.getItem(USER_SESSION_KEY);
         if (stored) {
           const sess = JSON.parse(stored);
-          // Validate that the session family exists in current families
           if (sess && sess.familyId) {
             const exists = (appState?.familias || []).some(f => f.id === sess.familyId);
             if (exists) return sess;
@@ -3499,7 +3588,6 @@ ON CONFLICT (id) DO NOTHING;
       }
     }
 
-    // Safe Live Sync from Supabase without clearing local data on failure
     async function forceLiveSyncAndClearCache() {
       updateSyncIndicator('syncing', 'Descargando...');
       showToast("Conectando con Supabase para descargar datos...");
@@ -3540,7 +3628,6 @@ ON CONFLICT (id) DO NOTHING;
       }, 3500);
     }
 
-    // Copy to clipboard with fallback
     function copyText(text, successMsg = "Copiado al portapapeles") {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text)
@@ -3578,7 +3665,7 @@ ON CONFLICT (id) DO NOTHING;
 
       if (status === 'syncing') {
         dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        label.textContent = "Conectando...";
+        label.textContent = message || "Conectando...";
         if (btn) btn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold text-amber-800 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 transition-all shadow-sm shrink-0";
       } else if (status === 'synced') {
         dot.className = "w-2 h-2 rounded-full bg-emerald-500";
@@ -3591,7 +3678,6 @@ ON CONFLICT (id) DO NOTHING;
       }
     }
 
-    // Auto-sync a single record (Insert or Update)
     async function autoSyncRecord(table, record, notifyError = true) {
       if (!supabaseClient) {
         updateSyncIndicator('offline', 'Memoria Local');
@@ -3619,7 +3705,6 @@ ON CONFLICT (id) DO NOTHING;
       }
     }
 
-    // Auto-sync a deletion
     async function autoSyncDelete(table, id) {
       if (!supabaseClient) return;
       updateSyncIndicator('syncing', 'Eliminando...');
@@ -3639,7 +3724,6 @@ ON CONFLICT (id) DO NOTHING;
       }
     }
 
-    // Auto-sync entire state (push all tables safely to Supabase)
     async function autoSyncAllToSupabase(silent = true) {
       const isSilent = typeof silent === 'boolean' ? silent : false;
       if (!supabaseClient) {
@@ -3693,7 +3777,6 @@ ON CONFLICT (id) DO NOTHING;
             uploaded.push(appState.aportes.length + " aportes");
           }
         }
-        // 5. Datos de la Quinta Kera Yvoty embebidos directamente en el código para no tocar la base de datos
 
         if (uploaded.length > 0 && errors.length === 0) {
           updateSyncIndicator('synced', 'Supabase En Vivo');
@@ -3719,7 +3802,13 @@ ON CONFLICT (id) DO NOTHING;
       }
     }
 
-    // Auto-fetch latest data from Supabase non-destructively
+    function withSupabaseTimeout(promise, ms = 10000, label = 'Supabase') {
+      return Promise.race([
+        promise,
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Tiempo de espera agotado (' + label + ')')), ms))
+      ]);
+    }
+
     async function syncFromSupabase(silent = false) {
       const isSilent = typeof silent === 'boolean' ? silent : false;
       if (!supabaseClient) {
@@ -3729,73 +3818,63 @@ ON CONFLICT (id) DO NOTHING;
       }
 
       updateSyncIndicator('syncing', 'Descargando...');
+      if (!isSilent) showToast("Conectando con Supabase...");
       let tablesFetched = [];
       let errors = [];
 
       try {
-        // 1. Familias
-        try {
-          const { data: fams, error: errFam } = await supabaseClient.from('familias').select('*').order('nombre');
-          if (errFam) throw errFam;
-          if (fams && fams.length > 0) {
-            appState.familias = fams;
-            tablesFetched.push(fams.length + " familias");
-          }
-        } catch (e) {
-          console.warn("Supabase familias fetch:", e);
-          errors.push("Familias: " + (e.message || e));
+        const [famRes, asisRes, gasRes, apoRes] = await Promise.all([
+          withSupabaseTimeout(supabaseClient.from('familias').select('*').order('nombre'), 10000, 'familias')
+            .catch(e => ({ data: null, error: e })),
+          withSupabaseTimeout(supabaseClient.from('asistentes').select('*').order('nombre'), 10000, 'asistentes')
+            .catch(e => ({ data: null, error: e })),
+          withSupabaseTimeout(supabaseClient.from('gastos').select('*'), 10000, 'gastos')
+            .catch(e => ({ data: null, error: e })),
+          withSupabaseTimeout(supabaseClient.from('aportes').select('*'), 10000, 'aportes')
+            .catch(e => ({ data: null, error: e }))
+        ]);
+
+        if (famRes.error) {
+          console.warn("Supabase familias fetch:", famRes.error);
+          errors.push("Familias: " + (famRes.error.message || famRes.error));
+        } else if (famRes.data && famRes.data.length > 0) {
+          appState.familias = famRes.data;
+          tablesFetched.push(famRes.data.length + " familias");
         }
 
-        // 2. Asistentes
-        try {
-          const { data: asis, error: errAsis } = await supabaseClient.from('asistentes').select('*').order('nombre');
-          if (errAsis) throw errAsis;
-          if (asis && asis.length > 0) {
-            appState.asistentes = asis;
-            const dbAportantes = asis.filter(a => a.es_aportante === true).map(a => a.id);
-            if (dbAportantes.length >= 11) {
-              appState.aportantes = dbAportantes;
-            } else if (dbAportantes.length > 0 && (!appState.aportantes || appState.aportantes.length === 0)) {
-              appState.aportantes = dbAportantes;
-            }
-            tablesFetched.push(asis.length + " personas");
+        if (asisRes.error) {
+          console.warn("Supabase asistentes fetch:", asisRes.error);
+          errors.push("Asistentes: " + (asisRes.error.message || asisRes.error));
+        } else if (asisRes.data && asisRes.data.length > 0) {
+          appState.asistentes = asisRes.data;
+          const dbAportantes = asisRes.data.filter(a => a.es_aportante === true).map(a => a.id);
+          if (dbAportantes.length >= 11) {
+            appState.aportantes = dbAportantes;
+          } else if (dbAportantes.length > 0 && (!appState.aportantes || appState.aportantes.length === 0)) {
+            appState.aportantes = dbAportantes;
           }
-        } catch (e) {
-          console.warn("Supabase asistentes fetch:", e);
-          errors.push("Asistentes: " + (e.message || e));
+          tablesFetched.push(asisRes.data.length + " personas");
         }
 
-        // 3. Gastos
-        try {
-          const { data: gas, error: errGas } = await supabaseClient.from('gastos').select('*');
-          if (errGas) throw errGas;
-          if (Array.isArray(gas)) {
-            appState.gastos = gas;
-            tablesFetched.push(gas.length + " gastos");
-          }
-        } catch (e) {
-          console.warn("Supabase gastos fetch:", e);
-          errors.push("Gastos: " + (e.message || e));
+        if (gasRes.error) {
+          console.warn("Supabase gastos fetch:", gasRes.error);
+          errors.push("Gastos: " + (gasRes.error.message || gasRes.error));
+        } else if (Array.isArray(gasRes.data)) {
+          appState.gastos = gasRes.data;
+          tablesFetched.push(gasRes.data.length + " gastos");
         }
 
-        // 4. Aportes
-        try {
-          const { data: apo, error: errApo } = await supabaseClient.from('aportes').select('*');
-          if (errApo) throw errApo;
-          if (Array.isArray(apo)) {
-            appState.aportes = apo;
-            tablesFetched.push(apo.length + " aportes");
-          }
-        } catch (e) {
-          console.warn("Supabase aportes fetch:", e);
-          errors.push("Aportes: " + (e.message || e));
+        if (apoRes.error) {
+          console.warn("Supabase aportes fetch:", apoRes.error);
+          errors.push("Aportes: " + (apoRes.error.message || apoRes.error));
+        } else if (Array.isArray(apoRes.data)) {
+          appState.aportes = apoRes.data;
+          tablesFetched.push(apoRes.data.length + " aportes");
         }
-
-        // 5. Datos de la Quinta Kera Yvoty integrados directamente en código (sin tocar Supabase)
 
         if (tablesFetched.length > 0) {
           saveLocalState();
-          renderAll();
+          try { renderAll(); } catch (renderErr) { console.warn("renderAll notice:", renderErr); }
           updateSyncIndicator('synced', 'Supabase En Vivo');
           if (!isSilent) {
             showToast("✅ Sincronizado desde Supabase (" + tablesFetched.join(", ") + ")");
@@ -3816,7 +3895,6 @@ ON CONFLICT (id) DO NOTHING;
           }
           return false;
         } else {
-          // Empty DB in Supabase: keep local data, don't wipe!
           updateSyncIndicator('synced', 'Supabase Conectado');
           if (!isSilent) {
             showToast("Supabase conectado (tablas vacías). Se mantienen tus datos locales.");
@@ -3843,9 +3921,8 @@ ON CONFLICT (id) DO NOTHING;
     function getFamilyCuota(fam) {
       if (!fam) return 0;
       const assigned = Number(fam.cuota_asignada || 0);
-      if (assigned > 0) return assigned; // Valor cargado en tabla familias de Supabase
+      if (assigned > 0) return assigned;
 
-      // Si no tiene cuota asignada por familia, pero hay gastos reales divididos:
       const famAportantes = (appState.asistentes || []).filter(a => a.familia_id === fam.id && (appState.aportantes || []).includes(a.id));
       const totals = calculateTotals();
       if (famAportantes.length > 0 && totals.cuotaPorAportante > 0) {
@@ -3857,7 +3934,7 @@ ON CONFLICT (id) DO NOTHING;
     function getPersonCuota(person) {
       if (!person) return 0;
       const isAp = (appState.aportantes || []).includes(person.id);
-      if (!isAp) return 0; // Invitado de honor = Gs. 0
+      if (!isAp) return 0;
 
       const fam = (appState.familias || []).find(f => f.id === person.familia_id);
       if (fam && Number(fam.cuota_asignada || 0) > 0) {
@@ -3893,13 +3970,11 @@ ON CONFLICT (id) DO NOTHING;
         }
       });
 
-      // Suma de cuotas asignadas en la tabla de familias de Supabase
       let totalCuotasAsignadasFamilias = 0;
       (appState.familias || []).forEach(f => {
         totalCuotasAsignadasFamilias += Number(f.cuota_asignada || 0);
       });
 
-      // Si no hay gastos cargados en la tabla gastos de Supabase, pero sí cuotas en familias:
       if (totalGastoPresupuestado === 0 && totalCuotasAsignadasFamilias > 0) {
         totalGastoPresupuestado = totalCuotasAsignadasFamilias;
       }
@@ -3907,14 +3982,12 @@ ON CONFLICT (id) DO NOTHING;
       const saldoGastoPendiente = Math.max(0, totalGastoPresupuestado - totalGastoAbonado);
       const pctEjecucionGastos = totalGastoPresupuestado > 0 ? Math.min(100, Math.round((totalGastoAbonado / totalGastoPresupuestado) * 100)) : 100;
 
-      // Asegurar que la lista de aportantes esté definida
       if (!Array.isArray(appState.aportantes)) {
         appState.aportantes = ['a_4', 'a_5', 'a_6', 'a_9', 'a_15', 'a_16', 'a_17', 'a_23', 'a_28', 'a_31', 'a_32'];
       }
       const aportantesList = appState.aportantes;
       const aportantesCount = aportantesList.length;
 
-      // Cuota proporcional por aportante (solo si hay gastos reales en Supabase)
       const cuotaPorAportante = (aportantesCount > 0 && totalGastoPresupuestado > 0) 
         ? Math.ceil(totalGastoPresupuestado / aportantesCount) 
         : 0;
@@ -3931,7 +4004,6 @@ ON CONFLICT (id) DO NOTHING;
         if (a.persona_id) {
           aportesPorPersona[a.persona_id] = (aportesPorPersona[a.persona_id] || 0) + m;
         } else if (a.familia_id) {
-          // Fallback si el aporte fue guardado a nivel familia sin persona_id
           const famAps = aportantesList.filter(pid => {
             const p = (appState.asistentes || []).find(x => x.id === pid);
             return p && p.familia_id === a.familia_id;
@@ -3959,7 +4031,6 @@ ON CONFLICT (id) DO NOTHING;
       let enPredioCriaturas = 0;
       const presenciaPorFamilia = {};
 
-      // Control de confirmaciones de asistencia
       let confirmadosCount = 0;
       let confirmadosAdultos = 0;
       let confirmadosCriaturas = 0;
@@ -4006,7 +4077,6 @@ ON CONFLICT (id) DO NOTHING;
       });
       const totalPersonas = (appState.asistentes || []).length;
 
-      // Estado de aportes de los nietos aportantes basado en cuotas reales de Supabase
       let aportantesAlDia = 0;
       let aportantesConSaldo = 0;
       let aportantesSuperavit = 0;
@@ -4086,7 +4156,6 @@ ON CONFLICT (id) DO NOTHING;
     // 6. UI RENDER FUNCTIONS
     // ========================================================
 
-    // Render Dashboard KPIs & Summaries
     function renderDashboard() {
       const totals = calculateTotals();
 
@@ -4181,7 +4250,6 @@ ON CONFLICT (id) DO NOTHING;
 
       }
 
-      // SVG Donut Chart for Budget
       const donutSvg = document.getElementById('svg-budget-donut');
       if (donutSvg) {
         const donutTotal = document.getElementById('donut-total-text');
@@ -4189,7 +4257,6 @@ ON CONFLICT (id) DO NOTHING;
         if (totals.totalGastoPresupuestado === 0) {
           donutSvg.innerHTML = '<circle cx="50" cy="50" r="38" fill="transparent" stroke="#10b981" stroke-width="12"></circle>';
         } else {
-
         const radius = 38;
         const circumference = 2 * Math.PI * radius;
         let cumulativeAngle = 0;
@@ -4210,7 +4277,6 @@ ON CONFLICT (id) DO NOTHING;
         }
       }
 
-      // Demographic Segmented Bar & Cards
       const demoBar = document.getElementById('demographic-segmented-bar');
       const demoCards = document.getElementById('demographic-stat-cards');
       if (demoBar && demoCards && totals.totalPersonas > 0) {
@@ -4249,7 +4315,6 @@ ON CONFLICT (id) DO NOTHING;
         `;
       }
 
-      // Family Visual Heatmap Matrix Grid
       const matrixGrid = document.getElementById('family-matrix-grid');
       if (matrixGrid) {
         matrixGrid.innerHTML = appState.familias.map(f => {
@@ -4315,8 +4380,6 @@ ON CONFLICT (id) DO NOTHING;
       }
     }
 
-    // Render Familias & Asistentes List
-    
     // ========================================================
     // 6B. RENDER ENTRADAS Y SALIDAS (REGISTRO GRÁFICO)
     // ========================================================
@@ -4328,7 +4391,6 @@ ON CONFLICT (id) DO NOTHING;
       currentFlujoSearchTerm = searchTerm;
       const totals = calculateTotals();
 
-      // 1. Update navigation badge
       const navBadge = document.getElementById('badge-en-quinta-nav');
       if (navBadge) {
         navBadge.textContent = `${totals.enPredio}/${totals.totalPersonas}`;
@@ -4337,18 +4399,16 @@ ON CONFLICT (id) DO NOTHING;
           : "px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600";
       }
 
-      // 2. Update Radial Progress Gauge
       const radialCircle = document.getElementById('flujo-radial-circle');
       const radialPct = document.getElementById('flujo-radial-pct');
       if (radialCircle && radialPct) {
-        const circ = 2 * Math.PI * 40; // 251.32
+        const circ = 2 * Math.PI * 40;
         const pct = totals.totalPersonas > 0 ? Math.round((totals.enPredio / totals.totalPersonas) * 100) : 0;
         radialPct.textContent = `${pct}%`;
         const offset = circ * (1 - (pct / 100));
         radialCircle.style.strokeDashoffset = offset;
       }
 
-      // 3. Update Status KPI Cards
       const statPresentes = document.getElementById('stat-flujo-presentes');
       if (statPresentes) statPresentes.textContent = totals.enPredio;
       const statPresentesAd = document.getElementById('stat-flujo-presentes-ad');
@@ -4362,7 +4422,6 @@ ON CONFLICT (id) DO NOTHING;
       const statSalieron = document.getElementById('stat-flujo-salieron');
       if (statSalieron) statSalieron.textContent = totals.salieron;
 
-      // Update Filter Button Badges
       const btnTodos = document.getElementById('btn-flujo-filter-todos');
       if (btnTodos) btnTodos.textContent = `Todos (${totals.totalPersonas})`;
       const btnPredio = document.getElementById('btn-flujo-filter-predio');
@@ -4372,7 +4431,6 @@ ON CONFLICT (id) DO NOTHING;
       const btnSal = document.getElementById('btn-flujo-filter-salieron');
       if (btnSal) btnSal.textContent = `⚪ Salieron (${totals.salieron})`;
 
-      // 4. Render Timeline Distribution Bars
       const timelineContainer = document.getElementById('flujo-timeline-bars');
       if (timelineContainer) {
         const milestones = [
@@ -4405,7 +4463,6 @@ ON CONFLICT (id) DO NOTHING;
         }).join('');
       }
 
-      // 5. Render Grouped Family Attendees Flow List
       const listContainer = document.getElementById('flujo-familias-list');
       if (listContainer) {
         const term = normalizeStr(searchTerm);
@@ -4521,7 +4578,6 @@ ON CONFLICT (id) DO NOTHING;
           `;
         }).join('');
 
-        // Wire Action Listeners
         listContainer.querySelectorAll('.btn-marcar-entrada').forEach(btn => {
           btn.addEventListener('click', () => {
             const pid = btn.getAttribute('data-person-id');
@@ -4534,8 +4590,8 @@ ON CONFLICT (id) DO NOTHING;
               if (typeof autoSyncRecord === 'function') autoSyncRecord('asistentes', target);
               renderFlujo();
               renderDashboard();
-      renderEventVenueDetails();
-      renderGuestGastos();
+              renderEventVenueDetails();
+              renderGuestGastos();
               showToast(`Entrada registrada para ${target.nombre} (${nowTime})`);
             }
           });
@@ -4598,7 +4654,7 @@ ON CONFLICT (id) DO NOTHING;
       }
     }
 
-let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
+    let currentFamiliasViewMode = 'familias';
 
     const ROLE_ICONS = {
       'Coordinador General': '👑',
@@ -4726,12 +4782,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const totals = calculateTotals();
       const term = searchTerm.toLowerCase().trim();
 
-      // Count assigned roles
       const rolesWithAssigned = appState.asistentes.filter(a => a.rol && a.rol !== 'Participante').length;
       const badgeRoles = document.getElementById('badge-roles-count');
       if (badgeRoles) badgeRoles.textContent = rolesWithAssigned;
 
-      // Also refresh the roles board
       renderRolesBoard(searchTerm);
 
       const filteredFamilias = appState.familias.filter(f => {
@@ -4883,8 +4937,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       });
     }
 
-    // Render Gastos Table
-    // Preset Templates for Quick Quinta Expenses
     const PLANTILLAS_GASTOS_PRESET = [
       { desc: "Alquiler Quinta (Predio, Pileta & Quincho)", cat: "1 de Enero", cant: 1, costo: 1200000, obs: "Acceso exclusivo 24hs 1 de enero" },
       { desc: "Carne Vacuna para Asado (Costilla & Vacío)", cat: "Comida", cant: 25, costo: 1100000, obs: "Cálculo para 55 personas (~1/2 kg por adulto)" },
@@ -4911,7 +4963,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const term = normalizeStr(searchTerm);
       const tbody = document.getElementById('gastos-table-body');
 
-      // 1. Update KPI Header Cards
       const kpiTotal = document.getElementById('kpi-gasto-header-total');
       if (kpiTotal) kpiTotal.textContent = formatGs(totals.totalGastoPresupuestado);
       const kpiTotalSub = document.getElementById('kpi-gasto-header-total-sub');
@@ -4940,7 +4991,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
           : 'Sin aportantes designados';
       }
 
-      // 2. Update Navigation Badge
       const badgeNav = document.getElementById('badge-gastos-nav');
       if (badgeNav) {
         badgeNav.textContent = totals.totalGastosCount;
@@ -4949,7 +4999,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
           : 'px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800';
       }
 
-      // 3. Update Progress Bar
       const barPagado = document.getElementById('bar-gastos-pagado');
       const barPendiente = document.getElementById('bar-gastos-pendiente');
       const barPct = document.getElementById('bar-gastos-pct');
@@ -4960,7 +5009,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         barPct.textContent = `${pct}% pagado (${formatGs(totals.totalGastoAbonado)})`;
       }
 
-      // 4. Update Filter Badges
       const countTodos = document.getElementById('count-gastos-todos');
       if (countTodos) countTodos.textContent = totals.totalGastosCount;
       const countPendientes = document.getElementById('count-gastos-pendientes');
@@ -4970,13 +5018,11 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const countSinPago = document.getElementById('count-gastos-sin-pago');
       if (countSinPago) countSinPago.textContent = totals.gastosSinPagoCount;
 
-      // 5. Filter List
       const filtered = (appState.gastos || []).filter(g => {
         const costo = Number(g.costo_total || 0);
         const abonado = Number(g.total_abonado || 0);
         const saldo = Math.max(0, costo - abonado);
 
-        // Search filter
         if (term) {
           const matchDesc = normalizeStr(g.descripcion).includes(term);
           const matchCat = normalizeStr(g.categoria).includes(term);
@@ -4984,12 +5030,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
           if (!matchDesc && !matchCat && !matchObs) return false;
         }
 
-        // Category filter
         if (filterCategory !== 'Todos' && g.categoria !== filterCategory) {
           return false;
         }
 
-        // Status filter
         if (filterStatus === 'pendientes') {
           return saldo > 0;
         } else if (filterStatus === 'pagados') {
@@ -5001,7 +5045,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         return true;
       });
 
-      // 6. Calculate Filtered Totales for TFoot
       let filterCosto = 0;
       let filterAbonado = 0;
       let filterSaldo = 0;
@@ -5021,7 +5064,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const tfootSaldo = document.getElementById('tfoot-gasto-saldo');
       if (tfootSaldo) tfootSaldo.textContent = formatGs(filterSaldo);
 
-      // 7. Render Table Rows or Empty State
       if (!tbody) return;
 
       if (filtered.length === 0) {
@@ -5136,7 +5178,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         `;
       }).join('');
 
-      // Wire Row Buttons
       tbody.querySelectorAll('.btn-pago-rapido-row').forEach(btn => {
         btn.addEventListener('click', () => {
           openPagoRapidoModal(btn.getAttribute('data-gasto-id'));
@@ -5156,7 +5197,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       });
     }
 
-    // Render Contabilidad de Aportantes Table & KPIs
     function renderAportes() {
       const tbody = document.getElementById('aportes-table-body');
       const famMap = {};
@@ -5165,7 +5205,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       appState.asistentes.forEach(a => asisMap[a.id] = a.nombre);
       const totals = calculateTotals();
 
-      // Update Tab 4 KPI cards
       const kpiTotal = document.getElementById('tab-aportes-kpi-total');
       if (kpiTotal) kpiTotal.textContent = formatGs(totals.totalAportado);
       const kpiCuota = document.getElementById('tab-aportes-kpi-cuota');
@@ -5202,7 +5241,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         const famName = famMap[a.familia_id] || 'Familia';
         let personName = a.persona_id ? asisMap[a.persona_id] : null;
         if (!personName && a.familia_id) {
-          // Fallback resolution if an old record had only family
           const famAps = (appState.aportantes || []).filter(pid => {
             const p = (appState.asistentes || []).find(x => x.id === pid);
             return p && p.familia_id === a.familia_id;
@@ -5245,7 +5283,406 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       });
     }
 
-    // Populate Family Selectors in Modals
+    // ========================================================
+    // 6I. RENDICIÓN DE CUENTAS Y EXPORTACIÓN (PDF / EXCEL / WA)
+    // ========================================================
+    function buildRendicionData() {
+      const totals = calculateTotals();
+      const famMap = {};
+      (appState.familias || []).forEach(f => famMap[f.id] = f.nombre);
+      const asisMap = {};
+      (appState.asistentes || []).forEach(a => asisMap[a.id] = a);
+
+      const aportantesDetalle = (appState.aportantes || []).map((pid, idx) => {
+        const p = asisMap[pid];
+        if (!p) return null;
+        const cuota = getPersonCuota(p);
+        const aportado = totals.aportesPorPersona[pid] || 0;
+        const saldo = Math.max(0, cuota - aportado);
+        const aFavor = aportado > cuota && cuota > 0 ? aportado - cuota : 0;
+        let estado = 'Pendiente';
+        if (cuota === 0) {
+          estado = aportado > 0 ? 'Aportado' : 'Sin cuota';
+        } else if (saldo <= 0) {
+          estado = aFavor > 500 ? `Al Día (+${formatGs(aFavor)})` : 'Al Día ✓';
+        } else if (aportado > 0) {
+          estado = 'Parcial';
+        }
+        return {
+          num: idx + 1,
+          id: pid,
+          nombre: p.nombre,
+          familia: famMap[p.familia_id] || 'Sin familia',
+          cuota,
+          aportado,
+          saldo,
+          estado
+        };
+      }).filter(Boolean);
+
+      const aportesDetalle = (appState.aportes || []).map(a => {
+        let personName = a.persona_id && asisMap[a.persona_id] ? asisMap[a.persona_id].nombre : null;
+        if (!personName && a.familia_id) {
+          const famAps = (appState.aportantes || []).filter(pid => asisMap[pid] && asisMap[pid].familia_id === a.familia_id);
+          if (famAps.length > 0) personName = asisMap[famAps[0]].nombre;
+        }
+        return {
+          fecha: a.fecha || 'Reciente',
+          aportante: personName || 'Aportante',
+          familia: famMap[a.familia_id] || 'Familia',
+          monto: Number(a.monto || 0),
+          metodo: a.metodo || 'Transferencia Bancaria',
+          nota: a.nota || '—'
+        };
+      });
+
+      const gastosDetalle = (appState.gastos || []).map(g => {
+        const costo = Number(g.costo_total || 0);
+        const abonado = Number(g.total_abonado || 0);
+        const saldo = Math.max(0, costo - abonado);
+        const estado = saldo <= 0 && costo > 0 ? 'Pagado 100%' : (abonado > 0 ? 'Seña / Parcial' : 'Presupuestado');
+        return {
+          descripcion: g.descripcion,
+          categoria: g.categoria || 'General',
+          cantidad: Number(g.cantidad || 1),
+          costo,
+          abonado,
+          saldo,
+          estado,
+          observaciones: g.observaciones || ''
+        };
+      });
+
+      const confirmadosDetalle = (appState.asistentes || []).map(a => ({
+        nombre: a.nombre,
+        familia: famMap[a.familia_id] || 'Familia',
+        categoria: a.categoria || 'Adulto',
+        rol: a.rol || 'Participante',
+        tareas: a.tareas || '',
+        confirmado: a.confirmado === true ? 'Confirmado' : 'Pendiente',
+        estadoQuinta: a.estado_flujo === 'en_predio' ? 'En Quinta' : (a.estado_flujo === 'retirado' ? 'Retirado' : 'Por llegar')
+      }));
+
+      return { totals, aportantesDetalle, aportesDetalle, gastosDetalle, confirmadosDetalle };
+    }
+
+    function renderRendicionPreview() {
+      const container = document.getElementById('rendicion-printable-area');
+      if (!container) return;
+
+      const { totals, aportantesDetalle, aportesDetalle, gastosDetalle, confirmadosDetalle } = buildRendicionData();
+      const fechaEmision = new Date().toLocaleDateString('es-PY', { day: '2-digit', month: 'long', year: 'numeric' });
+      const ev = appState.evento || {};
+
+      container.innerHTML = `
+        <!-- Membrete Oficial del Reporte -->
+        <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700 block">Rendición Oficial de Cuentas & Logística</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">${ev.nombre || 'Encuentro de Primos, Tíos y Agasajo a la Abuela'}</h2>
+            <p class="text-xs text-slate-600 mt-0.5">${ev.fecha || '1 de Enero de 2027'} • ${ev.lugar || 'Quinta Kera Yvoty'} (${ev.direccion || 'Ciudad del Este'})</p>
+          </div>
+          <div class="text-left sm:text-right text-xs text-slate-600">
+            <span class="block font-bold text-slate-900">Coordinador: Jorge Armando Ramírez Paiva</span>
+            <span class="block">Emitido el: ${fechaEmision}</span>
+          </div>
+        </div>
+
+        <!-- 1. Resumen Financiero Ejecutivo -->
+        <div class="print-break-inside-avoid space-y-2.5">
+          <h4 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-slate-900 text-white text-[11px] flex items-center justify-center">1</span>
+            Balance Financiero General
+          </h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+              <span class="text-[10px] font-bold text-slate-500 uppercase block">Presupuesto Total</span>
+              <span class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5 block">${formatGs(totals.totalGastoPresupuestado)}</span>
+              <span class="text-[10px] text-slate-500">${totals.totalGastosCount} ítems presupuestados</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+              <span class="text-[10px] font-bold text-emerald-800 uppercase block">Total Recaudado</span>
+              <span class="text-base sm:text-lg font-extrabold text-emerald-700 mt-0.5 block">${formatGs(totals.totalAportado)}</span>
+              <span class="text-[10px] text-emerald-700">${aportesDetalle.length} aportes recibidos</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200">
+              <span class="text-[10px] font-bold text-blue-800 uppercase block">Pagado a Proveedores</span>
+              <span class="text-base sm:text-lg font-extrabold text-blue-700 mt-0.5 block">${formatGs(totals.totalGastoAbonado)}</span>
+              <span class="text-[10px] text-blue-700">Saldo a pagar: ${formatGs(totals.saldoGastoPendiente)}</span>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-purple-50/70 border border-purple-200">
+              <span class="text-[10px] font-bold text-purple-800 uppercase block">${totals.saldoCajaDisponible >= 0 ? 'Saldo en Caja' : 'Anticipo a Recuperar'}</span>
+              <span class="text-base sm:text-lg font-extrabold ${totals.saldoCajaDisponible >= 0 ? 'text-emerald-700' : 'text-amber-700'} mt-0.5 block">${formatGs(Math.abs(totals.saldoCajaDisponible))}</span>
+              <span class="text-[10px] text-purple-700">Cuota: ${formatGs(totals.cuotaPorAportante)} / nieto</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Estado de Cuenta por Aportante (Nietos) -->
+        <div class="print-break-inside-avoid space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2">
+              <span class="w-5 h-5 rounded-md bg-purple-700 text-white text-[11px] flex items-center justify-center">2</span>
+              Estado de Aportantes (${totals.aportantesAlDia} al día de ${totals.aportantesCount})
+            </h4>
+            <span class="text-xs font-bold text-purple-700">Cuota base: ${formatGs(totals.cuotaPorAportante)}</span>
+          </div>
+          <div class="border border-slate-200 rounded-2xl overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-slate-100 text-slate-600 font-bold uppercase text-[10px]">
+                <tr>
+                  <th class="px-3 py-2">#</th>
+                  <th class="px-3 py-2">Nombre del Aportante</th>
+                  <th class="px-3 py-2">Familia</th>
+                  <th class="px-3 py-2 text-right">Cuota</th>
+                  <th class="px-3 py-2 text-right">Aportado</th>
+                  <th class="px-3 py-2 text-right">Saldo</th>
+                  <th class="px-3 py-2 text-center">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${aportantesDetalle.map(r => `
+                  <tr>
+                    <td class="px-3 py-2 text-slate-400 font-semibold">${r.num}</td>
+                    <td class="px-3 py-2 font-bold text-slate-900">${r.nombre}</td>
+                    <td class="px-3 py-2 text-slate-600">Fam. ${r.familia}</td>
+                    <td class="px-3 py-2 text-right font-medium text-slate-700">${formatGs(r.cuota)}</td>
+                    <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatGs(r.aportado)}</td>
+                    <td class="px-3 py-2 text-right font-bold ${r.saldo > 0 ? 'text-rose-600' : 'text-slate-400'}">${r.saldo > 0 ? formatGs(r.saldo) : 'Gs. 0'}</td>
+                    <td class="px-3 py-2 text-center font-bold ${r.saldo <= 0 ? 'text-emerald-700' : 'text-amber-700'}">${r.estado}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. Detalle de Aportes Recibidos -->
+        <div class="print-break-inside-avoid space-y-2.5">
+          <h4 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-emerald-600 text-white text-[11px] flex items-center justify-center">3</span>
+            Registro Detallado de Ingresos (${aportesDetalle.length})
+          </h4>
+          ${aportesDetalle.length === 0 ? `
+            <p class="text-xs text-slate-500 italic p-3 bg-slate-50 rounded-xl border border-slate-200">Aún no se registraron aportes en caja.</p>
+          ` : `
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 font-bold uppercase text-[10px]">
+                  <tr>
+                    <th class="px-3 py-2">Fecha</th>
+                    <th class="px-3 py-2">Aportante</th>
+                    <th class="px-3 py-2">Familia</th>
+                    <th class="px-3 py-2">Método</th>
+                    <th class="px-3 py-2">Nota / Comprobante</th>
+                    <th class="px-3 py-2 text-right">Monto</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${aportesDetalle.map(a => `
+                    <tr>
+                      <td class="px-3 py-2 text-slate-500 whitespace-nowrap">${a.fecha}</td>
+                      <td class="px-3 py-2 font-bold text-slate-900">${a.aportante}</td>
+                      <td class="px-3 py-2 text-slate-600">Fam. ${a.familia}</td>
+                      <td class="px-3 py-2 text-slate-600">${a.metodo}</td>
+                      <td class="px-3 py-2 text-slate-500">${a.nota}</td>
+                      <td class="px-3 py-2 text-right font-extrabold text-emerald-700">${formatGs(a.monto)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+
+        <!-- 4. Presupuesto y Gastos -->
+        <div class="print-break-inside-avoid space-y-2.5">
+          <h4 class="font-extrabold text-slate-900 text-sm uppercase tracking-wider flex items-center gap-2">
+            <span class="w-5 h-5 rounded-md bg-blue-600 text-white text-[11px] flex items-center justify-center">4</span>
+            Detalle de Presupuesto y Gastos (${gastosDetalle.length})
+          </h4>
+          ${gastosDetalle.length === 0 ? `
+            <p class="text-xs text-slate-500 italic p-3 bg-slate-50 rounded-xl border border-slate-200">No hay gastos cargados en el presupuesto aún.</p>
+          ` : `
+            <div class="border border-slate-200 rounded-2xl overflow-hidden">
+              <table class="w-full text-left text-xs">
+                <thead class="bg-slate-100 text-slate-600 font-bold uppercase text-[10px]">
+                  <tr>
+                    <th class="px-3 py-2">Ítem / Descripción</th>
+                    <th class="px-3 py-2">Categoría</th>
+                    <th class="px-3 py-2 text-right">Presupuestado</th>
+                    <th class="px-3 py-2 text-right">Pagado</th>
+                    <th class="px-3 py-2 text-right">Saldo</th>
+                    <th class="px-3 py-2 text-center">Estado</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  ${gastosDetalle.map(g => `
+                    <tr>
+                      <td class="px-3 py-2 font-bold text-slate-900">${g.descripcion}${g.observaciones ? ` <span class="block text-[10px] font-normal text-slate-500">${g.observaciones}</span>` : ''}</td>
+                      <td class="px-3 py-2 text-slate-600">${g.categoria}</td>
+                      <td class="px-3 py-2 text-right font-bold text-slate-900">${formatGs(g.costo)}</td>
+                      <td class="px-3 py-2 text-right font-bold text-emerald-700">${formatGs(g.abonado)}</td>
+                      <td class="px-3 py-2 text-right font-bold ${g.saldo > 0 ? 'text-rose-600' : 'text-slate-400'}">${formatGs(g.saldo)}</td>
+                      <td class="px-3 py-2 text-center font-semibold text-slate-700">${g.estado}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+
+        <!-- 5. Resumen de Asistencia -->
+        <div class="print-break-inside-avoid p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-extrabold text-slate-900 block">Asistencia Total Registrada: ${totals.totalPersonas} personas (${totals.adultos} adultos, ${totals.criaturas} niños, ${totals.bebes} bebés)</span>
+            <span class="text-slate-600">Confirmados hasta el momento: <strong>${totals.confirmadosCount}</strong> • Pendientes por confirmar: <strong>${totals.pendientesConfirmacionCount}</strong></span>
+          </div>
+          <span class="text-[11px] text-slate-500 font-semibold">Generado desde Encuentro Familiar 2027</span>
+        </div>
+      `;
+    }
+
+    function openRendicionModal() {
+      if (currentUserSession && currentUserSession.role !== 'admin') {
+        showToast("Solo el administrador puede emitir la rendición de cuentas oficial", true);
+        return;
+      }
+      renderRendicionPreview();
+      document.getElementById('modal-rendicion')?.classList.remove('hidden');
+    }
+
+    function exportRendicionExcel() {
+      const { totals, aportantesDetalle, aportesDetalle, gastosDetalle, confirmadosDetalle } = buildRendicionData();
+      const fechaHoy = new Date().toISOString().split('T')[0];
+
+      if (window.XLSX && window.XLSX.utils) {
+        try {
+          const wb = window.XLSX.utils.book_new();
+
+          // Sheet 1: Resumen General
+          const resumenRows = [
+            ["RENDICIÓN DE CUENTAS OFICIAL - ENCUENTRO FAMILIAR 2027"],
+            ["Evento", appState.evento?.nombre || "Encuentro de Primos, Tíos y Agasajo a la Abuela"],
+            ["Lugar", `${appState.evento?.lugar || 'Quinta Kera Yvoty'} (${appState.evento?.direccion || 'Ciudad del Este'})`],
+            ["Fecha del Evento", appState.evento?.fecha || "1 de Enero de 2027"],
+            ["Coordinador", "Jorge Armando Ramírez Paiva"],
+            ["Fecha de Exportación", fechaHoy],
+            [],
+            ["CONCEPTO", "VALOR (Gs.) / CANTIDAD"],
+            ["Presupuesto Total", totals.totalGastoPresupuestado],
+            ["Total Pagado a Proveedores", totals.totalGastoAbonado],
+            ["Saldo Pendiente a Proveedores", totals.saldoGastoPendiente],
+            ["Total Recaudado de Aportantes", totals.totalAportado],
+            [totals.saldoCajaDisponible >= 0 ? "Saldo en Caja (Superávit)" : "Anticipo a Recuperar", Math.abs(totals.saldoCajaDisponible)],
+            ["Cantidad de Nietos Aportantes", totals.aportantesCount],
+            ["Cuota Individual por Aportante", totals.cuotaPorAportante],
+            ["Aportantes al Día", totals.aportantesAlDia],
+            ["Aportantes con Saldo Pendiente", totals.aportantesConSaldo],
+            ["Total Asistentes Registrados", totals.totalPersonas],
+            ["Asistentes Confirmados", totals.confirmadosCount]
+          ];
+          const wsResumen = window.XLSX.utils.aoa_to_sheet(resumenRows);
+          wsResumen['!cols'] = [{ wch: 36 }, { wch: 42 }];
+          window.XLSX.utils.book_append_sheet(wb, wsResumen, "Resumen General");
+
+          // Sheet 2: Estado de Aportantes
+          const aportantesRows = [
+            ["N°", "Nombre del Aportante", "Familia", "Cuota Asignada (Gs.)", "Monto Aportado (Gs.)", "Saldo Pendiente (Gs.)", "Estado"],
+            ...aportantesDetalle.map(r => [r.num, r.nombre, r.familia, r.cuota, r.aportado, r.saldo, r.estado])
+          ];
+          const wsAportantes = window.XLSX.utils.aoa_to_sheet(aportantesRows);
+          wsAportantes['!cols'] = [{ wch: 5 }, { wch: 28 }, { wch: 20 }, { wch: 18 }, { wch: 18 }, { wch: 18 }, { wch: 20 }];
+          window.XLSX.utils.book_append_sheet(wb, wsAportantes, "Estado de Aportantes");
+
+          // Sheet 3: Aportes Recibidos
+          const aportesRows = [
+            ["Fecha", "Nombre del Aportante", "Familia", "Monto (Gs.)", "Método / Canal", "Nota / Comprobante"],
+            ...aportesDetalle.map(a => [a.fecha, a.aportante, a.familia, a.monto, a.metodo, a.nota])
+          ];
+          const wsAportes = window.XLSX.utils.aoa_to_sheet(aportesRows);
+          wsAportes['!cols'] = [{ wch: 14 }, { wch: 28 }, { wch: 20 }, { wch: 16 }, { wch: 28 }, { wch: 32 }];
+          window.XLSX.utils.book_append_sheet(wb, wsAportes, "Aportes Recibidos");
+
+          // Sheet 4: Presupuesto y Gastos
+          const gastosRows = [
+            ["Descripción", "Categoría", "Cantidad", "Presupuestado (Gs.)", "Ya Pagado (Gs.)", "Saldo Pendiente (Gs.)", "Estado", "Observaciones"],
+            ...gastosDetalle.map(g => [g.descripcion, g.categoria, g.cantidad, g.costo, g.abonado, g.saldo, g.estado, g.observaciones])
+          ];
+          const wsGastos = window.XLSX.utils.aoa_to_sheet(gastosRows);
+          wsGastos['!cols'] = [{ wch: 34 }, { wch: 16 }, { wch: 10 }, { wch: 18 }, { wch: 16 }, { wch: 18 }, { wch: 16 }, { wch: 32 }];
+          window.XLSX.utils.book_append_sheet(wb, wsGastos, "Presupuesto y Gastos");
+
+          // Sheet 5: Asistentes
+          const asistentesRows = [
+            ["Nombre", "Familia", "Categoría", "Rol", "Encargo / Tarea", "Confirmado", "Estado en Quinta"],
+            ...confirmadosDetalle.map(c => [c.nombre, c.familia, c.categoria, c.rol, c.tareas, c.confirmado, c.estadoQuinta])
+          ];
+          const wsAsistentes = window.XLSX.utils.aoa_to_sheet(asistentesRows);
+          wsAsistentes['!cols'] = [{ wch: 26 }, { wch: 20 }, { wch: 12 }, { wch: 24 }, { wch: 28 }, { wch: 14 }, { wch: 16 }];
+          window.XLSX.utils.book_append_sheet(wb, wsAsistentes, "Asistentes");
+
+          window.XLSX.writeFile(wb, `Rendicion_Cuentas_Encuentro_2027_${fechaHoy}.xlsx`);
+          showToast("✅ ¡Archivo Excel (.xlsx) descargado con 5 hojas!");
+          return;
+        } catch (err) {
+          console.warn("SheetJS export fallback to CSV:", err);
+        }
+      }
+
+      // Offline / Fallback UTF-8 BOM CSV
+      const escapeCsv = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      let csv = "\uFEFF";
+      csv += "RENDICIÓN DE CUENTAS - ENCUENTRO FAMILIAR 2027\n";
+      csv += `Presupuesto Total,${totals.totalGastoPresupuestado}\n`;
+      csv += `Total Recaudado,${totals.totalAportado}\n`;
+      csv += `Pagado a Proveedores,${totals.totalGastoAbonado}\n`;
+      csv += `Cuota por Aportante,${totals.cuotaPorAportante}\n\n`;
+      csv += "ESTADO DE APORTANTES\n";
+      csv += "N°,Aportante,Familia,Cuota,Aportado,Saldo,Estado\n";
+      aportantesDetalle.forEach(r => {
+        csv += [r.num, r.nombre, r.familia, r.cuota, r.aportado, r.saldo, r.estado].map(escapeCsv).join(",") + "\n";
+      });
+      csv += "\nPRESUPUESTO Y GASTOS\n";
+      csv += "Descripción,Categoría,Cantidad,Presupuestado,Pagado,Saldo,Estado\n";
+      gastosDetalle.forEach(g => {
+        csv += [g.descripcion, g.categoria, g.cantidad, g.costo, g.abonado, g.saldo, g.estado].map(escapeCsv).join(",") + "\n";
+      });
+
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Rendicion_Cuentas_Encuentro_2027_${fechaHoy}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("✅ Archivo CSV compatible con Excel descargado");
+    }
+
+    function copyRendicionWhatsApp() {
+      const { totals, aportantesDetalle } = buildRendicionData();
+      const alDia = aportantesDetalle.filter(a => a.saldo <= 0).map(a => `✅ ${a.nombre}`).join('\n');
+      const pendientes = aportantesDetalle.filter(a => a.saldo > 0).map(a => `⏳ ${a.nombre}: ${formatGs(a.saldo)}`).join('\n');
+
+      const msg = `📊 *RENDICIÓN DE CUENTAS • ENCUENTRO FAMILIAR 2027* 🌴
+📍 *Quinta Kera Yvoty* • 1 de Enero de 2027
+
+💰 *Balance General:*
+• Presupuesto Total: *${formatGs(totals.totalGastoPresupuestado)}*
+• Recaudado en Caja: *${formatGs(totals.totalAportado)}*
+• Pagado a Proveedores: *${formatGs(totals.totalGastoAbonado)}*
+• ${totals.saldoCajaDisponible >= 0 ? 'Saldo en Caja' : 'Anticipo a recuperar'}: *${formatGs(Math.abs(totals.saldoCajaDisponible))}*
+
+🎁 *Cuota por Nieto Aportante:* *${formatGs(totals.cuotaPorAportante)}* (${totals.aportantesCount} organizadores)
+
+${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''}${pendientes ? `*Con Saldo Pendiente (${totals.aportantesConSaldo}):*\n${pendientes}\n\n` : ''}👥 *Asistencia:* ${totals.confirmadosCount} confirmados de ${totals.totalPersonas} integrantes.`;
+
+      copyText(msg, "✅ Resumen ejecutivo copiado listo para pegar en WhatsApp");
+    }
+
     function populateFamilySelects(targetFamId = null) {
       const selects = [
         document.getElementById('select-persona-familia'),
@@ -5265,7 +5702,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       updateWhatsAppPreview();
     }
 
-    // Populate Aportantes Select specifically by Person Name (Organizers)
     function populateAportePersonaSelect(targetPersonId = null) {
       const sel = document.getElementById('select-aporte-persona');
       if (!sel) return;
@@ -5274,7 +5710,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       (appState.familias || []).forEach(f => famMap[f.id] = f.nombre);
       const totals = calculateTotals();
 
-      // 1. Group of active organizers / aportantes (Nietos)
       const aportantesOptions = (appState.aportantes || []).map(pid => {
         const person = (appState.asistentes || []).find(a => a.id === pid);
         if (!person) return '';
@@ -5285,7 +5720,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         return `<option value="${pid}" data-fam="${person.familia_id}" data-saldo="${saldo}" data-cuota="${pCuota}">${person.nombre} (${famMap[person.familia_id] ? 'Fam. ' + famMap[person.familia_id] : ''}) ${statusText}</option>`;
       }).filter(Boolean).join('');
 
-      // 2. Other attendees if an honorary guest or other person contributes
       const otherAttendees = (appState.asistentes || []).filter(a => !(appState.aportantes || []).includes(a.id)).map(a => {
         return `<option value="${a.id}" data-fam="${a.familia_id}" data-saldo="0" data-cuota="0">${a.nombre} (${famMap[a.familia_id] ? 'Fam. ' + famMap[a.familia_id] : ''})</option>`;
       }).join('');
@@ -5308,7 +5742,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       }
     }
 
-    // Dynamic Modal Updates when an Aportante is selected
     function updateModalAporteFromPerson(personId) {
       if (!personId && (appState.aportantes || []).length > 0) {
         personId = appState.aportantes[0];
@@ -5353,7 +5786,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       }
     }
 
-    // Update WhatsApp Sharing Box
     function updateWhatsAppPreview() {
       const sel = document.getElementById('select-share-family');
       if (!sel) return;
@@ -5377,7 +5809,7 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
     // ========================================================
     // 6C. RENDER APORTANTES & DIVISIÓN (NIETOS A LA ABUELA)
     // ========================================================
-    let currentAportantesFilter = 'todos'; // 'todos' | 'aportantes' | 'invitados'
+    let currentAportantesFilter = 'todos';
     let currentAportantesSearchTerm = '';
 
     function renderAportantesDivision(filterType = currentAportantesFilter, searchTerm = currentAportantesSearchTerm) {
@@ -5385,7 +5817,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       currentAportantesSearchTerm = searchTerm;
       const totals = calculateTotals();
 
-      // 1. Update navigation & hero KPIs
       const navBadge = document.getElementById('badge-aportantes-nav');
       if (navBadge) navBadge.textContent = totals.aportantesCount;
 
@@ -5408,7 +5839,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const kpiRecaudado = document.getElementById('kpi-division-recaudado');
       if (kpiRecaudado) kpiRecaudado.textContent = formatGs(totals.totalAportado);
 
-      // 2. Render Selection Grid
       const container = document.getElementById('aportantes-selection-container');
       if (!container) return;
 
@@ -5470,7 +5900,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
                     </div>
                   </div>
 
-                  <!-- Apple Toggle Switch -->
                   <button type="button" class="btn-toggle-aportante w-12 h-6.5 rounded-full p-0.5 flex items-center transition-colors ${toggleBg}" data-person-id="${a.id}" title="${isAp ? 'Quitar de aportantes' : 'Asignar como aportante'}">
                     <span class="w-5.5 h-5.5 rounded-full bg-white shadow-sm transform transition-transform"></span>
                   </button>
@@ -5511,7 +5940,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         </div>
       `;
 
-      // Wire Toggles
       container.querySelectorAll('.btn-toggle-aportante').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = btn.getAttribute('data-person-id');
@@ -5531,7 +5959,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         });
       });
 
-      // Wire Direct Record Aporte from card
       container.querySelectorAll('.btn-quick-record-aporte').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = btn.getAttribute('data-person-id');
@@ -5540,7 +5967,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         });
       });
 
-      // Wire WhatsApp reminders
       container.querySelectorAll('.btn-send-wa-cuota').forEach(btn => {
         btn.addEventListener('click', () => {
           const pid = btn.getAttribute('data-person-id');
@@ -5569,7 +5995,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       if (btnGuest) btnGuest.href = photosUrl;
     }
 
-    // Render Guest View for a specific family
     function renderGuestView(activeFamId = null) {
       let targetFamId = activeFamId;
       if (!targetFamId && currentUserSession && currentUserSession.familyId) {
@@ -5612,7 +6037,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const kpiAportadoEl = document.getElementById('guest-kpi-aportado');
       if (kpiAportadoEl) kpiAportadoEl.textContent = formatGs(aportado);
 
-      // Render Dynamic Financial / Honorary Card inside Guest View
       const finContainer = document.getElementById('guest-financial-status-wrapper');
       if (finContainer) {
         const userPersonId = currentUserSession ? currentUserSession.personId : null;
@@ -5625,12 +6049,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
           (isAdminSession && hasAportanteInFamily);
 
         if (isUserAportante || hasAportanteInFamily) {
-          // Aportante Card
           const userPerson = famMembers.find(m => (appState.aportantes || []).includes(m.id) && (userPersonId === m.id || normalizeStr(m.nombre) === normalizeStr(currentUserSession?.name))) || famMembers.find(m => (appState.aportantes || []).includes(m.id));
           const cuotaInd = userPerson ? getPersonCuota(userPerson) : (famAportantes.length > 0 ? Math.ceil(cuota / famAportantes.length) : cuota);
           const aporteInd = userPerson ? (totals.aportesPorPersona[userPerson.id] || 0) : 0;
           const saldoInd = cuotaInd - aporteInd;
-          const famApsList = famMembers.filter(m => (appState.aportantes || []).includes(m.id));
 
           finContainer.innerHTML = `
             <div class="bg-white rounded-3xl p-6 shadow-apple-sm border border-purple-200/90 space-y-4">
@@ -5665,7 +6087,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
                 </div>
               </div>
 
-              <!-- Datos Bancarios Listos para Transferir -->
               <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2.5">
                 <div class="flex justify-between items-center">
                   <span class="font-bold text-slate-800 text-[11px]">Canal de Aporte (SIPAP / Transferencia):</span>
@@ -5695,7 +6116,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
           });
 
         } else {
-          // Honorary Guest Card
           finContainer.innerHTML = `
             <div class="bg-gradient-to-br from-amber-50/90 via-white to-rose-50/60 rounded-3xl p-6 shadow-apple-sm border border-amber-200/80 space-y-3.5">
               <div class="flex items-center justify-between">
@@ -5727,7 +6147,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
 
       renderFotosSection();
 
-      // Guest Presence Card & Overview
       const famPresText = document.getElementById('guest-presence-status-text');
       const famPresentCount = famMembers.filter(a => a.estado_flujo === 'en_predio').length;
       if (famPresText) {
@@ -5745,7 +6164,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const famPresenceDisplay = document.getElementById('guest-fam-presence-display');
       if (famPresenceDisplay) famPresenceDisplay.textContent = `${famPresentCount} en predio`;
 
-      // Render Guest Roles & Tasks List
       const guestRolesList = document.getElementById('guest-roles-list');
       if (guestRolesList) {
         if (famMembers.length === 0) {
@@ -5857,11 +6275,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       }
     }
 
-
     // ========================================================
     // 6E. RENDER INVITACIONES DE HONOR & CONTROL DE CONFIRMACIÓN
     // ========================================================
-    let currentInvitacionTipo = 'honor'; // 'honor' | 'primos'
+    let currentInvitacionTipo = 'honor';
     let activeInvitacionFamId = null;
 
     function generateInvitacionWhatsAppMessage(famId, tipo = currentInvitacionTipo) {
@@ -5878,14 +6295,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       }
     }
 
-    
     // ========================================================
     // 6F. MOTOR GRÁFICO DE TARJETAS DE INVITACIÓN (CANVAS PNG)
-    // & MURAL DE HOMENAJE A LA ABUELA ANGELINA
     // ========================================================
-    let currentCardMode = 'abuela'; // 'abuela' | 'padres' | 'familia'
-    let currentCardTheme = 'oro_marfil'; // 'oro_marfil' | 'borgona_oro' | 'esmeralda_oro'
-    let currentSubtabInvitaciones = 'card-studio'; // 'card-studio' | 'mural-abuela' | 'familias-list'
+    let currentCardMode = 'abuela';
+    let currentCardTheme = 'oro_marfil';
+    let currentSubtabInvitaciones = 'card-studio';
 
     const INSPIRATIONAL_TEXTS = {
       abuela: [
@@ -5912,13 +6327,9 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       return list[inspirationIndex % list.length];
     }
 
-    let previousStudioView = 'guest'; // 'admin' | 'guest' | 'invitacion'
+    let previousStudioView = 'guest';
 
-    // ========================================================
-    // CUENTA REGRESIVA EN VIVO (COUNTDOWN TIMER)
-    // ========================================================
     function startCountdownTimer() {
-      // Event Date: 1 de Enero de 2027 a las 09:00 hs (Paraguay Time UTC-3)
       const targetDate = new Date('2027-01-01T09:00:00-03:00').getTime();
 
       function updateCountdown() {
@@ -5938,7 +6349,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         const mStr = minutes.toString().padStart(2, '0');
         const sStr = seconds.toString().padStart(2, '0');
 
-        // Admin countdown elements
         const dEl = document.getElementById('countdown-days');
         const hEl = document.getElementById('countdown-hours');
         const mEl = document.getElementById('countdown-minutes');
@@ -5948,7 +6358,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         if (mEl) mEl.textContent = mStr;
         if (sEl) sEl.textContent = sStr;
 
-        // Guest countdown elements
         const gdEl = document.getElementById('guest-countdown-days');
         const ghEl = document.getElementById('guest-countdown-hours');
         const gmEl = document.getElementById('guest-countdown-minutes');
@@ -5958,7 +6367,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         if (gmEl) gmEl.textContent = mStr;
         if (gsEl) gsEl.textContent = sStr;
 
-        // Login countdown text
         const loginEl = document.getElementById('login-countdown-text');
         if (loginEl) {
           loginEl.textContent = `Faltan ${days} días, ${hours} hs y ${minutes} min para el gran encuentro`;
@@ -5980,7 +6388,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       }
 
       if (previousStudioView === 'admin') {
-        // Admin: regular tab switch within view-admin
         closeInvitacionView();
         const tabBtn = document.querySelector('.tab-btn[data-tab="tab-invitaciones"]');
         if (tabBtn) tabBtn.click();
@@ -5991,7 +6398,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         return;
       }
 
-      // Guest / Invitation view:
       document.getElementById('view-login')?.classList.add('hidden');
       document.getElementById('app-content')?.classList.remove('hidden');
       document.getElementById('view-guest')?.classList.add('hidden');
@@ -6065,11 +6471,9 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         if (wrapperFam) wrapperFam.classList.remove('hidden');
       }
 
-      // Update default message
       const textarea = document.getElementById('textarea-card-mensaje');
       if (textarea) textarea.value = getCardDedicationText(mode);
 
-      // Render updated canvas
       drawCanvasCard();
     }
 
@@ -6097,14 +6501,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
     }
 
     function getCardDataFromForm() {
-      // 1. Emisor (Nieto o Hijo)
       const selectEmisor = document.getElementById('select-card-emisor');
       let emisor = selectEmisor ? selectEmisor.value : 'Jorge Armando Ramírez Paiva';
       if (emisor === 'custom') {
         emisor = document.getElementById('input-card-emisor-custom')?.value.trim() || 'Un Nieto Con Cariño';
       }
 
-      // 2. Destinatario
       let destinatario = 'Doña Angelina Sosa';
       if (currentCardMode === 'abuela') {
         destinatario = 'Doña Angelina Sosa';
@@ -6121,11 +6523,9 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         destinatario = famObj ? `Familia ${famObj.nombre}` : 'Familia';
       }
 
-      // 3. Tema visual
       const radioTheme = document.querySelector('input[name="radio-card-theme"]:checked');
       currentCardTheme = radioTheme ? radioTheme.value : 'oro_marfil';
 
-      // 4. Mensaje
       const textarea = document.getElementById('textarea-card-mensaje');
       const mensaje = textarea?.value.trim() || getCardDedicationText(currentCardMode);
 
@@ -6140,7 +6540,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       };
     }
 
-    // High-Resolution Graphic Canvas Rendering Engine
     function drawCanvasCard() {
       const canvas = document.getElementById('canvas-card-preview');
       if (!canvas) return;
@@ -6149,13 +6548,11 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
 
       const data = getCardDataFromForm();
 
-      const W = canvas.width;  // 1080
-      const H = canvas.height; // 1350
+      const W = canvas.width;
+      const H = canvas.height;
 
-      // Theme Color Palettes
       let bgGrad, primaryGold, secondaryGold, accentColor, textColor, subtitleColor, boxBg;
       if (data.tema === 'borgona_oro') {
-        // Borgoña Imperial & Oro
         bgGrad = ctx.createLinearGradient(0, 0, W, H);
         bgGrad.addColorStop(0, '#1f040c');
         bgGrad.addColorStop(0.5, '#3b0d1a');
@@ -6167,7 +6564,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         subtitleColor = '#f5c6cb';
         boxBg = 'rgba(255, 255, 255, 0.08)';
       } else if (data.tema === 'esmeralda_oro') {
-        // Esmeralda Quinta & Oro
         bgGrad = ctx.createLinearGradient(0, 0, W, H);
         bgGrad.addColorStop(0, '#042116');
         bgGrad.addColorStop(0.5, '#0a3a28');
@@ -6179,7 +6575,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         subtitleColor = '#a7f3d0';
         boxBg = 'rgba(255, 255, 255, 0.08)';
       } else {
-        // Oro Real & Marfil Pergamino
         bgGrad = ctx.createLinearGradient(0, 0, W, H);
         bgGrad.addColorStop(0, '#faf7f2');
         bgGrad.addColorStop(0.4, '#fcfaf6');
@@ -6192,18 +6587,15 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         boxBg = 'rgba(255, 255, 255, 0.75)';
       }
 
-      // 1. Draw Background
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle Background Noise / Radial Soft Glow
       const radialGlow = ctx.createRadialGradient(W / 2, H * 0.35, 50, W / 2, H * 0.35, 550);
       radialGlow.addColorStop(0, data.tema === 'oro_marfil' ? 'rgba(212, 175, 55, 0.12)' : 'rgba(255, 215, 0, 0.16)');
       radialGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
       ctx.fillStyle = radialGlow;
       ctx.fillRect(0, 0, W, H);
 
-      // 2. Ornate Golden Borders (Outer and Inner)
       const pad = 42;
       ctx.strokeStyle = secondaryGold;
       ctx.lineWidth = 4;
@@ -6214,7 +6606,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.lineWidth = 1.5;
       ctx.strokeRect(innerPad, innerPad, W - innerPad * 2, H - innerPad * 2);
 
-      // Decorative Corner Flourishes
       const drawCorner = (x, y, dx, dy) => {
         ctx.save();
         ctx.strokeStyle = primaryGold;
@@ -6236,7 +6627,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       drawCorner(innerPad + 8, H - innerPad - 8, 1, -1);
       drawCorner(W - innerPad - 8, H - innerPad - 8, -1, -1);
 
-      // 3. Top Emblem & Laurel Crown
       const topCenterY = 145;
       ctx.save();
       ctx.fillStyle = primaryGold;
@@ -6246,7 +6636,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.fillText(data.tipo === 'abuela' ? '👑' : (data.tipo === 'padres' ? '❤️' : '🌴'), W / 2, topCenterY);
       ctx.restore();
 
-      // Top Subheader Banner
       ctx.save();
       ctx.fillStyle = primaryGold;
       ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
@@ -6256,7 +6645,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.fillText(eventBannerText, W / 2, topCenterY + 62);
       ctx.restore();
 
-      // Decorative Thin Divider
       ctx.save();
       ctx.strokeStyle = secondaryGold;
       ctx.lineWidth = 1.5;
@@ -6266,7 +6654,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.stroke();
       ctx.restore();
 
-      // 4. Header Category Title
       ctx.save();
       ctx.fillStyle = data.tema === 'oro_marfil' ? '#78350f' : '#fde047';
       ctx.font = 'bold 30px Georgia, "Times New Roman", serif';
@@ -6277,7 +6664,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.fillText(titleHeader, W / 2, 280);
       ctx.restore();
 
-      // "Para Nuestra Amada..."
       ctx.save();
       ctx.fillStyle = subtitleColor;
       ctx.font = 'italic 26px Georgia, serif';
@@ -6288,7 +6674,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.fillText(toLabel, W / 2, 330);
       ctx.restore();
 
-      // 5. Main Recipient Name (Big & Bold)
       ctx.save();
       ctx.fillStyle = data.tema === 'oro_marfil' ? '#0f172a' : '#ffffff';
       ctx.font = 'bold 50px Georgia, "Times New Roman", serif';
@@ -6298,7 +6683,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.fillText(data.destinatario, W / 2, 395);
       ctx.restore();
 
-      // 6. Sender Tagline ("Con el amor de su nieto/a...")
       ctx.save();
       ctx.fillStyle = primaryGold;
       ctx.font = 'bold 24px -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif';
@@ -6313,7 +6697,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.fillText(data.emisor, W / 2, 500);
       ctx.restore();
 
-      // 7. Dedication Card Central Box (Parchment Card Frame)
       const boxX = 90;
       const boxY = 545;
       const boxW = W - 180;
@@ -6328,7 +6711,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.fill();
       ctx.stroke();
 
-      // Subtle Decorative Quotation Marks
       ctx.fillStyle = primaryGold;
       ctx.font = 'bold 80px Georgia, serif';
       ctx.globalAlpha = 0.35;
@@ -6337,7 +6719,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       ctx.globalAlpha = 1.0;
       ctx.restore();
 
-      // 8. Multi-line Auto-wrapped Message
       ctx.save();
       ctx.fillStyle = textColor;
       ctx.font = 'italic 27px Georgia, "Times New Roman", serif';
@@ -6370,7 +6751,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       }
       ctx.restore();
 
-      // 9. Key Event Logistics Pill Badges
       const pillsY = 1025;
       const badges = [
         { icon: "🗓️", label: "1 de Enero de 2027", sub: "Año Nuevo" },
@@ -6410,7 +6790,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         ctx.restore();
       });
 
-      // 10. Footer Seal & Tribute Note
       const footerY = 1205;
       ctx.save();
       ctx.strokeStyle = secondaryGold;
@@ -6459,7 +6838,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         msg = `🌴 *INVITACIÓN DE HONOR • ENCUENTRO FAMILIAR 2027* 👑\n_Para la querida ${data.destinatario}_\n_De parte de: ${data.emisor}_\n\n"${data.mensaje}"\n\nNos vemos el *1 de Enero de 2027* en la Quinta Kera Yvoty (CDE) de 9am a 9pm. Ubicación: https://share.google/pjj1BzNUJ9KyJBnMn ¡Pileta, gran asado y reencuentro de todas las generaciones! 🎉`;
       }
 
-      // If mobile supports sharing files directly via navigator.share:
       if (navigator.share && canvas.toBlob) {
         canvas.toBlob(async (blob) => {
           if (blob) {
@@ -6478,7 +6856,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
               }
             }
           }
-          // Fallback: download image and open WhatsApp web
           downloadCardPNG();
           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
         }, 'image/png');
@@ -6580,7 +6957,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         `;
       }).join('');
 
-      // Wire Mural Card Buttons
       grid.querySelectorAll('.btn-mural-load-studio').forEach(btn => {
         btn.addEventListener('click', () => {
           const emisor = decodeURIComponent(btn.getAttribute('data-emisor'));
@@ -6628,7 +7004,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
     }
 
     function initCardStudioEvents() {
-      // Subtab switches
       document.getElementById('subtab-btn-card-studio')?.addEventListener('click', () => switchSubtabInvitaciones('card-studio'));
       document.getElementById('subtab-btn-mural-abuela')?.addEventListener('click', () => switchSubtabInvitaciones('mural-abuela'));
       document.getElementById('subtab-btn-familias-list')?.addEventListener('click', () => switchSubtabInvitaciones('familias-list'));
@@ -6639,14 +7014,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         switchSubtabInvitaciones('card-studio');
       });
 
-      // Card mode buttons
       document.querySelectorAll('.btn-card-mode').forEach(btn => {
         btn.addEventListener('click', () => {
           switchCardMode(btn.getAttribute('data-mode'));
         });
       });
 
-      // Emisor changes
       document.getElementById('select-card-emisor')?.addEventListener('change', (e) => {
         const customDiv = document.getElementById('container-card-emisor-custom');
         if (e.target.value === 'custom') {
@@ -6659,7 +7032,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       });
       document.getElementById('input-card-emisor-custom')?.addEventListener('input', drawCanvasCard);
 
-      // Recipient changes
       document.getElementById('select-card-dest-padres')?.addEventListener('change', (e) => {
         const customP = document.getElementById('input-card-dest-padres-custom');
         if (e.target.value === 'custom') {
@@ -6673,15 +7045,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       document.getElementById('input-card-dest-padres-custom')?.addEventListener('input', drawCanvasCard);
       document.getElementById('select-card-dest-familia')?.addEventListener('change', drawCanvasCard);
 
-      // Theme radio changes
       document.querySelectorAll('input[name="radio-card-theme"]').forEach(r => {
         r.addEventListener('change', drawCanvasCard);
       });
 
-      // Message textarea changes
       document.getElementById('textarea-card-mensaje')?.addEventListener('input', drawCanvasCard);
 
-      // Cycle inspiration button
       document.getElementById('btn-card-cycle-inspiration')?.addEventListener('click', () => {
         inspirationIndex++;
         const textarea = document.getElementById('textarea-card-mensaje');
@@ -6689,12 +7058,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         drawCanvasCard();
       });
 
-      // Action buttons inside Studio
       document.getElementById('btn-download-card-png')?.addEventListener('click', downloadCardPNG);
       document.getElementById('btn-share-card-whatsapp')?.addEventListener('click', shareCardWhatsApp);
       document.getElementById('btn-save-to-mural-abuela')?.addEventListener('click', saveCardToMuralAbuela);
 
-      // Studio Navigation buttons
       document.getElementById('btn-header-open-card-studio')?.addEventListener('click', () => {
         openCardStudio('card-studio');
       });
@@ -6707,7 +7074,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         openCardStudio('card-studio');
       });
 
-      // Direct shortcuts from Guest View
       document.getElementById('btn-guest-open-card-studio-shortcut')?.addEventListener('click', () => {
         openCardStudio('card-studio');
       });
@@ -6724,17 +7090,14 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         openCardStudio('mural-abuela');
       });
 
-      // Direct shortcut from Virtual Invitation View
       document.getElementById('btn-open-card-from-invitation-view')?.addEventListener('click', () => {
         openCardStudio('card-studio');
       });
     }
 
-
     function renderInvitacionesTab() {
       const totals = calculateTotals();
 
-      // 1. Update KPI numbers
       const kpiTotal = document.getElementById('kpi-inv-total');
       if (kpiTotal) kpiTotal.textContent = `${totals.totalPersonas} personas`;
 
@@ -6755,7 +7118,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       });
       if (kpiFam) kpiFam.textContent = `${famsWithConf} de ${appState.familias.length}`;
 
-      // 2. Populate Family Select in Generator
       const selFam = document.getElementById('select-invitacion-familia');
       if (selFam) {
         const curVal = selFam.value;
@@ -6769,10 +7131,8 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         }
       }
 
-      // 3. Update Textarea Preview
       updateInvitacionPreviewText();
 
-      // 4. Render Table of Family Confirmations
       const tbody = document.getElementById('invitaciones-monitor-table-body');
       if (tbody) {
         tbody.innerHTML = appState.familias.map(f => {
@@ -6985,8 +7345,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       showToast("Todas las asistencias fueron restablecidas a 'Sin Confirmar' (0 confirmados)");
     }
 
-
-
     // ========================================================
     // 6H. GUEST NAVIGATION & EXPENSES TRANSPARENCY CONTROLLER
     // ========================================================
@@ -7099,7 +7457,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const totals = calculateTotals();
       const term = normalizeStr(search);
 
-      // 1. Update KPI displays in guest-tab-gastos
       const elTotal = document.getElementById('guest-kpi-gasto-total');
       if (elTotal) elTotal.textContent = formatGs(totals.totalGastoPresupuestado);
       const elPagado = document.getElementById('guest-kpi-gasto-pagado');
@@ -7116,11 +7473,9 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         elBar.style.width = `${totals.pctEjecucionGastos}%`;
       }
 
-      // 2. Update badge in guest nav
       const badgeNav = document.getElementById('badge-guest-gastos-count');
       if (badgeNav) badgeNav.textContent = totals.totalGastosCount;
 
-      // 3. Filter expenses
       const filtered = (appState.gastos || []).filter(g => {
         if (term) {
           const mDesc = normalizeStr(g.descripcion).includes(term);
@@ -7211,13 +7566,11 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const horario = ev.horario || "Desde las 09:00 hs a 21:00 hs (9am a 9pm)";
       const comodidades = ev.comodidades || "Piscina libre, quincho, parrilla, mesas, sillas y amplio espacio al aire libre";
 
-      // 1. Header
       const headerDateEl = document.getElementById('event-date-display');
       if (headerDateEl) {
         headerDateEl.textContent = `1 de Enero de 2027 • ${lugar}`;
       }
 
-      // 2. Admin Dashboard Event Details Bar
       const venueNameEl = document.getElementById('event-venue-name');
       const venueDetailsEl = document.getElementById('event-venue-details');
       const btnOpenMaps = document.getElementById('btn-open-google-maps');
@@ -7238,7 +7591,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         }
       }
 
-      // 3. Guest View Quinta Card
       const guestQuintaName = document.getElementById('guest-quinta-name');
       const guestQuintaDir = document.getElementById('guest-quinta-direccion');
       const guestQuintaHorario = document.getElementById('guest-quinta-horario');
@@ -7266,7 +7618,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         }
       }
 
-      // 4. Virtual Invitation Card Displays
       const invQuintaLugar = document.getElementById('inv-quinta-lugar-display');
       const invQuintaDir = document.getElementById('inv-quinta-dir-display');
       if (invQuintaLugar) invQuintaLugar.textContent = lugar;
@@ -7300,7 +7651,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       modal.classList.remove('hidden');
     }
 
-    // Master Render Function
     function renderAll() {
       renderDashboard();
       renderAportantesDivision(currentAportantesFilter, document.getElementById('search-aportantes')?.value || '');
@@ -7322,7 +7672,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
     // 7. MUTATION HELPERS (CRUD OPERATIONS)
     // ========================================================
 
-    // Add / Edit Family
     function openEditFamilyModal(famId = null) {
       if (currentUserSession && currentUserSession.role !== 'admin') {
         showToast("Solo el administrador puede gestionar familias", true);
@@ -7369,7 +7718,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       showToast(`Familia ${fam.nombre} eliminada`);
     }
 
-    // Add / Edit Persona
     function openAddPersonaModal(famId = null, personId = null, defaultRole = null) {
       const modal = document.getElementById('modal-persona');
       const title = document.getElementById('modal-persona-title');
@@ -7385,7 +7733,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
 
       const isAdmin = currentUserSession && currentUserSession.role === 'admin';
 
-      // Security Guard: Non-admins can strictly only touch their own family
       if (!isAdmin) {
         const allowedFamId = currentUserSession ? currentUserSession.familyId : null;
         if (!allowedFamId) {
@@ -7394,7 +7741,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         }
         famId = allowedFamId;
 
-        // If editing a person, verify that person belongs to allowedFamId
         if (personId) {
           const targetPerson = appState.asistentes.find(a => a.id === personId);
           if (targetPerson && targetPerson.familia_id !== allowedFamId) {
@@ -7403,7 +7749,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
           }
         }
 
-        // Lock family dropdown to ONLY their own family
         const userFam = appState.familias.find(f => f.id === allowedFamId);
         const famName = userFam ? userFam.nombre : 'Tu Familia';
         selectFam.innerHTML = `<option value="${allowedFamId}">${famName}</option>`;
@@ -7414,7 +7759,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         if (lockedNotice) lockedNotice.classList.remove('hidden');
         if (lockedNameText) lockedNameText.textContent = `Familia ${famName}`;
       } else {
-        // Admin: restore full selection across all 16 families
         populateFamilySelects();
         selectFam.disabled = false;
         selectFam.classList.remove('bg-slate-100', 'cursor-not-allowed', 'text-slate-600');
@@ -7464,7 +7808,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       showToast(`${p.nombre} eliminado`);
     }
 
-    // Add / Edit Gasto
     function updateModalGastoBalancePreview() {
       const costo = Number(document.getElementById('input-gasto-costo')?.value) || 0;
       const abo = Number(document.getElementById('input-gasto-abonado')?.value) || 0;
@@ -7531,7 +7874,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       modal.classList.remove('hidden');
     }
 
-    // Modal Pago Rápido / Abono a Proveedor
     function openPagoRapidoModal(gastoId) {
       if (currentUserSession && currentUserSession.role !== 'admin') {
         showToast("Solo el administrador puede abonar gastos", true);
@@ -7550,7 +7892,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       document.getElementById('pago-rapido-ya-abonado').textContent = formatGs(abonado);
       document.getElementById('pago-rapido-saldo-actual').textContent = formatGs(saldo);
 
-      // Default to paying the exact remaining balance
       const inputMonto = document.getElementById('input-pago-rapido-monto');
       inputMonto.value = saldo;
       inputMonto.max = saldo;
@@ -7558,7 +7899,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       document.getElementById('modal-pago-rapido').classList.remove('hidden');
     }
 
-    // Modal Plantillas Rápidas
     function openPlantillasModal() {
       const container = document.getElementById('plantillas-gastos-list');
       if (container) {
@@ -7604,7 +7944,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       showToast(`Gasto "${g.descripcion}" eliminado`);
     }
 
-    // Add Aporte directly by Aportante
     function openAddAporteModal(famId = null, personId = null) {
       if (currentUserSession && currentUserSession.role !== 'admin') {
         showToast("Solo el administrador puede registrar aportes", true);
@@ -7612,7 +7951,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       }
       const modal = document.getElementById('modal-aporte');
 
-      // Resolve personId from famId if not provided
       if (!personId && famId) {
         const famAps = (appState.aportantes || []).filter(pid => {
           const a = (appState.asistentes || []).find(x => x.id === pid);
@@ -7649,11 +7987,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
     }
 
     // ========================================================
-    // 8. SESSION & ROLE MANAGEMENT (AUTHENTICATION BY NAME & ADMIN PIN)
+    // 8. SESSION & ROLE MANAGEMENT
     // ========================================================
-    // Cryptographic hash for Administrator PIN (SHA-256)
     const ADMIN_PIN_SHA256 = '30495e7361571b8c9025b156d3793d31e10774227599faa72409ff08772c62ce';
-    const _ADMIN_PIN_OBF = atob('OTMzMTIw'); // Fallback obfuscated key
+    const _ADMIN_PIN_OBF = atob('OTMzMTIw');
 
     async function hashSHA256(text) {
       if (window.crypto && window.crypto.subtle) {
@@ -7796,21 +8133,18 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         return false;
       }
 
-      // Check if Admin (Jorge Ramírez, Jorge, Admin) - Requires Admin Password
       const adminMatches = ['jorge', 'jorge ramirez', 'jorge armando', 'jorge armando ramirez', 'jorge armando ramirez paiva', 'admin', 'administrador'];
       if (adminMatches.some(alias => norm === alias || (alias.length > 5 && norm.includes(alias)))) {
         openAdminAuthModal();
         return false;
       }
 
-      // 1. Exact match on person's full name
       const exactPerson = appState.asistentes.find(a => normalizeStr(a.nombre) === norm);
       if (exactPerson) {
         selectAndLoginPerson(exactPerson);
         return true;
       }
 
-      // 2. Exact match on family name (e.g. "Ramírez Benítez" or "Familia Ramírez Benítez")
       const exactFamily = appState.familias.find(f => {
         const fn = normalizeStr(f.nombre);
         return fn === norm || `familia ${fn}` === norm;
@@ -7820,7 +8154,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         return true;
       }
 
-      // 3. Search multiple words across assistants (e.g. "Denis Cabral")
       const words = norm.split(/\s+/).filter(w => w.length > 1);
       const personCandidates = appState.asistentes.filter(a => {
         const an = normalizeStr(a.nombre);
@@ -7835,7 +8168,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         return false;
       }
 
-      // 4. Search across families
       const familyCandidates = appState.familias.filter(f => {
         const fn = normalizeStr(f.nombre);
         return words.every(w => fn.includes(w)) || fn.includes(norm);
@@ -7849,7 +8181,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         return false;
       }
 
-      // 5. NO MATCH FOUND: Never blindly assign to appState.familias[0]!
       showToast(`No encontramos a "${raw}". Por favor elegí tu familia en la lista de abajo 👇`, true);
       const famSelect = document.getElementById('login-family-select');
       if (famSelect) {
@@ -7870,15 +8201,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       const viewGuest = document.getElementById('view-guest');
       const adminTabsNav = document.getElementById('admin-tabs-nav');
 
-
       if (!currentUserSession) {
-        // Show login, hide app
         viewLogin.classList.remove('hidden');
         appContent.classList.add('hidden');
         return;
       }
 
-      // Hide login, show app
       viewLogin.classList.add('hidden');
       appContent.classList.remove('hidden');
 
@@ -7920,10 +8248,8 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
     // 9. EVENT LISTENERS INITIALIZATION
     // ========================================================
     document.addEventListener('DOMContentLoaded', () => {
-      // 1. Load initial data state
       appState = loadLocalState();
 
-      // Check URL query parameters (e.g. ?familia=f_ramirez_paiva or ?invitacion=1)
       const urlParams = new URLSearchParams(window.location.search);
       const famParam = urlParams.get('familia');
       const invParam = urlParams.get('invitacion');
@@ -7942,14 +8268,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         currentUserSession = loadUserSession();
       }
 
-      // 2. Login Form & Admin Authentication Handlers
       document.getElementById('form-login').addEventListener('submit', (e) => {
         e.preventDefault();
         const val = document.getElementById('login-name-input').value;
         authenticateUser(val);
       });
 
-      // Admin Auth Modal Event Listeners
       document.getElementById('btn-close-modal-admin-auth')?.addEventListener('click', closeAdminAuthModal);
       document.getElementById('btn-cancel-modal-admin-auth')?.addEventListener('click', closeAdminAuthModal);
 
@@ -8008,7 +8332,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         }
       });
 
-      // Populate Login Family Select
       const loginFamSel = document.getElementById('login-family-select');
       if (loginFamSel) {
         loginFamSel.innerHTML = '<option value="">Seleccionar Familia de la lista...</option>' + 
@@ -8052,14 +8375,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         });
       });
 
-      // Live Sync Listeners (Header & Login Card) - Safe Pull from Supabase
       document.getElementById('btn-force-refresh-login')?.addEventListener('click', () => syncFromSupabase(false));
       document.getElementById('btn-force-sync-header')?.addEventListener('click', () => syncFromSupabase(false));
       document.getElementById('btn-guest-change-family')?.addEventListener('click', () => {
         logoutUser();
       });
 
-      // Disambiguation Modal Close Listeners
       document.getElementById('btn-close-modal-disambiguation')?.addEventListener('click', () => {
         document.getElementById('modal-disambiguation')?.classList.add('hidden');
       });
@@ -8067,10 +8388,8 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         document.getElementById('modal-disambiguation')?.classList.add('hidden');
       });
 
-      // 3. Logout & Switch View
       document.getElementById('btn-logout').addEventListener('click', logoutUser);
 
-      // Admin toggle view (between Admin dashboard and Guest view preview)
       let adminInGuestPreview = false;
       document.getElementById('btn-toggle-admin-guest').addEventListener('click', () => {
         adminInGuestPreview = !adminInGuestPreview;
@@ -8096,7 +8415,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         }
       });
 
-      // 4. Tab Navigation within Admin
       const tabButtons = document.querySelectorAll('.tab-btn');
       const tabContents = document.querySelectorAll('.tab-content');
 
@@ -8124,7 +8442,19 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         });
       });
 
-      // 5. Quick Action Buttons
+      // Rendición de Cuentas & Exportación Listeners
+      document.getElementById('btn-quick-rendicion')?.addEventListener('click', openRendicionModal);
+      document.getElementById('btn-aportes-rendicion')?.addEventListener('click', openRendicionModal);
+      document.getElementById('btn-gastos-rendicion')?.addEventListener('click', openRendicionModal);
+      document.getElementById('btn-close-modal-rendicion')?.addEventListener('click', () => {
+        document.getElementById('modal-rendicion')?.classList.add('hidden');
+      });
+      document.getElementById('btn-rendicion-print')?.addEventListener('click', () => {
+        window.print();
+      });
+      document.getElementById('btn-rendicion-excel')?.addEventListener('click', exportRendicionExcel);
+      document.getElementById('btn-rendicion-whatsapp')?.addEventListener('click', copyRendicionWhatsApp);
+
       document.getElementById('btn-quick-aporte')?.addEventListener('click', () => openAddAporteModal());
       document.getElementById('btn-quick-gasto')?.addEventListener('click', () => openEditGastoModal());
       document.getElementById('btn-add-familia')?.addEventListener('click', () => openEditFamilyModal());
@@ -8135,9 +8465,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         document.getElementById('modal-plantillas-gastos').classList.add('hidden');
       });
 
-      // ========================================================
-      // INVITACIONES & CONFIRMACIONES EVENT LISTENERS
-      // ========================================================
       document.getElementById('select-invitacion-familia')?.addEventListener('change', updateInvitacionPreviewText);
       document.querySelectorAll('input[name="radio-invitacion-tipo"]').forEach(radio => {
         radio.addEventListener('change', (e) => {
@@ -8240,7 +8567,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         document.getElementById('modal-plantillas-gastos').classList.add('hidden');
       });
 
-      // Quick Payment Modal Listeners
       document.getElementById('btn-close-modal-pago-rapido')?.addEventListener('click', () => {
         document.getElementById('modal-pago-rapido').classList.add('hidden');
       });
@@ -8271,7 +8597,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         }
       });
 
-      // Live Modal Gasto Balance Calculation Listeners
       document.getElementById('input-gasto-costo')?.addEventListener('input', updateModalGastoBalancePreview);
       document.getElementById('input-gasto-abonado')?.addEventListener('input', updateModalGastoBalancePreview);
       document.getElementById('btn-modal-gasto-pay-full')?.addEventListener('click', () => {
@@ -8284,12 +8609,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         updateModalGastoBalancePreview();
       });
 
-      // Search Gastos Input Listener
       document.getElementById('search-gasto')?.addEventListener('input', (e) => {
         renderGastos(currentGastosFilter, currentGastosStatusFilter, e.target.value);
       });
 
-      // Gastos Status Filter Buttons Listeners
       document.querySelectorAll('.btn-gasto-status-filter').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.btn-gasto-status-filter').forEach(b => {
@@ -8301,7 +8624,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
       });
       document.getElementById('btn-add-aporte-modal')?.addEventListener('click', () => openAddAporteModal());
 
-      // 5B. Entradas & Salidas Listeners
       document.getElementById('search-flujo')?.addEventListener('input', (e) => {
         renderFlujo(currentFlujoStatusFilter, e.target.value);
       });
@@ -8360,7 +8682,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         showToast(`¡Bienvenidos a la Quinta! Marcamos ${count} personas presentes.`);
       });
 
-      // 5C. View Mode Switch (Familias vs Roles Board)
       const btnViewFamilias = document.getElementById('btn-view-mode-familias');
       const btnViewRoles = document.getElementById('btn-view-mode-roles');
       const familiasList = document.getElementById('familias-list');
@@ -8384,12 +8705,10 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         renderRolesBoard(document.getElementById('search-family')?.value || '');
       });
 
-      // 6. Search Family Input
       document.getElementById('search-family')?.addEventListener('input', (e) => {
         renderFamilias(e.target.value);
       });
 
-      // 7. Gastos Category Filters
       document.querySelectorAll('.btn-cat-filter').forEach(btn => {
         btn.addEventListener('click', () => {
           document.querySelectorAll('.btn-cat-filter').forEach(b => {
@@ -8400,7 +8719,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         });
       });
 
-      // 8. Modals: Open & Close Handlers
       document.getElementById('btn-close-modal-familia').addEventListener('click', () => {
         document.getElementById('modal-familia').classList.add('hidden');
       });
@@ -8444,7 +8762,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         document.getElementById('toast').classList.add('hidden');
       });
 
-      // 9. Form Submissions
       document.getElementById('form-familia').addEventListener('submit', (e) => {
         e.preventDefault();
         const fid = document.getElementById('input-familia-id').value;
@@ -8492,13 +8809,12 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
 
         const isAdmin = currentUserSession && currentUserSession.role === 'admin';
 
-        // Security Guard: Non-admins can strictly only save to their own family
         if (!isAdmin) {
           if (!currentUserSession || !currentUserSession.familyId) {
             showToast("Error de sesión: no tenés una familia asignada.", true);
             return;
           }
-          famId = currentUserSession.familyId; // Enforce own family
+          famId = currentUserSession.familyId;
 
           if (pid) {
             const existingPerson = appState.asistentes.find(a => a.id === pid);
@@ -8617,7 +8933,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         showToast(`¡Aporte de ${formatGs(monto)} registrado para ${person ? person.nombre : 'el aportante'}!`);
       });
 
-      // Wire Aportante select change in modal-aporte
       document.getElementById('select-aporte-persona')?.addEventListener('change', (e) => {
         updateModalAporteFromPerson(e.target.value);
       });
@@ -8639,7 +8954,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         document.getElementById('input-aporte-monto').value = saldo > 0 ? saldo : c;
       });
 
-      // 10. Sharing & WhatsApp Listeners
       document.getElementById('select-share-family')?.addEventListener('change', updateWhatsAppPreview);
       document.getElementById('btn-copy-whatsapp-msg')?.addEventListener('click', () => {
         const text = document.getElementById('whatsapp-preview-text').value;
@@ -8655,7 +8969,6 @@ let currentFamiliasViewMode = 'familias'; // 'familias' | 'roles'
         openAddPersonaModal(famId);
       });
 
-      // Bank Details Copy Listeners
       document.getElementById('btn-copy-alias')?.addEventListener('click', () => {
         copyText('5007901', 'Alias SIPAP copiado: 5007901');
       });
@@ -8679,7 +8992,6 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         window.open(`https://wa.me/?text=${msg}`, '_blank');
       });
 
-      // 11. Supabase Sync & Tools
       document.getElementById('btn-sync-supabase')?.addEventListener('click', () => syncFromSupabase(false));
       document.getElementById('btn-upload-initial-data')?.addEventListener('click', () => autoSyncAllToSupabase(false));
       document.getElementById('btn-reset-demo-data')?.addEventListener('click', () => {
@@ -8691,7 +9003,6 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         }
       });
 
-      // Quinta & Google Maps Events
       document.getElementById('btn-edit-event')?.addEventListener('click', openEditEventModal);
 
       document.getElementById('btn-close-modal-evento')?.addEventListener('click', () => {
@@ -8728,16 +9039,12 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         appState.evento.comodidades = document.getElementById('input-evento-comodidades').value.trim() || 'Piscina libre, parrilla, quincho, mesas y sillas';
 
         saveLocalState();
-        // Datos de la quinta guardados localmente sin requerir tabla en la base de datos
         renderEventVenueDetails();
         renderAll();
         document.getElementById('modal-evento')?.classList.add('hidden');
         showToast("¡Datos y ubicación de la quinta guardados correctamente!");
       });
 
-      // -------------------------------------------------------------
-      // APORTANTES & DIVISIÓN (NIETOS) EVENT LISTENERS
-      // -------------------------------------------------------------
       document.getElementById('search-aportantes')?.addEventListener('input', (e) => {
         renderAportantesDivision(currentAportantesFilter, e.target.value);
       });
@@ -8753,9 +9060,6 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
       });
 
       document.getElementById('btn-select-suggested-grandchildren')?.addEventListener('click', () => {
-        // Suggested grandchildren across families
-        // a_6: Jorge Ramírez, a_15: Luján Cabral, a_16: Denis Cabral, a_31: Angélica Vargas, a_32: Pablo Insfrán,
-        // a_4: Jonathan, a_5: Junior, a_9: Rodrigo, a_17: Elías, a_23: Jesús, a_28: Monserrat
         appState.aportantes = ['a_6', 'a_15', 'a_16', 'a_31', 'a_32', 'a_4', 'a_5', 'a_9', 'a_17', 'a_23', 'a_28'];
         saveLocalState();
         renderAll();
@@ -8769,9 +9073,6 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         showToast("Todos los aportantes fueron desmarcados.");
       });
 
-      // -------------------------------------------------------------
-      // GOOGLE FOTOS COMPARTIDO EVENT LISTENERS
-      // -------------------------------------------------------------
       document.getElementById('btn-save-google-photos-url')?.addEventListener('click', () => {
         const val = document.getElementById('input-google-photos-url')?.value.trim();
         if (val) {
@@ -8790,7 +9091,6 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         copyText(url, "Enlace de Google Fotos copiado");
       });
 
-      // Camera input listeners (Admin & Guest)
       function handleCameraInput(inputEl, previewCardEl, previewGridEl) {
         if (!inputEl) return;
         inputEl.addEventListener('change', (e) => {
@@ -8839,7 +9139,6 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         if (cameraGuest) cameraGuest.value = '';
       });
 
-      // 10B. Guest Navigation Tabs Listeners
       document.querySelectorAll('.guest-tab-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           const tab = btn.getAttribute('data-guest-tab');
@@ -8891,16 +9190,13 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         });
       });
 
-      // 11A. Start Live Countdown Timer
       startCountdownTimer();
 
-      // 11B. Initialize Card Studio & Mural
       initCardStudioEvents();
       switchCardMode('abuela');
       renderMuralAbuela();
       setTimeout(drawCanvasCard, 100);
 
-      // 12. Apply User Session View
       applyUserSession();
 
       if (invParam === '1' || invParam === 'true') {
@@ -8908,10 +9204,8 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         openInvitacionView(famIdToOpen);
       }
 
-      // 13. Auto-sync on startup from Supabase (silent)
       syncFromSupabase(true);
 
-      // 14. Auto-sync on page close or app switch (visibility change & beforeunload)
       window.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {
           autoSyncAllToSupabase(true);

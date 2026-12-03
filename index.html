@@ -655,7 +655,7 @@
                   <h4 id="event-venue-name" class="font-bold text-slate-900 text-sm">Quinta Kera Yvoty</h4>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Predio Oficial</span>
                 </div>
-                <p id="event-venue-details" class="text-xs text-slate-500 mt-0.5">Ciudad del Este, Paraguay • 09:00 a 21:00 hs (9am a 9pm) • Entrada libre con piscina y parrilla</p>
+                <p id="event-venue-details" class="text-xs text-slate-500 mt-0.5">Caazapá, Paraguay • 09:00 a 21:00 hs (9am a 9pm) • Entrada libre con piscina y parrilla</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -881,7 +881,11 @@
                 <button type="button" id="btn-open-plantillas-gastos" class="px-3.5 py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all flex items-center gap-1.5" title="Ver sugerencias habituales para la quinta">
                   <span>⚡ Plantillas Rápidas</span>
                 </button>
-                <button type="button" id="btn-add-gasto" class="px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5">
+                <button type="button" id="btn-add-presupuesto" class="px-3.5 py-2.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-semibold text-xs sm:text-sm transition-all flex items-center gap-1.5" title="Agregar un nuevo ítem al presupuesto de la quinta">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                  + Nuevo Ítem Presupuesto
+                </button>
+                <button type="button" id="btn-add-gasto" class="px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-1.5" title="Registrar un pago o gasto asignado a un ítem ya existente en el presupuesto">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
                   + Cargar Gasto
                 </button>
@@ -1944,7 +1948,7 @@
                     <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base font-bold">📍</span>
                     <div>
                       <h4 id="guest-quinta-name-mini" class="font-bold text-slate-900 text-sm">Quinta Kera Yvoty</h4>
-                      <p id="guest-quinta-direccion-mini" class="text-xs text-slate-500 truncate max-w-[200px]">Ciudad del Este, Paraguay</p>
+                      <p id="guest-quinta-direccion-mini" class="text-xs text-slate-500 truncate max-w-[200px]">Caazapá, Paraguay</p>
                     </div>
                   </div>
                   <button type="button" id="btn-shortcut-to-guest-quinta" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
@@ -2092,7 +2096,7 @@
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
                 <span class="text-slate-400 font-bold block uppercase tracking-wider text-[10px]">📍 Dirección / Referencia</span>
-                <span id="guest-quinta-direccion" class="font-extrabold text-slate-900 text-sm block">Ciudad del Este, Paraguay</span>
+                <span id="guest-quinta-direccion" class="font-extrabold text-slate-900 text-sm block">Caazapá, Paraguay</span>
                 <span class="text-[11px] text-slate-500 block">Acceso pavimentado con estacionamiento</span>
               </div>
               <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
@@ -2218,7 +2222,7 @@
               <div class="space-y-1">
                 <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full text-white border border-white/10">👑 Mural de los Nietos</span>
                 <h3 class="text-xl font-extrabold text-white">Dedicatorias de Amor para la Abuela Angelina</h3>
-                <p class="text-xs text-rose-100">Mirá todas las tarjetas que ya le dedicamos entre los nietos de la familia.</p>
+                <p class="text-xs text-rose-100">Mirá todas las tarjetas que ya le dedicamos para el gran encuentro en Quinta Kera Yvoty, Caazapá.</p>
               </div>
               <button type="button" id="btn-guest-mural-add-card" class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-xs shadow-md transition-all shrink-0">
                 + Sumar Mi Tarjeta
@@ -2316,8 +2320,8 @@
       <div id="view-invitacion" class="hidden space-y-6">
         
         <!-- Navigation Bar / Back button inside Invitation View -->
-        <div class="flex items-center justify-between bg-white/80 backdrop-blur-md p-4 rounded-2xl border border-slate-200/80 shadow-apple-sm">
-          <button type="button" id="btn-back-from-invitation" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 bg-white/90 backdrop-blur-md p-3.5 sm:p-4 rounded-2xl border border-amber-200/70 shadow-apple-sm">
+          <button type="button" id="btn-back-from-invitation" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm transition-all flex items-center gap-2">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
             Volver a la Plataforma
           </button>
@@ -2330,9 +2334,9 @@
             </select>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button type="button" id="btn-open-card-from-invitation-view" class="px-3.5 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm">
-              <span>🎨 Ver Tarjeta Gráfica PNG</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="btn-open-card-from-invitation-view" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm">
+              <span>🎨 Diseñar Tarjeta PNG</span>
             </button>
             <button type="button" id="btn-invitacion-share-wa-top" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all flex items-center gap-1.5 shadow-sm">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.179.182-.077.357.101.174.452.744.97 1.206.666.594 1.229.778 1.403.865.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.144.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
@@ -2342,55 +2346,56 @@
         </div>
 
         <!-- The Breathtaking Luxury Invitation Card -->
-        <div class="bg-gradient-to-b from-amber-50/90 via-white to-rose-50/50 rounded-3xl p-6 sm:p-10 shadow-apple-float border border-amber-200/90 text-center max-w-3xl mx-auto space-y-6 relative overflow-hidden">
+        <div class="bg-gradient-to-b from-amber-50 via-white to-rose-50/70 rounded-[2rem] p-6 sm:p-10 shadow-apple-float border-2 border-amber-300/70 ring-1 ring-amber-200/50 text-center max-w-3xl mx-auto space-y-6 relative overflow-hidden">
           
           <!-- Background Ambient Glow -->
-          <div class="absolute -top-16 -right-16 w-60 h-60 bg-amber-400/10 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -bottom-16 -left-16 w-60 h-60 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -top-16 -right-16 w-64 h-64 bg-amber-400/15 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -bottom-16 -left-16 w-64 h-64 bg-rose-400/15 rounded-full blur-3xl pointer-events-none"></div>
 
           <!-- Decorative Golden Badge -->
           <div class="relative z-10 flex flex-col items-center space-y-3">
-            <div class="w-16 h-16 rounded-3xl bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-apple-float">
+            <div class="w-18 h-18 p-3.5 rounded-3xl bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 text-white flex items-center justify-center text-3xl shadow-apple-float ring-4 ring-amber-100">
               👑
             </div>
-            <div class="space-y-1">
-              <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-amber-100 text-amber-900 border border-amber-200">
+            <div class="space-y-1.5">
+              <span class="inline-block px-3.5 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-amber-100 text-amber-900 border border-amber-300/80 shadow-sm">
                 Invitación de Honor • Familia Paiva
               </span>
-              <h2 id="invitacion-card-fam-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2">
+              <h2 id="invitacion-card-fam-title" class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mt-2 font-serif">
                 Familia Ramírez Paiva
               </h2>
-              <p class="text-xs sm:text-sm text-slate-500 font-medium">1 de Enero de 2027 • Quinta Kera Yvoty • Ciudad del Este</p>
+              <p class="text-xs sm:text-sm text-amber-900/80 font-semibold">1 de Enero de 2027 • Quinta Kera Yvoty • Caazapá, Paraguay</p>
             </div>
           </div>
 
           <!-- The Emotional Letter to the Family -->
-          <div class="relative z-10 prose text-slate-700 leading-relaxed text-sm sm:text-base max-w-2xl mx-auto space-y-4 my-6 text-left bg-white/90 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-amber-200/80 shadow-apple-sm">
+          <div class="relative z-10 prose text-slate-700 leading-relaxed text-sm sm:text-base max-w-2xl mx-auto space-y-4 my-6 text-left bg-white/95 backdrop-blur-md p-6 sm:p-8 rounded-3xl border border-amber-200 shadow-apple-sm">
             <p class="font-serif italic text-base sm:text-lg text-slate-800 leading-snug border-l-4 border-amber-400 pl-4 py-1">
               "Hay momentos en la vida que merecen una pausa en el tiempo, un abrazo interminable y una celebración con el alma..."
             </p>
             
             <p>
-              Con profundo cariño, inmenso respeto y el corazón lleno de gratitud, <strong>todos los nietos y la familia Paiva</strong> tenemos el altísimo honor de invitarle a usted y a sus seres queridos a un acontecimiento único y extraordinario:
+              Con profundo cariño, inmenso respeto y el corazón lleno de gratitud, <strong>todos los nietos y la familia Paiva</strong> tenemos el altísimo honor de invitarle a usted y a sus seres queridos a un acontecimiento único y extraordinario en <strong>Caazapá</strong>:
             </p>
 
-            <div class="p-4 rounded-2xl bg-gradient-to-r from-amber-50 to-rose-50 border border-amber-200/80 text-center space-y-1">
-              <span class="text-xs uppercase font-extrabold tracking-wider text-amber-800">Acontecimiento Especial</span>
-              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">
+            <div class="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 via-rose-50 to-amber-50 border border-amber-300/70 text-center space-y-1.5 shadow-sm">
+              <span class="text-[11px] uppercase font-extrabold tracking-widest text-amber-800 block">👑 Homenaje Central a Doña Angelina Sosa</span>
+              <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 font-serif">
                 ✨ Gran Encuentro Familiar & Agasajo de Honor a la Abuela, Padres y Tíos ✨
               </h3>
+              <p class="text-xs text-rose-800/90 font-medium">Un día entero pensado para abrazar, celebrar y honrar a nuestra querida Abuela Angelina rodeada de toda su descendencia.</p>
             </div>
 
             <p>
               Este encuentro ha sido soñado y organizado con todo el amor filial para rendirles un <strong>cálido y merecido agasajo de parte de sus hijos y nietos</strong>, reconociendo su ejemplo, su entrega incondicional y la hermosa unión que nos hermana. A la vez, será el gran día de fiesta y reencuentro de primos, tíos y todas las generaciones de nuestra familia.
             </p>
 
-            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200/60 text-xs sm:text-sm text-amber-950 space-y-1.5">
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80 text-xs sm:text-sm text-amber-950 space-y-1.5">
               <strong class="font-bold flex items-center gap-1.5 text-amber-900">
                 <span>🌸</span> Ustedes son nuestros Invitados de Honor:
               </strong>
               <p class="text-slate-700">
-                Su única labor en este día es venir con el corazón abierto, compartir anécdotas, disfrutar del gran asado criollo preparado con cariño, relajarse en la piscina y dejarse consentir por nosotros. La colaboración económica de la quinta y el asado es cubierta íntegramente por los nietos.
+                Su única labor en este día es venir con el corazón abierto, compartir anécdotas, disfrutar del gran asado criollo preparado con cariño, relajarse en la piscina de la Quinta Kera Yvoty y dejarse consentir por nosotros. La colaboración económica de la quinta y el asado es cubierta íntegramente por los nietos.
               </p>
             </div>
           </div>
@@ -2412,7 +2417,7 @@
             <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-1">
               <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">📍 Lugar</span>
               <span class="font-bold text-slate-900 text-sm block">Quinta Kera Yvoty</span>
-              <span class="text-[11px] text-slate-500 block">Ciudad del Este</span>
+              <span class="text-[11px] text-slate-500 block">Caazapá, Paraguay</span>
             </div>
 
             <div class="p-3.5 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-1">
@@ -2817,31 +2822,42 @@
     <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-apple-float border border-slate-100 space-y-4">
       <div class="flex justify-between items-center border-b border-slate-100 pb-3">
         <div>
-          <h3 class="font-bold text-slate-900 text-base">Registrar Pago a Proveedor</h3>
-          <p id="pago-rapido-gasto-title" class="text-xs text-slate-500">Detalle del gasto</p>
+          <h3 class="font-bold text-slate-900 text-base">Cargar Gasto desde Presupuesto</h3>
+          <p id="pago-rapido-gasto-title" class="text-xs text-slate-500">Seleccioná un ítem del presupuesto para imputar el pago</p>
         </div>
         <button id="btn-close-modal-pago-rapido" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
 
-      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 text-xs">
-        <div class="flex justify-between text-slate-600">
-          <span>Costo presupuestado:</span>
-          <span id="pago-rapido-costo" class="font-bold text-slate-900">Gs. 0</span>
-        </div>
-        <div class="flex justify-between text-slate-600">
-          <span>Ya abonado a la fecha:</span>
-          <span id="pago-rapido-ya-abonado" class="font-bold text-emerald-600">Gs. 0</span>
-        </div>
-        <div class="flex justify-between text-slate-800 pt-1.5 border-t border-slate-200 font-bold">
-          <span>Saldo pendiente actual:</span>
-          <span id="pago-rapido-saldo-actual" class="text-rose-600 font-extrabold text-sm">Gs. 0</span>
-        </div>
-      </div>
-
       <form id="form-pago-rapido" class="space-y-3.5 text-xs sm:text-sm">
         <input type="hidden" id="pago-rapido-gasto-id">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="select-pago-rapido-gasto" class="block font-semibold text-slate-700">Ítem del Presupuesto:</label>
+            <button type="button" id="btn-pago-rapido-ir-presupuesto" class="text-[11px] font-semibold text-indigo-600 hover:text-indigo-800 hover:underline">
+              + Agregar al presupuesto
+            </button>
+          </div>
+          <select id="select-pago-rapido-gasto" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 font-semibold text-slate-900">
+          </select>
+          <p class="text-[11px] text-slate-400 mt-1">Todo gasto debe ir asignado a un ítem ya creado en el presupuesto.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Costo presupuestado:</span>
+            <span id="pago-rapido-costo" class="font-bold text-slate-900">Gs. 0</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>Ya abonado a la fecha:</span>
+            <span id="pago-rapido-ya-abonado" class="font-bold text-emerald-600">Gs. 0</span>
+          </div>
+          <div class="flex justify-between text-slate-800 pt-1.5 border-t border-slate-200 font-bold">
+            <span>Saldo pendiente actual:</span>
+            <span id="pago-rapido-saldo-actual" class="text-rose-600 font-extrabold text-sm">Gs. 0</span>
+          </div>
+        </div>
         <div>
           <label for="input-pago-rapido-monto" class="block font-semibold text-slate-700 mb-1">Monto que vas a abonar ahora (Gs.):</label>
           <input type="number" id="input-pago-rapido-monto" required min="1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-500 font-bold text-slate-900">
@@ -3000,7 +3016,7 @@
           <label for="input-evento-direccion" class="block font-semibold text-slate-700 mb-1">
             Dirección o Referencia de Llegada:
           </label>
-          <input type="text" id="input-evento-direccion" placeholder="Ej. Km 7 Monday, a 500m de la Avda. San Blas, Ciudad del Este" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-medium outline-none focus:bg-white focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-all">
+          <input type="text" id="input-evento-direccion" placeholder="Ej. Quinta Kera Yvoty, Caazapá, Paraguay" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 font-medium outline-none focus:bg-white focus:ring-2 focus:ring-blue-100 focus:border-blue-500 transition-all">
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -3134,7 +3150,7 @@ CREATE TABLE IF NOT EXISTS public.evento (
     nombre TEXT DEFAULT 'Encuentro de Primos, Tíos y Agasajo a la Abuela',
     fecha TEXT DEFAULT '1 de Enero de 2027',
     lugar TEXT DEFAULT 'Quinta Kera Yvoty',
-    direccion TEXT DEFAULT 'Ciudad del Este, Paraguay',
+    direccion TEXT DEFAULT 'Caazapá, Paraguay',
     google_maps_url TEXT DEFAULT '',
     horario TEXT DEFAULT 'Desde las 09:00 hs a 21:00 hs (9am a 9pm)',
     comodidades TEXT DEFAULT 'Piscina libre, quincho, parrilla, mesas y sillas',
@@ -3259,7 +3275,7 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Configuración del Evento:
 INSERT INTO public.evento (id, nombre, fecha, lugar, direccion, google_maps_url, horario, comodidades, google_photos_url) VALUES
-('evento_principal', 'Encuentro de Primos, Tíos y Agasajo a la Abuela', '1 de Enero de 2027', 'Quinta Kera Yvoty', 'Ciudad del Este, Paraguay', 'https://share.google/pjj1BzNUJ9KyJBnMn', 'Desde las 09:00 hs a 21:00 hs (9am a 9pm)', 'Piscina libre, quincho, parrilla, mesas y sillas', 'https://photos.app.goo.gl/EncuentroFamiliar2027')
+('evento_principal', 'Encuentro de Primos, Tíos y Agasajo a la Abuela', '1 de Enero de 2027', 'Quinta Kera Yvoty', 'Caazapá, Paraguay', 'https://share.google/pjj1BzNUJ9KyJBnMn', 'Desde las 09:00 hs a 21:00 hs (9am a 9pm)', 'Piscina libre, quincho, parrilla, mesas y sillas', 'https://photos.app.goo.gl/EncuentroFamiliar2027')
 ON CONFLICT (id) DO NOTHING;
 
 -- ¡Listo! Todas las tablas, permisos y datos iniciales quedan creados en Supabase.
@@ -3321,7 +3337,7 @@ ON CONFLICT (id) DO NOTHING;
         nombre: "Encuentro de Primos, Tíos y Agasajo a la Abuela",
         fecha: "1 de Enero de 2027",
         lugar: "Quinta Kera Yvoty",
-        direccion: "Ciudad del Este, Paraguay",
+        direccion: "Caazapá, Paraguay",
         google_maps_url: "https://share.google/pjj1BzNUJ9KyJBnMn",
         horario: "Desde las 09:00 hs a 21:00 hs (9am a 9pm)",
         comodidades: "Piscina libre, quincho, parrilla, mesas, sillas y amplio espacio al aire libre",
@@ -3519,7 +3535,7 @@ ON CONFLICT (id) DO NOTHING;
             parsed.evento.nombre = "Encuentro de Primos, Tíos y Agasajo a la Abuela";
             parsed.evento.fecha = "1 de Enero de 2027";
             parsed.evento.lugar = "Quinta Kera Yvoty";
-            parsed.evento.direccion = "Ciudad del Este, Paraguay";
+            parsed.evento.direccion = "Caazapá, Paraguay";
             parsed.evento.google_maps_url = "https://share.google/pjj1BzNUJ9KyJBnMn";
             parsed.evento.horario = "Desde las 09:00 hs a 21:00 hs (9am a 9pm)";
             parsed.evento.comodidades = "Piscina libre, quincho, parrilla, mesas, sillas y amplio espacio al aire libre";
@@ -5380,7 +5396,7 @@ ON CONFLICT (id) DO NOTHING;
           <div>
             <span class="text-[10px] font-extrabold uppercase tracking-widest text-blue-700 block">Rendición Oficial de Cuentas & Logística</span>
             <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">${ev.nombre || 'Encuentro de Primos, Tíos y Agasajo a la Abuela'}</h2>
-            <p class="text-xs text-slate-600 mt-0.5">${ev.fecha || '1 de Enero de 2027'} • ${ev.lugar || 'Quinta Kera Yvoty'} (${ev.direccion || 'Ciudad del Este'})</p>
+            <p class="text-xs text-slate-600 mt-0.5">${ev.fecha || '1 de Enero de 2027'} • ${ev.lugar || 'Quinta Kera Yvoty'} (${ev.direccion || 'Caazapá'})</p>
           </div>
           <div class="text-left sm:text-right text-xs text-slate-600">
             <span class="block font-bold text-slate-900">Coordinador: Jorge Armando Ramírez Paiva</span>
@@ -5565,7 +5581,7 @@ ON CONFLICT (id) DO NOTHING;
           const resumenRows = [
             ["RENDICIÓN DE CUENTAS OFICIAL - ENCUENTRO FAMILIAR 2027"],
             ["Evento", appState.evento?.nombre || "Encuentro de Primos, Tíos y Agasajo a la Abuela"],
-            ["Lugar", `${appState.evento?.lugar || 'Quinta Kera Yvoty'} (${appState.evento?.direccion || 'Ciudad del Este'})`],
+            ["Lugar", `${appState.evento?.lugar || 'Quinta Kera Yvoty'} (${appState.evento?.direccion || 'Caazapá'})`],
             ["Fecha del Evento", appState.evento?.fecha || "1 de Enero de 2027"],
             ["Coordinador", "Jorge Armando Ramírez Paiva"],
             ["Fecha de Exportación", fechaHoy],
@@ -6289,7 +6305,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       const namesPreview = members.map(m => m.nombre).slice(0, 3).join(', ') + (members.length > 3 ? '...' : '');
 
       if (tipo === 'honor') {
-        return `👑 *INVITACIÓN DE HONOR • ENCUENTRO FAMILIAR 2027* 🌴\n_Querida Familia ${fam.nombre} (${namesPreview})_\n\nCon inmenso amor, respeto y gratitud en el corazón, todos los nietos y la familia Paiva tenemos el honor de invitarle a usted y a sus seres queridos a un acontecimiento muy especial:\n\n✨ *Gran Encuentro Familiar & Agasajo de Honor a la Abuela, Padres y Tíos* ✨\n\nEste *1 de Enero de 2027* nos reuniremos en la quinta familiar para celebrar un cálido y merecido agasajo de parte de sus hijos y nietos, y a la vez compartir el reencuentro de toda nuestra gran familia con la abuela como reina de nuestro homenaje.\n\n🌸 *Ustedes son nuestros Invitados de Honor:*\nNo tienen que preocuparse por ningún gasto ni logística; todo ha sido dispuesto por los nietos con cariño. Su presencia, sus sonrisas y el abrazo familiar son nuestro mayor regalo.\n\n📍 *Lugar:* Quinta Kera Yvoty • Ciudad del Este\n⏰ *Horario:* Desde las 9am a 9pm (09:00 a 21:00 hs)\n📍 *Ubicación GPS:* https://share.google/pjj1BzNUJ9KyJBnMn\n🏊 *Actividades:* Pileta libre, gran asado criollo, música, torta familiar y fotos de recuerdo.\n\n👉 *Tocá este enlace para abrir tu tarjeta de invitación y confirmar la asistencia de tu familia:*\n${link}\n\n¡Esperamos su valiosa confirmación! Con todo nuestro cariño,\n_Los Nietos & Familia Paiva_ ❤️`;
+        return `👑 *INVITACIÓN DE HONOR • ENCUENTRO FAMILIAR 2027* 🌴\n_Querida Familia ${fam.nombre} (${namesPreview})_\n\nCon inmenso amor, respeto y gratitud en el corazón, todos los nietos y la familia Paiva tenemos el honor de invitarle a usted y a sus seres queridos a un acontecimiento muy especial:\n\n✨ *Gran Encuentro Familiar & Agasajo de Honor a la Abuela, Padres y Tíos* ✨\n\nEste *1 de Enero de 2027* nos reuniremos en la quinta familiar para celebrar un cálido y merecido agasajo de parte de sus hijos y nietos, y a la vez compartir el reencuentro de toda nuestra gran familia con la abuela como reina de nuestro homenaje.\n\n🌸 *Ustedes son nuestros Invitados de Honor:*\nNo tienen que preocuparse por ningún gasto ni logística; todo ha sido dispuesto por los nietos con cariño. Su presencia, sus sonrisas y el abrazo familiar son nuestro mayor regalo.\n\n📍 *Lugar:* Quinta Kera Yvoty • Caazapá\n⏰ *Horario:* Desde las 9am a 9pm (09:00 a 21:00 hs)\n📍 *Ubicación GPS:* https://share.google/pjj1BzNUJ9KyJBnMn\n🏊 *Actividades:* Pileta libre, gran asado criollo, música, torta familiar y fotos de recuerdo.\n\n👉 *Tocá este enlace para abrir tu tarjeta de invitación y confirmar la asistencia de tu familia:*\n${link}\n\n¡Esperamos su valiosa confirmación! Con todo nuestro cariño,\n_Los Nietos & Familia Paiva_ ❤️`;
       } else {
         return `🌴 *¡GRAN ENCUENTRO DE PRIMOS, TÍOS Y AGASAJO A LA ABUELA 2027!* 🎉\n_¡Hola, Familia ${fam.nombre}!_\n\nNos preparamos para el día más esperado: ¡el *1 de Enero de 2027 en la Quinta Kera Yvoty!*\nHorario: De 9am a 9pm • Ubicación GPS: https://share.google/pjj1BzNUJ9KyJBnMn\nVamos a compartir un gran asado, pileta libre todo el día, tereré rupa, anécdotas inolvidables y el homenaje central a nuestra querida abuela.\n\n👉 *Ingresá acá para ver tu tarjeta de invitación y confirmar quiénes asisten por tu familia:*\n${link}\n\n¡Confirmá la presencia de tus integrantes para que reservemos los cortes del asado y comodidades! 🥩🏊✨`;
       }
@@ -6536,7 +6552,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
         tema: currentCardTheme,
         mensaje,
         fecha: '1 de Enero de 2027',
-        lugar: 'Quinta Kera Yvoty • Ciudad del Este'
+        lugar: 'Quinta Kera Yvoty • Caazapá'
       };
     }
 
@@ -6627,13 +6643,21 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       drawCorner(innerPad + 8, H - innerPad - 8, 1, -1);
       drawCorner(W - innerPad - 8, H - innerPad - 8, -1, -1);
 
-      const topCenterY = 145;
+      const topCenterY = 140;
       ctx.save();
+      ctx.beginPath();
+      ctx.arc(W / 2, topCenterY, 44, 0, Math.PI * 2);
+      ctx.fillStyle = data.tema === 'oro_marfil' ? 'rgba(212, 175, 55, 0.14)' : 'rgba(255, 255, 255, 0.09)';
+      ctx.fill();
+      ctx.strokeStyle = primaryGold;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
       ctx.fillStyle = primaryGold;
-      ctx.font = '54px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
+      ctx.font = '50px "Apple Color Emoji", "Segoe UI Emoji", sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(data.tipo === 'abuela' ? '👑' : (data.tipo === 'padres' ? '❤️' : '🌴'), W / 2, topCenterY);
+      ctx.fillText(data.tipo === 'abuela' ? '👑' : (data.tipo === 'padres' ? '❤️' : '🌴'), W / 2, topCenterY + 2);
       ctx.restore();
 
       ctx.save();
@@ -6641,7 +6665,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       ctx.font = 'bold 22px -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif';
       ctx.textAlign = 'center';
       ctx.letterSpacing = '4px';
-      const eventBannerText = "ENCUENTRO FAMILIAR 2027 • QUINTA KERA YVOTY • CDE";
+      const eventBannerText = "ENCUENTRO FAMILIAR 2027 • QUINTA KERA YVOTY • CAAZAPÁ";
       ctx.fillText(eventBannerText, W / 2, topCenterY + 62);
       ctx.restore();
 
@@ -6658,10 +6682,10 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       ctx.fillStyle = data.tema === 'oro_marfil' ? '#78350f' : '#fde047';
       ctx.font = 'bold 30px Georgia, "Times New Roman", serif';
       ctx.textAlign = 'center';
-      let titleHeader = "HOMENAJE DE HONOR & GRATITUD";
+      let titleHeader = "REINA DEL ENCUENTRO • HOMENAJE DE HONOR";
       if (data.tipo === 'padres') titleHeader = "INVITACIÓN DE HONOR FILIAL";
       if (data.tipo === 'familia') titleHeader = "INVITACIÓN DE HONOR FAMILIAR";
-      ctx.fillText(titleHeader, W / 2, 280);
+      ctx.fillText(titleHeader, W / 2, 276);
       ctx.restore();
 
       ctx.save();
@@ -6755,7 +6779,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       const badges = [
         { icon: "🗓️", label: "1 de Enero de 2027", sub: "Año Nuevo" },
         { icon: "⏰", label: "09:00 a 21:00 hs", sub: "9am a 9pm" },
-        { icon: "📍", label: "Quinta Kera Yvoty", sub: "Ciudad del Este" },
+        { icon: "📍", label: "Quinta Kera Yvoty", sub: "Caazapá, Paraguay" },
         { icon: "🥩", label: "Gran Asado & Pileta", sub: "Piscina Libre" }
       ];
 
@@ -6831,7 +6855,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
 
       let msg = "";
       if (data.tipo === 'abuela') {
-        msg = `👑 *HOMENAJE DE HONOR A NUESTRA QUERIDA ABUELA ANGELINA* 🌸\n_De su nieto(a): ${data.emisor}_\n\n"${data.mensaje}"\n\nTe esperamos este *1 de Enero de 2027* en la *Quinta Kera Yvoty (Ciudad del Este)* para agasajarte en grande con pileta, asado y toda tu familia unida. ¡Sos nuestra Invitada de Honor! ❤️`;
+        msg = `👑 *HOMENAJE DE HONOR A NUESTRA QUERIDA ABUELA ANGELINA* 🌸\n_De su nieto(a): ${data.emisor}_\n\n"${data.mensaje}"\n\nTe esperamos este *1 de Enero de 2027* en la *Quinta Kera Yvoty (Caazapá)* para agasajarte en grande con pileta, asado y toda tu familia unida. ¡Sos nuestra Invitada de Honor! ❤️`;
       } else if (data.tipo === 'padres') {
         msg = `❤️ *INVITACIÓN DE HONOR FILIAL • PARA MIS AMADOS PADRES* 🌴\n_De su hijo(a): ${data.emisor}_\n\n"${data.mensaje}"\n\nQueridos Papá y Mamá (${data.destinatario}): Los esperamos este *1 de Enero de 2027 en la Quinta Kera Yvoty*. Su única tarea es venir a disfrutar; todo el encuentro es un regalo de sus hijos y nietos. ¡Los amamos! 🥩🏊✨`;
       } else {
@@ -6997,7 +7021,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
         btn.addEventListener('click', () => {
           const emisor = decodeURIComponent(btn.getAttribute('data-emisor'));
           const mensaje = decodeURIComponent(btn.getAttribute('data-mensaje'));
-          const msg = `👑 *HOMENAJE A LA ABUELA ANGELINA EN EL MURAL FAMILIAR* 🌸\n_De su nieto(a): ${emisor}_\n\n"${mensaje}"\n\n📍 *1 de Enero de 2027 • Quinta Kera Yvoty (Ciudad del Este)* • 9am a 9pm • GPS: https://share.google/pjj1BzNUJ9KyJBnMn\nOrganizado con amor por todos sus nietos ❤️`;
+          const msg = `👑 *HOMENAJE A LA ABUELA ANGELINA EN EL MURAL FAMILIAR* 🌸\n_De su nieto(a): ${emisor}_\n\n"${mensaje}"\n\n📍 *1 de Enero de 2027 • Quinta Kera Yvoty (Caazapá)* • 9am a 9pm • GPS: https://share.google/pjj1BzNUJ9KyJBnMn\nOrganizado con amor por todos sus nietos ❤️`;
           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
         });
       });
@@ -7445,7 +7469,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
         btn.addEventListener('click', () => {
           const emisor = decodeURIComponent(btn.getAttribute('data-emisor'));
           const mensaje = decodeURIComponent(btn.getAttribute('data-mensaje'));
-          const msg = `👑 *HOMENAJE A LA ABUELA ANGELINA EN EL MURAL FAMILIAR* 🌸\n_De su nieto(a): ${emisor}_\n\n"${mensaje}"\n\n📍 *1 de Enero de 2027 • Quinta Kera Yvoty (Ciudad del Este)* • 9am a 9pm • GPS: https://share.google/pjj1BzNUJ9KyJBnMn\nOrganizado con amor por todos sus nietos ❤️`;
+          const msg = `👑 *HOMENAJE A LA ABUELA ANGELINA EN EL MURAL FAMILIAR* 🌸\n_De su nieto(a): ${emisor}_\n\n"${mensaje}"\n\n📍 *1 de Enero de 2027 • Quinta Kera Yvoty (Caazapá)* • 9am a 9pm • GPS: https://share.google/pjj1BzNUJ9KyJBnMn\nOrganizado con amor por todos sus nietos ❤️`;
           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
         });
       });
@@ -7561,7 +7585,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
     function renderEventVenueDetails() {
       const ev = appState.evento || {};
       const lugar = ev.lugar || "Quinta Kera Yvoty";
-      const dir = ev.direccion || "Ciudad del Este, Paraguay";
+      const dir = ev.direccion || "Caazapá, Paraguay";
       const mapsUrl = ev.google_maps_url || "https://share.google/pjj1BzNUJ9KyJBnMn";
       const horario = ev.horario || "Desde las 09:00 hs a 21:00 hs (9am a 9pm)";
       const comodidades = ev.comodidades || "Piscina libre, quincho, parrilla, mesas, sillas y amplio espacio al aire libre";
@@ -7634,7 +7658,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       const ev = appState.evento || {};
       document.getElementById('input-evento-lugar').value = ev.lugar || 'Quinta Kera Yvoty';
       document.getElementById('input-evento-maps-url').value = ev.google_maps_url || '';
-      document.getElementById('input-evento-direccion').value = ev.direccion || 'Ciudad del Este, Paraguay';
+      document.getElementById('input-evento-direccion').value = ev.direccion || 'Caazapá, Paraguay';
       document.getElementById('input-evento-horario').value = ev.horario || 'Desde las 09:00 hs a 21:00 hs (9am a 9pm)';
       document.getElementById('input-evento-fecha').value = ev.fecha || '1 de Enero de 2027';
       document.getElementById('input-evento-comodidades').value = ev.comodidades || 'Piscina libre, parrilla, quincho, mesas y sillas';
@@ -7874,27 +7898,87 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       modal.classList.remove('hidden');
     }
 
-    function openPagoRapidoModal(gastoId) {
-      if (currentUserSession && currentUserSession.role !== 'admin') {
-        showToast("Solo el administrador puede abonar gastos", true);
+    function syncPagoRapidoSelectedItem(gastoId) {
+      const g = (appState.gastos || []).find(x => x.id === gastoId);
+      const hiddenId = document.getElementById('pago-rapido-gasto-id');
+      const titleEl = document.getElementById('pago-rapido-gasto-title');
+      const costoEl = document.getElementById('pago-rapido-costo');
+      const abonadoEl = document.getElementById('pago-rapido-ya-abonado');
+      const saldoEl = document.getElementById('pago-rapido-saldo-actual');
+      const inputMonto = document.getElementById('input-pago-rapido-monto');
+      const btnLiquidar = document.getElementById('btn-pago-rapido-liquidar-todo');
+
+      if (!g) {
+        if (hiddenId) hiddenId.value = '';
+        if (titleEl) titleEl.textContent = 'Sin ítems en el presupuesto';
+        if (costoEl) costoEl.textContent = 'Gs. 0';
+        if (abonadoEl) abonadoEl.textContent = 'Gs. 0';
+        if (saldoEl) saldoEl.textContent = 'Gs. 0';
+        if (inputMonto) { inputMonto.value = ''; inputMonto.max = 0; }
         return;
       }
-      const g = appState.gastos.find(x => x.id === gastoId);
-      if (!g) return;
 
       const costo = Number(g.costo_total || 0);
       const abonado = Number(g.total_abonado || 0);
       const saldo = Math.max(0, costo - abonado);
 
-      document.getElementById('pago-rapido-gasto-id').value = g.id;
-      document.getElementById('pago-rapido-gasto-title').textContent = `${g.descripcion} (${g.categoria})`;
-      document.getElementById('pago-rapido-costo').textContent = formatGs(costo);
-      document.getElementById('pago-rapido-ya-abonado').textContent = formatGs(abonado);
-      document.getElementById('pago-rapido-saldo-actual').textContent = formatGs(saldo);
+      if (hiddenId) hiddenId.value = g.id;
+      if (titleEl) titleEl.textContent = `${g.descripcion} (${g.categoria})`;
+      if (costoEl) costoEl.textContent = formatGs(costo);
+      if (abonadoEl) abonadoEl.textContent = formatGs(abonado);
+      if (saldoEl) saldoEl.textContent = formatGs(saldo);
 
-      const inputMonto = document.getElementById('input-pago-rapido-monto');
-      inputMonto.value = saldo;
-      inputMonto.max = saldo;
+      if (inputMonto) {
+        inputMonto.value = saldo > 0 ? saldo : '';
+        inputMonto.max = saldo;
+        inputMonto.disabled = saldo <= 0;
+        inputMonto.placeholder = saldo <= 0 ? 'Ítem ya saldado al 100%' : '0';
+      }
+      if (btnLiquidar) {
+        btnLiquidar.disabled = saldo <= 0;
+        btnLiquidar.classList.toggle('opacity-50', saldo <= 0);
+      }
+    }
+
+    function openPagoRapidoModal(gastoId = null) {
+      if (currentUserSession && currentUserSession.role !== 'admin') {
+        showToast("Solo el administrador puede abonar gastos", true);
+        return;
+      }
+      const gastos = appState.gastos || [];
+      if (gastos.length === 0) {
+        showToast("Primero agregá al menos un ítem en el Presupuesto para poder cargar un gasto.", true);
+        openEditGastoModal();
+        return;
+      }
+
+      const selectEl = document.getElementById('select-pago-rapido-gasto');
+      if (selectEl) {
+        const sorted = [...gastos].sort((a, b) => {
+          const sa = Math.max(0, Number(a.costo_total || 0) - Number(a.total_abonado || 0));
+          const sb = Math.max(0, Number(b.costo_total || 0) - Number(b.total_abonado || 0));
+          if ((sa > 0) !== (sb > 0)) return sa > 0 ? -1 : 1;
+          return (a.descripcion || '').localeCompare(b.descripcion || '');
+        });
+        selectEl.innerHTML = sorted.map(item => {
+          const c = Number(item.costo_total || 0);
+          const ab = Number(item.total_abonado || 0);
+          const s = Math.max(0, c - ab);
+          const estado = s > 0 ? `Saldo: ${formatGs(s)}` : 'Pagado 100%';
+          return `<option value="${item.id}">${item.descripcion} (${item.categoria}) — ${estado}</option>`;
+        }).join('');
+
+        const defaultItem = (gastoId && gastos.find(x => x.id === gastoId))
+          || sorted.find(x => Math.max(0, Number(x.costo_total || 0) - Number(x.total_abonado || 0)) > 0)
+          || sorted[0];
+
+        if (defaultItem) {
+          selectEl.value = defaultItem.id;
+          syncPagoRapidoSelectedItem(defaultItem.id);
+        }
+      } else if (gastoId) {
+        syncPagoRapidoSelectedItem(gastoId);
+      }
 
       document.getElementById('modal-pago-rapido').classList.remove('hidden');
     }
@@ -8456,10 +8540,11 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       document.getElementById('btn-rendicion-whatsapp')?.addEventListener('click', copyRendicionWhatsApp);
 
       document.getElementById('btn-quick-aporte')?.addEventListener('click', () => openAddAporteModal());
-      document.getElementById('btn-quick-gasto')?.addEventListener('click', () => openEditGastoModal());
+      document.getElementById('btn-quick-gasto')?.addEventListener('click', () => openPagoRapidoModal());
       document.getElementById('btn-add-familia')?.addEventListener('click', () => openEditFamilyModal());
       document.getElementById('btn-add-persona-global')?.addEventListener('click', () => openAddPersonaModal());
-      document.getElementById('btn-add-gasto')?.addEventListener('click', () => openEditGastoModal());
+      document.getElementById('btn-add-presupuesto')?.addEventListener('click', () => openEditGastoModal());
+      document.getElementById('btn-add-gasto')?.addEventListener('click', () => openPagoRapidoModal());
       document.getElementById('btn-open-plantillas-gastos')?.addEventListener('click', openPlantillasModal);
       document.getElementById('btn-close-modal-plantillas')?.addEventListener('click', () => {
         document.getElementById('modal-plantillas-gastos').classList.add('hidden');
@@ -8581,20 +8666,38 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
           document.getElementById('input-pago-rapido-monto').value = saldo;
         }
       });
+      document.getElementById('select-pago-rapido-gasto')?.addEventListener('change', (e) => {
+        syncPagoRapidoSelectedItem(e.target.value);
+      });
+      document.getElementById('btn-pago-rapido-ir-presupuesto')?.addEventListener('click', () => {
+        document.getElementById('modal-pago-rapido').classList.add('hidden');
+        openEditGastoModal();
+      });
       document.getElementById('form-pago-rapido')?.addEventListener('submit', (e) => {
         e.preventDefault();
-        const gid = document.getElementById('pago-rapido-gasto-id').value;
+        const gid = document.getElementById('select-pago-rapido-gasto')?.value || document.getElementById('pago-rapido-gasto-id').value;
         const abonoAhora = Number(document.getElementById('input-pago-rapido-monto').value) || 0;
         const g = appState.gastos.find(x => x.id === gid);
-        if (g) {
-          const previo = Number(g.total_abonado || 0);
-          g.total_abonado = Math.min(Number(g.costo_total || 0), previo + abonoAhora);
-          saveLocalState();
-          autoSyncRecord('gastos', g);
-          renderAll();
-          document.getElementById('modal-pago-rapido').classList.add('hidden');
-          showToast(`¡Abono de ${formatGs(abonoAhora)} registrado para ${g.descripcion}!`);
+        if (!g) {
+          showToast("Seleccioná un ítem válido del presupuesto.", true);
+          return;
         }
+        const saldoActual = Math.max(0, Number(g.costo_total || 0) - Number(g.total_abonado || 0));
+        if (saldoActual <= 0) {
+          showToast("Este ítem del presupuesto ya está pagado al 100%. Si el costo aumentó, editalo en el Presupuesto.", true);
+          return;
+        }
+        if (abonoAhora <= 0) {
+          showToast("Ingresá un monto mayor a Gs. 0 para registrar el pago.", true);
+          return;
+        }
+        const previo = Number(g.total_abonado || 0);
+        g.total_abonado = Math.min(Number(g.costo_total || 0), previo + abonoAhora);
+        saveLocalState();
+        autoSyncRecord('gastos', g);
+        renderAll();
+        document.getElementById('modal-pago-rapido').classList.add('hidden');
+        showToast(`¡Gasto de ${formatGs(abonoAhora)} imputado a "${g.descripcion}"!`);
       });
 
       document.getElementById('input-gasto-costo')?.addEventListener('input', updateModalGastoBalancePreview);
@@ -9033,7 +9136,7 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
         if (!appState.evento) appState.evento = {};
         appState.evento.lugar = document.getElementById('input-evento-lugar').value.trim() || 'Quinta Kera Yvoty';
         appState.evento.google_maps_url = document.getElementById('input-evento-maps-url').value.trim();
-        appState.evento.direccion = document.getElementById('input-evento-direccion').value.trim() || 'Ciudad del Este, Paraguay';
+        appState.evento.direccion = document.getElementById('input-evento-direccion').value.trim() || 'Caazapá, Paraguay';
         appState.evento.horario = document.getElementById('input-evento-horario').value.trim() || 'Desde las 09:00 hs a 21:00 hs (9am a 9pm)';
         appState.evento.fecha = document.getElementById('input-evento-fecha').value.trim() || '1 de Enero de 2027';
         appState.evento.comodidades = document.getElementById('input-evento-comodidades').value.trim() || 'Piscina libre, parrilla, quincho, mesas y sillas';

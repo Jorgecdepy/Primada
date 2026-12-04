@@ -126,7 +126,7 @@
       border-radius: 1.625rem;
     }
 
-    /* Print / PDF Styles for Rendición de Cuentas */
+    /* Print / PDF Styles for Rendición de Cuentas & Discurso Abuela */
     @media print {
       body {
         background: #ffffff !important;
@@ -134,17 +134,23 @@
         margin: 0 !important;
         color: #0f172a !important;
       }
-      body > *:not(#modal-rendicion) {
+      body > *:not(#modal-rendicion):not(#modal-discurso-abuela) {
         display: none !important;
       }
-      #modal-rendicion {
+      #modal-rendicion.hidden,
+      #modal-discurso-abuela.hidden {
+        display: none !important;
+      }
+      #modal-rendicion:not(.hidden),
+      #modal-discurso-abuela:not(.hidden) {
         position: static !important;
         inset: auto !important;
         background: #ffffff !important;
         padding: 0 !important;
         display: block !important;
       }
-      #modal-rendicion-card {
+      #modal-rendicion-card,
+      #modal-discurso-abuela-card {
         box-shadow: none !important;
         border: none !important;
         max-width: 100% !important;
@@ -153,10 +159,13 @@
         border-radius: 0 !important;
       }
       #modal-rendicion-header,
-      #modal-rendicion-actions {
+      #modal-rendicion-actions,
+      #modal-discurso-abuela-header,
+      #modal-discurso-abuela-actions {
         display: none !important;
       }
-      #rendicion-printable-area {
+      #rendicion-printable-area,
+      #discurso-abuela-printable-area {
         overflow: visible !important;
         max-height: none !important;
         padding: 0 !important;
@@ -1676,11 +1685,56 @@
                   </p>
                 </div>
 
-                <button type="button" id="btn-mural-add-new-card" class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-extrabold text-xs sm:text-sm shadow-md hover:bg-amber-50 transition-all flex items-center gap-2 shrink-0">
-                  <span>➕ Sumar Mi Tarjeta de Nieto/a</span>
-                </button>
+                <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button type="button" id="btn-open-discurso-abuela-admin" class="px-4 py-3 rounded-2xl bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md hover:bg-amber-200 transition-all flex items-center gap-2">
+                    <span>📜 Discurso para la Abuela</span>
+                  </button>
+                  <button type="button" id="btn-mural-add-new-card" class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-extrabold text-xs sm:text-sm shadow-md hover:bg-amber-50 transition-all flex items-center gap-2">
+                    <span>➕ Sumar Mi Tarjeta de Nieto/a</span>
+                  </button>
+                </div>
               </div>
             </div>
+
+            <!-- Formulario Rápido para Escribir en el Mural (Admin) -->
+            <form id="form-mural-quick-admin" class="bg-white rounded-3xl p-5 sm:p-6 shadow-apple-sm border border-amber-200/80 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                    <span>✍️</span> Escribir Dedicatoria Directa en el Mural
+                  </h4>
+                  <p class="text-xs text-slate-500">Para nietos, hijos, yernos, nueras, tíos y toda la familia.</p>
+                </div>
+                <span class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">☁️ Se guarda para todos</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div>
+                  <label for="input-mural-quick-nombre-admin" class="block font-semibold text-slate-700 mb-1">Tu Nombre:</label>
+                  <input type="text" id="input-mural-quick-nombre-admin" required placeholder="Ej. Jorge Ramírez, Tío Darío, etc." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500">
+                </div>
+                <div>
+                  <label for="select-mural-quick-rol-admin" class="block font-semibold text-slate-700 mb-1">Parentesco / Rol:</label>
+                  <select id="select-mural-quick-rol-admin" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500">
+                    <option value="Nieto(a)">Nieto / Nieta</option>
+                    <option value="Hijo(a)">Hijo / Hija</option>
+                    <option value="Yerno / Nuera">Yerno / Nuera</option>
+                    <option value="Tío(a)">Tío / Tía</option>
+                    <option value="Sobrino(a)">Sobrino / Sobrina</option>
+                    <option value="Bisnieto(a)">Bisnieto / Bisnieta</option>
+                    <option value="Familiar / Invitado">Familiar / Invitado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <label for="textarea-mural-quick-msg-admin" class="block font-semibold text-slate-700 mb-1">Tu mensaje o discurso para la Abuela Angelina:</label>
+                <textarea id="textarea-mural-quick-msg-admin" rows="3" required placeholder="Escribí acá tus palabras de cariño, agradecimiento o recuerdos para leerle a la abuela en el encuentro..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500"></textarea>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2">
+                  <span>👑 Publicar en el Mural</span>
+                </button>
+              </div>
+            </form>
 
             <!-- The Mural Grid -->
             <div id="mural-abuela-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -2237,14 +2291,59 @@
           <div class="space-y-4">
             <div class="rounded-3xl bg-gradient-to-r from-amber-500 via-rose-500 to-indigo-700 text-white p-6 shadow-apple-float flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div class="space-y-1">
-                <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full text-white border border-white/10">👑 Mural de los Nietos</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider bg-white/20 px-2.5 py-0.5 rounded-full text-white border border-white/10">👑 Mural Familiar</span>
                 <h3 class="text-xl font-extrabold text-white">Dedicatorias de Amor para la Abuela Angelina</h3>
                 <p class="text-xs text-rose-100">Mirá todas las tarjetas que ya le dedicamos para el gran encuentro en Quinta Kera Yvoty, Caazapá.</p>
               </div>
-              <button type="button" id="btn-guest-mural-add-card" class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-xs shadow-md transition-all shrink-0">
-                + Sumar Mi Tarjeta
-              </button>
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <button type="button" id="btn-open-discurso-abuela-guest" class="px-4 py-2.5 rounded-2xl bg-amber-300 text-slate-950 hover:bg-amber-200 font-extrabold text-xs shadow-md transition-all">
+                  📜 Ver Discurso
+                </button>
+                <button type="button" id="btn-guest-mural-add-card" class="px-4 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-amber-50 font-extrabold text-xs shadow-md transition-all">
+                  + Sumar Mi Tarjeta
+                </button>
+              </div>
             </div>
+
+            <!-- Formulario Rápido para Escribir en el Mural (Todos los Familiares) -->
+            <form id="form-mural-quick-guest" class="bg-white rounded-3xl p-5 sm:p-6 shadow-apple-sm border border-amber-200/80 space-y-3.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                    <span>✍️</span> Escribí tu Dedicatoria para la Abuela
+                  </h4>
+                  <p class="text-xs text-slate-500">Abierto para nietos, hijos, yernos, nueras, tíos y toda la familia. Se leerá en el homenaje.</p>
+                </div>
+                <span class="text-[11px] font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">☁️ Visible para todos</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div>
+                  <label for="input-mural-quick-nombre-guest" class="block font-semibold text-slate-700 mb-1">Tu Nombre:</label>
+                  <input type="text" id="input-mural-quick-nombre-guest" required placeholder="Tu nombre y apellido" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500">
+                </div>
+                <div>
+                  <label for="select-mural-quick-rol-guest" class="block font-semibold text-slate-700 mb-1">Parentesco / Rol:</label>
+                  <select id="select-mural-quick-rol-guest" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500">
+                    <option value="Nieto(a)">Nieto / Nieta</option>
+                    <option value="Hijo(a)">Hijo / Hija</option>
+                    <option value="Yerno / Nuera">Yerno / Nuera</option>
+                    <option value="Tío(a)">Tío / Tía</option>
+                    <option value="Sobrino(a)">Sobrino / Sobrina</option>
+                    <option value="Bisnieto(a)">Bisnieto / Bisnieta</option>
+                    <option value="Familiar / Invitado">Familiar / Invitado</option>
+                  </select>
+                </div>
+              </div>
+              <div class="text-xs sm:text-sm">
+                <label for="textarea-mural-quick-msg-guest" class="block font-semibold text-slate-700 mb-1">Tu mensaje o discurso para la Abuela Angelina:</label>
+                <textarea id="textarea-mural-quick-msg-guest" rows="3" required placeholder="Escribí acá lo que querés decirle a la abuela en su gran día..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500"></textarea>
+              </div>
+              <div class="flex justify-end">
+                <button type="submit" class="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-600 hover:to-rose-600 text-white font-extrabold text-xs sm:text-sm shadow-sm transition-all flex items-center gap-2">
+                  <span>👑 Publicar en el Mural</span>
+                </button>
+              </div>
+            </form>
 
             <div id="guest-mural-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               <!-- Rendered via JS -->
@@ -3309,6 +3408,37 @@ ON CONFLICT (id) DO NOTHING;
     </div>
   </div>
 
+  <!-- Modal: Discurso & Libro de Dedicatorias para la Abuela -->
+  <div id="modal-discurso-abuela" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-900/70 backdrop-blur-sm">
+    <div id="modal-discurso-abuela-card" class="bg-white rounded-3xl max-w-3xl w-full p-5 sm:p-8 shadow-apple-float border border-amber-200 flex flex-col max-h-[92vh]">
+      <div id="modal-discurso-abuela-header" class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-700 block">Homenaje Oficial • 1 de Enero de 2027</span>
+          <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl">📜 Discurso & Dedicatorias para la Abuela</h3>
+        </div>
+        <button type="button" id="btn-close-modal-discurso-abuela" class="text-slate-400 hover:text-slate-700 p-1.5 rounded-xl hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div id="discurso-abuela-printable-area" class="flex-1 overflow-y-auto py-5 px-1 sm:px-3 space-y-5 text-slate-800">
+        <!-- Rendered by JS -->
+      </div>
+
+      <div id="modal-discurso-abuela-actions" class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+        <span class="text-[11px] text-slate-500">Se actualiza automáticamente con todas las tarjetas del mural.</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-copy-discurso-abuela" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
+            <span>📋 Copiar Discurso</span>
+          </button>
+          <button type="button" id="btn-print-discurso-abuela" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
+            <span>🖨️ Imprimir / Guardar PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- JAVASCRIPT APPLICATION LOGIC -->
   <script>
     // ========================================================
@@ -3439,78 +3569,7 @@ ON CONFLICT (id) DO NOTHING;
       gastos: [],
       aportes: [],
       aportantes: ['a_4', 'a_5', 'a_6', 'a_9', 'a_15', 'a_16', 'a_17', 'a_23', 'a_28', 'a_31', 'a_32'],
-      mural_abuela: [
-        {
-          id: 'card_abuela_jorge',
-          emisor: 'Jorge Armando Ramírez Paiva',
-          emisor_rol: 'Nieto • Coordinador General',
-          destinatario: 'Abuela Angelina Sosa',
-          tipo: 'abuela',
-          tema: 'oro_marfil',
-          mensaje: 'Abuela querida: Con todo el amor y el respeto en mi corazón, tu nieto Jorge te invita a este gran agasajo. Gracias por tus bendiciones, por tus oraciones de siempre y por ser la raíz fuerte y hermosa de toda nuestra familia. Este 1 de enero en la quinta la reina serás vos.',
-          fecha: '1 de Enero de 2027'
-        },
-        {
-          id: 'card_abuela_jonathan',
-          emisor: 'Jonathan Ramírez',
-          emisor_rol: 'Nieto',
-          destinatario: 'Abuela Angelina Sosa',
-          tipo: 'abuela',
-          tema: 'borgona_oro',
-          mensaje: 'Amada Abuela Angelina: Tu nieto Jonathan te espera este 1 de enero en la quinta para darte el abrazo más fuerte del año. Este día lo soñamos y organizamos todos los nietos juntos para consentirte, cuidarte y decirte cuánto te amamos.',
-          fecha: '1 de Enero de 2027'
-        },
-        {
-          id: 'card_abuela_junior',
-          emisor: 'Junior Ramírez',
-          emisor_rol: 'Nieto',
-          destinatario: 'Abuela Angelina Sosa',
-          tipo: 'abuela',
-          tema: 'esmeralda_oro',
-          mensaje: 'Abuelita del alma: Gracias por cada caricia, por tu ternura inolvidable y por tu ejemplo que nos guía. Tu nieto Junior te invita como nuestra máxima Invitada de Honor a la quinta. ¡A festejar tu hermosa vida!',
-          fecha: '1 de Enero de 2027'
-        },
-        {
-          id: 'card_abuela_denis',
-          emisor: 'Denis Cabral Paiva',
-          emisor_rol: 'Nieto • Asado & Parrilla',
-          destinatario: 'Abuela Angelina Sosa',
-          tipo: 'abuela',
-          tema: 'oro_marfil',
-          mensaje: 'Querida Abuela: Con inmenso orgullo de llevar tu sangre, tu nieto Denis te invita al encuentro en la quinta. Ver sonreír tus ojos es nuestro mayor regalo. ¡Todo el asado, el brindis y la fiesta es para vos!',
-          fecha: '1 de Enero de 2027'
-        },
-        {
-          id: 'card_abuela_rodrigo',
-          emisor: 'Rodrigo Ramírez',
-          emisor_rol: 'Nieto • Familia Ramírez González',
-          destinatario: 'Abuela Angelina Sosa',
-          tipo: 'abuela',
-          tema: 'borgona_oro',
-          mensaje: 'Abuela de mi corazón: Con mi esposa y tus hermosas bisnietas Fátima, Tania y Thaís te esperamos el 1 de enero en la quinta para celebrar tus años de amor incondicional y la unión familiar que nos dejás.',
-          fecha: '1 de Enero de 2027'
-        },
-        {
-          id: 'card_abuela_angelica',
-          emisor: 'Angélica Vargas & Pablo Insfrán',
-          emisor_rol: 'Nieta & Familia',
-          destinatario: 'Abuela Angelina Sosa',
-          tipo: 'abuela',
-          tema: 'oro_marfil',
-          mensaje: 'Abuela adorada: Tu nieta Angélica y Pablo te invitamos a este hermoso día. Tu presencia es la bendición más grande de nuestras vidas. Hoy tus nietos queremos llenarte de amor, mimos y sonrisas.',
-          fecha: '1 de Enero de 2027'
-        },
-        {
-          id: 'card_abuela_elias',
-          emisor: 'Elías Ferreira',
-          emisor_rol: 'Nieto • Familia Ferreira Villalba',
-          destinatario: 'Abuela Angelina Sosa',
-          tipo: 'abuela',
-          tema: 'esmeralda_oro',
-          mensaje: 'Abuelita hermosa: Tu nieto Elías, Dahiana y tus bisnietos Ian y Danna te esperamos con todo el cariño en la quinta familiar. ¡Gracias por enseñarnos lo que significa una verdadera familia!',
-          fecha: '1 de Enero de 2027'
-        }
-      ]
+      mural_abuela: []
     };
     // App State & Active Session
     let appState = null;
@@ -3545,8 +3604,15 @@ ON CONFLICT (id) DO NOTHING;
             if (!Array.isArray(parsed.aportantes) || parsed.aportantes.length < 11) {
               parsed.aportantes = ['a_4', 'a_5', 'a_6', 'a_9', 'a_15', 'a_16', 'a_17', 'a_23', 'a_28', 'a_31', 'a_32'];
             }
-            if (!Array.isArray(parsed.mural_abuela) || parsed.mural_abuela.length === 0) {
-              parsed.mural_abuela = JSON.parse(JSON.stringify(INITIAL_SEED_DATA.mural_abuela));
+            const defaultSeedCardIds = [
+              'card_abuela_jorge', 'card_abuela_jonathan', 'card_abuela_junior',
+              'card_abuela_denis', 'card_abuela_rodrigo', 'card_abuela_angelica',
+              'card_abuela_elias'
+            ];
+            if (!Array.isArray(parsed.mural_abuela)) {
+              parsed.mural_abuela = [];
+            } else {
+              parsed.mural_abuela = parsed.mural_abuela.filter(c => c && !defaultSeedCardIds.includes(c.id));
             }
             if (!parsed.evento) parsed.evento = {};
             parsed.evento.nombre = "Encuentro de Primos, Tíos y Agasajo a la Abuela";
@@ -3810,6 +3876,25 @@ ON CONFLICT (id) DO NOTHING;
             uploaded.push(appState.aportes.length + " aportes");
           }
         }
+        if (appState.mural_abuela && appState.mural_abuela.length > 0) {
+          const tarjetasPayload = appState.mural_abuela.map(t => ({
+            id: t.id,
+            tipo: t.tipo || 'abuela',
+            emisor: t.emisor || 'Familiar',
+            emisor_rol: t.emisor_rol || 'Nieto(a)',
+            destinatario: t.destinatario || 'Abuela Angelina Sosa',
+            mensaje: t.mensaje || '',
+            tema: t.tema || 'oro_marfil',
+            fecha: t.fecha || '1 de Enero de 2027'
+          }));
+          const { error: errTarj } = await supabaseClient.from('tarjetas_homenaje').upsert(tarjetasPayload);
+          if (errTarj) {
+            console.warn("[AutoSyncAll] Error tarjetas_homenaje:", errTarj.message);
+            errors.push("Mural: " + errTarj.message);
+          } else {
+            uploaded.push(tarjetasPayload.length + " dedicatorias");
+          }
+        }
 
         if (uploaded.length > 0 && errors.length === 0) {
           updateSyncIndicator('synced', 'Supabase En Vivo');
@@ -3856,7 +3941,7 @@ ON CONFLICT (id) DO NOTHING;
       let errors = [];
 
       try {
-        const [famRes, asisRes, gasRes, apoRes] = await Promise.all([
+        const [famRes, asisRes, gasRes, apoRes, tarjRes] = await Promise.all([
           withSupabaseTimeout(supabaseClient.from('familias').select('*').order('nombre'), 10000, 'familias')
             .catch(e => ({ data: null, error: e })),
           withSupabaseTimeout(supabaseClient.from('asistentes').select('*').order('nombre'), 10000, 'asistentes')
@@ -3864,6 +3949,8 @@ ON CONFLICT (id) DO NOTHING;
           withSupabaseTimeout(supabaseClient.from('gastos').select('*'), 10000, 'gastos')
             .catch(e => ({ data: null, error: e })),
           withSupabaseTimeout(supabaseClient.from('aportes').select('*'), 10000, 'aportes')
+            .catch(e => ({ data: null, error: e })),
+          withSupabaseTimeout(supabaseClient.from('tarjetas_homenaje').select('*').order('created_at', { ascending: false }), 10000, 'tarjetas_homenaje')
             .catch(e => ({ data: null, error: e }))
         ]);
 
@@ -3903,6 +3990,13 @@ ON CONFLICT (id) DO NOTHING;
         } else if (Array.isArray(apoRes.data)) {
           appState.aportes = apoRes.data;
           tablesFetched.push(apoRes.data.length + " aportes");
+        }
+
+        if (tarjRes.error) {
+          console.warn("Supabase tarjetas_homenaje fetch:", tarjRes.error);
+        } else if (Array.isArray(tarjRes.data) && tarjRes.data.length > 0) {
+          appState.mural_abuela = tarjRes.data;
+          tablesFetched.push(tarjRes.data.length + " dedicatorias");
         }
 
         if (tablesFetched.length > 0) {
@@ -6973,12 +7067,125 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
 
       appState.mural_abuela.unshift(newCard);
       saveLocalState();
+      autoSyncRecord('tarjetas_homenaje', newCard);
       renderMuralAbuela();
-      showToast("¡Tarjeta guardada en el Mural de la Abuela!");
+      renderGuestMuralPreview();
+      showToast("¡Tarjeta guardada y sincronizada en el Mural de la Abuela!");
       switchSubtabInvitaciones('mural-abuela');
     }
 
+    function buildDiscursoAbuelaText() {
+      const cards = appState.mural_abuela || [];
+      const lines = [
+        "👑 DISCURSO DE HOMENAJE A DOÑA ANGELINA SOSA 👑",
+        "Encuentro Familiar • 1 de Enero de 2027 • Quinta Kera Yvoty, Caazapá",
+        "",
+        "Querida Abuela Angelina:",
+        "Hoy nos reunimos todos tus hijos, nietos, bisnietos y seres queridos en Caazapá para celebrarte en vida y agradecerte por ser el corazón de nuestra familia. Cada uno de nosotros quiso dejarte unas palabras desde el alma:",
+        ""
+      ];
+      cards.forEach((c, i) => {
+        lines.push(`${i + 1}. ${c.emisor}${c.emisor_rol ? ' (' + c.emisor_rol + ')' : ''}:`);
+        lines.push(`"${c.mensaje}"`);
+        lines.push("");
+      });
+      lines.push("¡Gracias por tanto amor, Abuela! ¡Salud por vos y por toda la familia Paiva!");
+      return lines.join("\n");
+    }
+
+    function publishQuickMuralMessage(emisor, emisorRol, mensaje) {
+      const cleanName = (emisor || '').trim();
+      const cleanMsg = (mensaje || '').trim();
+      if (!cleanName || !cleanMsg) {
+        showToast("Escribí tu nombre y tu mensaje para la abuela.", true);
+        return false;
+      }
+      if (!Array.isArray(appState.mural_abuela)) {
+        appState.mural_abuela = [];
+      }
+      const themes = ['oro_marfil', 'borgona_oro', 'esmeralda_oro'];
+      const themePick = themes[appState.mural_abuela.length % themes.length];
+      const newCard = {
+        id: 'card_mural_' + Date.now(),
+        emisor: cleanName,
+        emisor_rol: (emisorRol || 'Familiar').trim(),
+        destinatario: 'Abuela Angelina Sosa',
+        tipo: 'abuela',
+        tema: themePick,
+        mensaje: cleanMsg,
+        fecha: '1 de Enero de 2027'
+      };
+      appState.mural_abuela.unshift(newCard);
+      saveLocalState();
+      autoSyncRecord('tarjetas_homenaje', newCard);
+      renderMuralAbuela();
+      renderGuestMuralPreview();
+      showToast("👑 ¡Tu dedicatoria ya está publicada en el Mural de la Abuela!");
+      return true;
+    }
+
+    function prefillQuickMuralNames() {
+      const defaultName = currentUserSession && currentUserSession.name ? currentUserSession.name : '';
+      if (!defaultName) return;
+      const adminInput = document.getElementById('input-mural-quick-nombre-admin');
+      const guestInput = document.getElementById('input-mural-quick-nombre-guest');
+      if (adminInput && !adminInput.value.trim()) adminInput.value = defaultName;
+      if (guestInput && !guestInput.value.trim()) guestInput.value = defaultName;
+    }
+
+    function openDiscursoAbuelaModal() {
+      const modal = document.getElementById('modal-discurso-abuela');
+      const area = document.getElementById('discurso-abuela-printable-area');
+      if (!modal || !area) return;
+
+      const cards = appState.mural_abuela || [];
+      area.innerHTML = `
+        <div class="rounded-3xl bg-gradient-to-b from-amber-50 via-white to-rose-50/40 border border-amber-200 p-6 sm:p-8 space-y-6">
+          <div class="text-center space-y-2 border-b border-amber-200/70 pb-5">
+            <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-widest bg-amber-100 text-amber-900 border border-amber-300">
+              👑 Homenaje Central • Familia Paiva
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-serif">
+              Palabras de Amor para la Abuela Angelina Sosa
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 font-medium">
+              1 de Enero de 2027 • Quinta Kera Yvoty, Caazapá • ${cards.length} dedicatorias reunidas
+            </p>
+          </div>
+
+          <div class="p-4 sm:p-5 rounded-2xl bg-white border border-amber-200/70 text-sm text-slate-700 leading-relaxed font-serif italic">
+            "Querida Abuela Angelina: hoy nos reunimos todos tus hijos, nietos y seres queridos en Caazapá para celebrarte en vida y agradecerte por ser el corazón, la guía y la raíz de nuestra familia. Estas son las palabras que cada uno escribió para vos:"
+          </div>
+
+          <div class="space-y-4">
+            ${cards.length === 0 ? '<p class="text-center text-sm text-slate-400 py-6">Todavía no hay dedicatorias cargadas en el mural.</p>' : cards.map((c, idx) => `
+              <div class="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-sm space-y-2 print-break-inside-avoid">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="w-6 h-6 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs flex items-center justify-center">${idx + 1}</span>
+                    <span class="font-bold text-slate-900 text-sm">${c.emisor}</span>
+                  </div>
+                  ${c.emisor_rol ? `<span class="text-[11px] font-semibold text-purple-700 bg-purple-50 px-2.5 py-0.5 rounded-full border border-purple-200">${c.emisor_rol}</span>` : ''}
+                </div>
+                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed italic pl-8">
+                  “${c.mensaje}”
+                </p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="text-center pt-4 border-t border-amber-200/70 space-y-1">
+            <p class="font-serif font-bold text-base text-amber-900">¡Gracias por tanto amor, Abuela Angelina! ❤️</p>
+            <p class="text-xs text-slate-500">Con todo el cariño de tus hijos, nietos y bisnietos.</p>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+    }
+
     function renderMuralAbuela() {
+      prefillQuickMuralNames();
       const grid = document.getElementById('mural-abuela-grid');
       const badgeCount = document.getElementById('badge-mural-abuela-count');
       const kpiMural = document.getElementById('kpi-inv-mural-count');
@@ -7768,6 +7975,8 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       renderGastos(currentGastosFilter);
       renderAportes();
       renderInvitacionesTab();
+      renderMuralAbuela();
+      renderGuestMuralPreview();
       populateFamilySelects();
       if (currentUserSession && currentUserSession.familyId) {
         renderGuestView(currentUserSession.familyId);
@@ -9361,6 +9570,38 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
 
       document.getElementById('btn-guest-mural-add-card')?.addEventListener('click', () => {
         openCardStudio('card-studio', 'abuela');
+      });
+
+      document.getElementById('btn-open-discurso-abuela-admin')?.addEventListener('click', openDiscursoAbuelaModal);
+      document.getElementById('btn-open-discurso-abuela-guest')?.addEventListener('click', openDiscursoAbuelaModal);
+      document.getElementById('btn-close-modal-discurso-abuela')?.addEventListener('click', () => {
+        document.getElementById('modal-discurso-abuela')?.classList.add('hidden');
+      });
+      document.getElementById('btn-print-discurso-abuela')?.addEventListener('click', () => {
+        window.print();
+      });
+      document.getElementById('btn-copy-discurso-abuela')?.addEventListener('click', () => {
+        copyText(buildDiscursoAbuelaText(), '¡Discurso completo copiado! Listo para leer o compartir.');
+      });
+
+      document.getElementById('form-mural-quick-admin')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nom = document.getElementById('input-mural-quick-nombre-admin')?.value;
+        const rol = document.getElementById('select-mural-quick-rol-admin')?.value;
+        const msgEl = document.getElementById('textarea-mural-quick-msg-admin');
+        if (publishQuickMuralMessage(nom, rol, msgEl?.value)) {
+          if (msgEl) msgEl.value = '';
+        }
+      });
+
+      document.getElementById('form-mural-quick-guest')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nom = document.getElementById('input-mural-quick-nombre-guest')?.value;
+        const rol = document.getElementById('select-mural-quick-rol-guest')?.value;
+        const msgEl = document.getElementById('textarea-mural-quick-msg-guest');
+        if (publishQuickMuralMessage(nom, rol, msgEl?.value)) {
+          if (msgEl) msgEl.value = '';
+        }
       });
 
       document.getElementById('search-guest-gasto')?.addEventListener('input', (e) => {

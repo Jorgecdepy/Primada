@@ -108,6 +108,23 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+    /* Apple-style Tactile Polish & Visual Hierarchy */
+    button, a[href], select {
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+    }
+    button:active:not(:disabled), a[href]:active {
+      transform: scale(0.97);
+    }
+    #guest-countdown-days, #guest-countdown-hours, #guest-countdown-minutes, #guest-countdown-seconds,
+    #countdown-days, #countdown-hours, #countdown-minutes, #countdown-seconds {
+      font-variant-numeric: tabular-nums;
+    }
+    .guest-tab-btn, .tab-btn {
+      min-height: 36px;
+    }
+    #view-guest .rounded-3xl {
+      border-radius: 1.625rem;
+    }
 
     /* Print / PDF Styles for Rendición de Cuentas */
     @media print {
@@ -172,7 +189,7 @@
   <!-- 1. PANTALLA DE INICIO / LOGIN POR NOMBRE   -->
   <!-- ========================================== -->
   <div id="view-login" class="min-h-full flex items-center justify-center p-4 sm:p-6">
-    <div class="max-w-md w-full bg-white rounded-3xl p-6 sm:p-8 shadow-apple-float border border-slate-200/80 space-y-6 transition-all">
+    <div class="max-w-md w-full bg-white/95 backdrop-blur-xl rounded-[2rem] p-6 sm:p-8 shadow-apple-float border border-slate-200/70 space-y-6 transition-all">
       
       <!-- Logo & Title -->
       <div class="text-center space-y-2">
@@ -360,13 +377,13 @@
       </div>
 
       <!-- Guest Navigation Tabs (Apple Segmented Bar for Invited Families) -->
-      <div id="guest-tabs-nav" class="hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-md sticky top-[57px] z-30 shadow-[0_2px_8px_-2px_rgba(0,0,0,0.03)]">
+      <div id="guest-tabs-nav" class="hidden border-t border-slate-200/60 bg-white/85 backdrop-blur-xl sticky top-[57px] z-30 shadow-[0_4px_16px_-4px_rgba(0,0,0,0.04)]">
         <div class="max-w-6xl mx-auto px-2 sm:px-6">
           <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-2 px-1 text-xs font-semibold">
             <button type="button" data-guest-tab="guest-tab-inicio" class="guest-tab-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full bg-slate-900 text-white font-semibold transition-all flex items-center gap-1.5 shadow-sm">
               <span>🏡 Mi Familia</span>
             </button>
-            <button type="button" data-guest-tab="guest-tab-gastos" class="guest-tab-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all flex items-center gap-1.5">
+            <button type="button" data-guest-tab="guest-tab-gastos" class="guest-tab-btn hidden whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all flex items-center gap-1.5">
               <span>💰 Detalle de Gastos</span>
               <span id="badge-guest-gastos-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 leading-none">0</span>
             </button>
@@ -1849,33 +1866,33 @@
         <!-- ============================================== -->
         <div id="guest-tab-inicio" class="guest-tab-content space-y-6">
 
-          <!-- Quick Action Bar -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <button type="button" id="btn-guest-shortcut-confirm" class="p-4 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-apple-sm text-left transition-all hover:shadow-apple-float flex items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-100 block">Confirmación Rápida</span>
-                <span class="text-sm font-extrabold text-white block">Confirmar Mi Familia ✓</span>
-                <span id="guest-shortcut-confirm-sub" class="text-[11px] text-emerald-100 block">Confirmar a todos en 1 toque</span>
+          <!-- Quick Action Bar (Apple Interactive Tiles) -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <button type="button" id="btn-guest-shortcut-confirm" class="group p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-apple hover:shadow-apple-float hover:-translate-y-0.5 text-left transition-all flex items-center justify-between gap-3 border border-white/15">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-100/90 block">Paso 1 • 1 Toque</span>
+                <span class="text-sm sm:text-base font-extrabold text-white block tracking-tight">Confirmar Mi Familia ✓</span>
+                <span id="guest-shortcut-confirm-sub" class="text-[11px] text-emerald-50/90 block">Confirmar a todos en 1 toque</span>
               </div>
-              <span class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-lg font-bold shrink-0">✨</span>
+              <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0 group-hover:scale-105 transition-transform">✨</span>
             </button>
 
-            <button type="button" id="btn-guest-checkin-self" class="p-4 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-apple-sm text-left transition-all hover:shadow-apple-float flex items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-blue-100 block">Control en Portería</span>
-                <span class="text-sm font-extrabold text-white block">¡Ya estamos en la Quinta!</span>
-                <span id="guest-presence-status-text" class="text-[11px] text-blue-100 block">Registrar ingreso el 1 de enero</span>
+            <button type="button" id="btn-guest-checkin-self" class="group p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-apple hover:shadow-apple-float hover:-translate-y-0.5 text-left transition-all flex items-center justify-between gap-3 border border-white/15">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-blue-100/90 block">Paso 2 • Al Llegar</span>
+                <span class="text-sm sm:text-base font-extrabold text-white block tracking-tight">¡Ya estamos en la Quinta!</span>
+                <span id="guest-presence-status-text" class="text-[11px] text-blue-50/90 block">Registrar ingreso el 1 de enero</span>
               </div>
-              <span class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-lg font-bold shrink-0">🏡</span>
+              <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0 group-hover:scale-105 transition-transform">🏡</span>
             </button>
 
-            <button type="button" id="btn-guest-view-invitation" class="p-4 rounded-3xl bg-gradient-to-br from-purple-600 to-pink-600 text-white shadow-apple-sm text-left transition-all hover:shadow-apple-float flex items-center justify-between gap-3">
-              <div class="space-y-0.5">
-                <span class="text-[10px] font-bold uppercase tracking-wider text-purple-100 block">Carta Oficial</span>
-                <span class="text-sm font-extrabold text-white block">Ver Carta de Invitación</span>
-                <span class="text-[11px] text-purple-100 block">Texto de honor familiar</span>
+            <button type="button" id="btn-guest-view-invitation" class="group p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-purple-600 to-pink-600 text-white shadow-apple hover:shadow-apple-float hover:-translate-y-0.5 text-left transition-all flex items-center justify-between gap-3 border border-white/15">
+              <div class="space-y-1">
+                <span class="text-[10px] font-bold uppercase tracking-widest text-purple-100/90 block">Paso 3 • Homenaje</span>
+                <span class="text-sm sm:text-base font-extrabold text-white block tracking-tight">Ver Carta de Invitación</span>
+                <span class="text-[11px] text-purple-50/90 block">Tarjeta oficial de honor</span>
               </div>
-              <span class="w-10 h-10 rounded-2xl bg-white/20 flex items-center justify-center text-lg font-bold shrink-0">💌</span>
+              <span class="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0 group-hover:scale-105 transition-transform">💌</span>
             </button>
           </div>
 
@@ -6038,68 +6055,96 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       if (shortcutSub) {
         shortcutSub.textContent = `${confirmedCountInFam} de ${famMembers.length} confirmados`;
       }
+      const userPersonId = currentUserSession ? currentUserSession.personId : null;
+      const isCurrentPersonAportante = !!(userPersonId && (appState.aportantes || []).includes(userPersonId));
+      const hasAportanteInFamily = famMembers.some(m => (appState.aportantes || []).includes(m.id));
+      const isAdminSession = currentUserSession?.role === 'admin';
+
+      const isUserAportante = isCurrentPersonAportante ||
+        famMembers.some(m => (appState.aportantes || []).includes(m.id) && normalizeStr(m.nombre) === normalizeStr(currentUserSession?.name)) ||
+        (isAdminSession && hasAportanteInFamily);
+
       const heroRoleBadge = document.getElementById('guest-role-badge-hero');
       if (heroRoleBadge) {
-        if (famAportantes.length > 0) {
-          heroRoleBadge.textContent = `${famAportantes.length} Nieto(s) Aportante(s)`;
+        if (isUserAportante) {
+          heroRoleBadge.textContent = "Nieto Aportante • Organizador";
           heroRoleBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-purple-400 text-purple-950";
         } else {
-          heroRoleBadge.textContent = "Invitados de Honor (Sin Cuota)";
+          heroRoleBadge.textContent = "🌸 Invitado de Honor";
           heroRoleBadge.className = "px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-400 text-slate-950";
         }
       }
+
+      // Hide financial/gift cost tabs & shortcuts for non-aportantes so gift value stays private
+      const guestGastosTabBtn = document.querySelector('.guest-tab-btn[data-guest-tab="guest-tab-gastos"]');
+      if (guestGastosTabBtn) {
+        guestGastosTabBtn.classList.toggle('hidden', !isUserAportante && !isAdminSession);
+      }
+      const guestGastosShortcut = document.getElementById('btn-shortcut-to-guest-gastos');
+      if (guestGastosShortcut) {
+        guestGastosShortcut.classList.toggle('hidden', !isUserAportante && !isAdminSession);
+      }
+      if (!isUserAportante && !isAdminSession && currentGuestTab === 'guest-tab-gastos') {
+        switchGuestTab('guest-tab-inicio');
+      }
+
       const kpiCuotaEl = document.getElementById('guest-kpi-cuota');
-      if (kpiCuotaEl) kpiCuotaEl.textContent = formatGs(cuota);
+      if (kpiCuotaEl) kpiCuotaEl.textContent = isUserAportante ? formatGs(cuota) : 'Gs. 0';
       const kpiAportadoEl = document.getElementById('guest-kpi-aportado');
-      if (kpiAportadoEl) kpiAportadoEl.textContent = formatGs(aportado);
+      if (kpiAportadoEl) kpiAportadoEl.textContent = isUserAportante ? formatGs(aportado) : 'Gs. 0';
 
       const finContainer = document.getElementById('guest-financial-status-wrapper');
       if (finContainer) {
-        const userPersonId = currentUserSession ? currentUserSession.personId : null;
-        const isCurrentPersonAportante = userPersonId && (appState.aportantes || []).includes(userPersonId);
-        const hasAportanteInFamily = famMembers.some(m => (appState.aportantes || []).includes(m.id));
-        const isAdminSession = currentUserSession?.role === 'admin';
-
-        const isUserAportante = isCurrentPersonAportante || 
-          (famMembers.some(m => (appState.aportantes || []).includes(m.id) && normalizeStr(m.nombre) === normalizeStr(currentUserSession?.name))) ||
-          (isAdminSession && hasAportanteInFamily);
-
-        if (isUserAportante || hasAportanteInFamily) {
+        if (isUserAportante) {
           const userPerson = famMembers.find(m => (appState.aportantes || []).includes(m.id) && (userPersonId === m.id || normalizeStr(m.nombre) === normalizeStr(currentUserSession?.name))) || famMembers.find(m => (appState.aportantes || []).includes(m.id));
           const cuotaInd = userPerson ? getPersonCuota(userPerson) : (famAportantes.length > 0 ? Math.ceil(cuota / famAportantes.length) : cuota);
           const aporteInd = userPerson ? (totals.aportesPorPersona[userPerson.id] || 0) : 0;
-          const saldoInd = cuotaInd - aporteInd;
+          const saldoInd = Math.max(0, cuotaInd - aporteInd);
+          const pctInd = cuotaInd > 0 ? Math.min(100, Math.round((aporteInd / cuotaInd) * 100)) : (aporteInd > 0 ? 100 : 0);
+          const isAlDia = saldoInd <= 0 && cuotaInd > 0;
+          const nombreAportante = userPerson ? userPerson.nombre : (currentUserSession?.name || 'Nieto Aportante');
 
           finContainer.innerHTML = `
-            <div class="bg-white rounded-3xl p-6 shadow-apple-sm border border-purple-200/90 space-y-4">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-sm shadow-apple-sm">🎁</span>
-                  Agasajo a la Abuela • Aportante Asignado
-                </h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-800 border border-purple-200">
-                  Nieto Aportante
+            <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-apple-sm border-2 ${isAlDia ? 'border-emerald-300/90' : 'border-purple-200/90'} space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider ${isAlDia ? 'text-emerald-700' : 'text-purple-700'} block">Estado de tu Aporte en Vivo</span>
+                  <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                    <span>🎁</span> ${nombreAportante}
+                  </h3>
+                </div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold ${isAlDia ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-purple-100 text-purple-800 border border-purple-200'}">
+                  ${isAlDia ? '✓ ¡Aporte Al Día!' : 'Nieto Aportante'}
                 </span>
               </div>
 
-              <p class="text-xs text-slate-600 leading-relaxed">
-                Sos parte del grupo de nietos que hace posible este homenaje a la abuela. Los gastos presupuestados del encuentro se dividen equitativamente entre los <strong>${totals.aportantesCount} nietos colaboradores</strong>.
-              </p>
+              <!-- Big Live KPIs: Ya Abonado vs Falta Abonar -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200/80 space-y-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800 block">✅ Ya Abonaste</span>
+                  <span class="text-2xl sm:text-3xl font-extrabold text-emerald-700 block tracking-tight">${formatGs(aporteInd)}</span>
+                  <span class="text-[11px] text-emerald-700/80 block">de ${formatGs(cuotaInd)} asignados</span>
+                </div>
 
-              <div class="p-4 rounded-2xl bg-purple-50/70 border border-purple-100 space-y-2">
-                <div class="flex justify-between items-center text-xs">
-                  <span class="text-slate-600 font-medium">Tu cuota proporcional asignada:</span>
-                  <span class="font-extrabold text-purple-900 text-base">${formatGs(cuotaInd)}</span>
-                </div>
-                <div class="flex justify-between items-center text-xs">
-                  <span class="text-slate-600 font-medium">Monto ya transferido / abonado:</span>
-                  <span class="font-bold text-emerald-600">${formatGs(aporteInd)}</span>
-                </div>
-                <div class="flex justify-between items-center text-xs pt-1.5 border-t border-purple-200/70">
-                  <span class="text-slate-700 font-bold">Saldo restante a aportar:</span>
-                  <span class="font-extrabold text-slate-900 text-sm">
-                    ${saldoInd <= 0 ? '<span class="text-emerald-600">¡Al día! Muchas gracias ✓</span>' : formatGs(saldoInd)}
+                <div class="p-4 rounded-2xl ${isAlDia ? 'bg-emerald-50/50 border-emerald-200/80' : 'bg-amber-50/90 border-amber-200/90'} border space-y-1">
+                  <span class="text-[11px] font-bold uppercase tracking-wider ${isAlDia ? 'text-emerald-800' : 'text-amber-800'} block">${isAlDia ? '🎉 Saldo Pendiente' : '⏳ Te Falta Abonar'}</span>
+                  <span class="text-2xl sm:text-3xl font-extrabold ${isAlDia ? 'text-emerald-600' : 'text-amber-700'} block tracking-tight">
+                    ${isAlDia ? 'Gs. 0' : formatGs(saldoInd)}
                   </span>
+                  <span class="text-[11px] ${isAlDia ? 'text-emerald-700' : 'text-amber-800/80'} block">
+                    ${isAlDia ? '¡Cuota completada al 100%! Muchas gracias' : `Dividido entre ${totals.aportantesCount} nietos`}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Visual Progress Bar -->
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Avance de tu cuota</span>
+                  <span class="${isAlDia ? 'text-emerald-700' : 'text-purple-700'} font-extrabold">${pctInd}% completado</span>
+                </div>
+                <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                  <div class="h-full rounded-full transition-all duration-500 ${isAlDia ? 'bg-gradient-to-r from-emerald-500 to-teal-400' : 'bg-gradient-to-r from-purple-600 to-indigo-500'}" style="width: ${pctInd}%"></div>
                 </div>
               </div>
 
@@ -6127,34 +6172,53 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
           });
           document.getElementById('btn-guest-notify-aporte-wa')?.addEventListener('click', () => {
             const famName = fam ? fam.nombre : '';
-            const msg = encodeURIComponent(`Hola Jorge, te escribo de parte de la Familia ${famName}. Ya realicé la transferencia de mi cuota de nieto(a) aportante para el agasajo de la abuela. ¡Te paso el comprobante!`);
+            const msg = encodeURIComponent(`Hola Jorge, te escribo de parte de ${nombreAportante} (Familia ${famName}). Ya realicé la transferencia de mi cuota de nieto(a) aportante para el agasajo de la abuela. ¡Te paso el comprobante!`);
             window.open(`https://wa.me/?text=${msg}`, '_blank');
           });
 
         } else {
           finContainer.innerHTML = `
-            <div class="bg-gradient-to-br from-amber-50/90 via-white to-rose-50/60 rounded-3xl p-6 shadow-apple-sm border border-amber-200/80 space-y-3.5">
-              <div class="flex items-center justify-between">
-                <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
-                  <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-sm shadow-apple-sm">🌸</span>
-                  ¡Sos nuestro Invitado de Honor!
-                </h3>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
-                  Agasajo a la Abuela
+            <div class="bg-gradient-to-br from-amber-50 via-white to-rose-50/80 rounded-3xl p-5 sm:p-6 shadow-apple-sm border-2 border-amber-300/80 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 block">Distinción Especial • Familia Paiva</span>
+                  <h3 class="font-extrabold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                    <span>🌸</span> ¡Sos nuestro Invitado de Honor!
+                  </h3>
+                </div>
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900 border border-amber-300">
+                  Sin Cuota • 100% Cubierto
                 </span>
               </div>
 
-              <p class="text-xs text-slate-700 leading-relaxed font-normal">
-                Este gran encuentro es un homenaje preparado con todo el cariño por los <strong>nietos para la abuela y toda la familia</strong>. La colaboración económica es cubierta en su totalidad por los nietos aportantes.
-              </p>
-
-              <div class="p-4 rounded-2xl bg-white border border-amber-200/70 text-xs text-slate-700 space-y-2 shadow-sm">
-                <div class="flex items-center gap-2 font-bold text-amber-900 text-sm">
-                  <span>🎉</span> <span>Tu única tarea: venir a compartir y celebrar</span>
+              <div class="p-4 rounded-2xl bg-white/90 border border-amber-200/80 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Tu Aporte Requerido</span>
+                  <span class="text-2xl sm:text-3xl font-extrabold text-emerald-600 block">Gs. 0</span>
                 </div>
-                <p class="text-[11px] text-slate-600 leading-relaxed">
-                  No tenés ningún costo ni gasto asignado. Pileta libre, comodidades, asado y brindis están listos para compartir momentos inolvidables en familia.
-                </p>
+                <span class="text-xs text-slate-600 max-w-xs leading-relaxed">
+                  Los gastos de la <strong>Quinta Kera Yvoty (Caazapá)</strong> y el gran asado son cubiertos al 100% por los nietos para agasajar a la abuela y a toda la familia.
+                </span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                <div class="p-3 rounded-2xl bg-white/80 border border-amber-200/60">
+                  <span class="font-bold text-amber-900 block">🗓️ Cuándo</span>
+                  <span class="text-slate-700">1 de Enero 2027 • 09 a 21 hs</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/80 border border-amber-200/60">
+                  <span class="font-bold text-amber-900 block">📍 Dónde</span>
+                  <span class="text-slate-700">Quinta Kera Yvoty • Caazapá</span>
+                </div>
+                <div class="p-3 rounded-2xl bg-white/80 border border-amber-200/60">
+                  <span class="font-bold text-amber-900 block">🏊 Qué traer</span>
+                  <span class="text-slate-700">Ganas de disfrutar y traje de baño</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-2xl bg-amber-100/60 border border-amber-200/80 text-xs text-amber-950 flex items-center gap-2.5">
+                <span class="text-xl">❤️</span>
+                <span class="font-semibold">¡Tu única tarea es venir a disfrutar, abrazar y celebrar en familia!</span>
               </div>
             </div>
           `;
@@ -7376,16 +7440,36 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
     let currentGuestGastosCat = 'Todos';
     let currentGuestGastosSearch = '';
 
+    function isCurrentSessionAportanteOrAdmin() {
+      if (!currentUserSession) return false;
+      if (currentUserSession.role === 'admin') return true;
+      const pid = currentUserSession.personId;
+      if (pid && (appState.aportantes || []).includes(pid)) return true;
+      const famId = currentUserSession.familyId;
+      return (appState.asistentes || []).some(m =>
+        (!famId || m.familia_id === famId) &&
+        (appState.aportantes || []).includes(m.id) &&
+        normalizeStr(m.nombre) === normalizeStr(currentUserSession.name)
+      );
+    }
+
     function switchGuestTab(tabId) {
+      const canSeeGastos = isCurrentSessionAportanteOrAdmin();
+      if (tabId === 'guest-tab-gastos' && !canSeeGastos) {
+        tabId = 'guest-tab-inicio';
+      }
       currentGuestTab = tabId;
       const guestTabBtns = document.querySelectorAll('.guest-tab-btn');
       const guestTabContents = document.querySelectorAll('.guest-tab-content');
 
       guestTabBtns.forEach(btn => {
-        const isTarget = btn.getAttribute('data-guest-tab') === tabId;
-        btn.className = isTarget
+        const btnTab = btn.getAttribute('data-guest-tab');
+        const isTarget = btnTab === tabId;
+        const hideBtn = (btnTab === 'guest-tab-gastos' && !canSeeGastos);
+        btn.className = (isTarget
           ? "guest-tab-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full bg-slate-900 text-white font-semibold transition-all flex items-center gap-1.5 shadow-sm"
-          : "guest-tab-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all flex items-center gap-1.5";
+          : "guest-tab-btn whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-all flex items-center gap-1.5")
+          + (hideBtn ? " hidden" : "");
       });
 
       guestTabContents.forEach(content => {

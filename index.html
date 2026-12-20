@@ -20,6 +20,9 @@
 
   <!-- SheetJS (Exportación a Excel .xlsx) -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+
+  <!-- jsPDF (Tarjetas de Invitación en PDF Interactivo con Botones Clicables) -->
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   
   <!-- Tailwind Config for Apple Design System -->
   <script>
@@ -329,7 +332,7 @@
           </span>
 
           <!-- Desktop Quick Shortcuts -->
-          <button id="btn-header-open-card-studio" class="hidden md:inline-flex text-xs font-bold px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 shadow-sm transition-all items-center gap-1.5" title="Diseñar tarjeta gráfica personalizada en formato PNG">
+          <button id="btn-header-open-card-studio" class="hidden md:inline-flex text-xs font-bold px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 shadow-sm transition-all items-center gap-1.5" title="Diseñar tarjeta de invitación interactiva en PDF">
             <span>🎨 Tarjetas</span>
           </button>
           <button id="btn-open-invitation-view" class="hidden md:inline-flex text-xs font-semibold text-purple-700 hover:text-purple-900 px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 transition-all items-center gap-1" title="Ver carta de invitación oficial del evento">
@@ -479,7 +482,7 @@
                   <span>📄 Rendición de Cuentas</span>
                 </button>
                 <button id="btn-quick-card-studio" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2">
-                  <span>🎨 Crear Tarjeta PNG</span>
+                  <span>📄 Crear Tarjeta PDF</span>
                 </button>
                 <button id="btn-quick-aporte" class="px-4 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
@@ -1384,7 +1387,7 @@
             </button>
             <div class="flex items-center gap-2">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-200">
-                <span>🎨</span> <span>Estudio de Tarjetas (PNG 1080×1350)</span>
+                <span>📄</span> <span>Estudio de Tarjetas Interactivas (PDF)</span>
               </span>
               <button type="button" id="btn-studio-open-virtual-letter" class="px-3.5 py-1.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm">
                 <span>💌 Ver Carta Virtual</span>
@@ -1403,13 +1406,13 @@
                 </span>
                 <h3 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Tarjetas Gráficas, Homenajes & Confirmaciones</h3>
                 <p class="text-purple-200/90 text-xs sm:text-sm max-w-2xl leading-relaxed">
-                  Creá tarjetas de invitación visuales en imagen de alta resolución (PNG) para la <strong>Abuela Angelina</strong> de parte de sus nietos, de <strong>hijos para sus padres</strong>, o para cada familia. La abuela recibe las invitaciones de todos para sentir que es un agasajo soñado por toda la familia.
+                  Creá tarjetas de invitación interactivas en formato PDF con botones clicables para la <strong>Abuela Angelina</strong> de parte de sus nietos, de <strong>hijos para sus padres</strong>, o para cada familia. La abuela recibe las invitaciones de todos para sentir que es un agasajo soñado por toda la familia.
                 </p>
               </div>
 
               <div class="flex flex-wrap items-center gap-2.5">
                 <button type="button" id="btn-hero-abrir-estudio-tarjetas" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-900 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2">
-                  <span>🎨 Diseñar Tarjeta Gráfica (PNG)</span>
+                  <span>📄 Diseñar Tarjeta PDF</span>
                 </button>
                 <button type="button" id="btn-admin-preview-invitation-card" class="px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs sm:text-sm border border-white/20 transition-all flex items-center gap-1.5">
                   <span>👑 Ver Tarjeta Virtual</span>
@@ -1458,7 +1461,7 @@
           <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl overflow-x-auto no-scrollbar shadow-apple-sm">
             <button type="button" id="subtab-btn-card-studio" class="subtab-inv-btn px-4 py-2.5 rounded-xl bg-white shadow-sm font-bold text-slate-900 text-xs sm:text-sm transition-all flex items-center gap-2 shrink-0">
               <span>🎨 Estudio de Tarjetas Gráficas</span>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-800">PNG HD</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-purple-100 text-purple-800">PDF Interactivo</span>
             </button>
             <button type="button" id="subtab-btn-mural-abuela" class="subtab-inv-btn px-4 py-2.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-white/60 font-medium text-xs sm:text-sm transition-all flex items-center gap-2 shrink-0">
               <span>👑 Mural de Homenaje a la Abuela</span>
@@ -1639,25 +1642,24 @@
                     <canvas id="canvas-card-preview" width="1080" height="1350" class="max-w-full w-[360px] sm:w-[400px] rounded-2xl shadow-2xl border border-amber-300/40 aspect-[4/5] object-contain transition-all"></canvas>
                   </div>
 
-                  <!-- Action Buttons Bar -->
-                  <div class="w-full grid grid-cols-1 sm:grid-cols-3 gap-2 pt-2 border-t border-white/10">
-                    <button type="button" id="btn-download-card-png" class="px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2">
-                      <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-                      <span>Descargar PNG</span>
+                  <!-- Action Buttons Bar (Solo PDF Interactivo) -->
+                  <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-2 pt-2 border-t border-white/10">
+                    <button type="button" id="btn-download-card-pdf" class="sm:col-span-2 px-4 py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-500 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center justify-center gap-2">
+                      <span>📄 Descargar PDF Interactivo (Confirmar + GPS)</span>
                     </button>
 
-                    <button type="button" id="btn-share-card-whatsapp" class="px-4 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-2">
+                    <button type="button" id="btn-share-card-whatsapp" class="px-3.5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
                       <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.179.182-.077.357.101.174.452.744.97 1.206.666.594 1.229.778 1.403.865.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.144.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
-                      <span>Enviar WhatsApp</span>
+                      <span>Compartir PDF por WhatsApp</span>
                     </button>
 
-                    <button type="button" id="btn-save-to-mural-abuela" class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-all flex items-center justify-center gap-1.5">
-                      <span>👑 Al Mural Abuela</span>
+                    <button type="button" id="btn-save-to-mural-abuela" class="px-3.5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs border border-white/20 transition-all flex items-center justify-center gap-1.5">
+                      <span>👑 Guardar en el Mural</span>
                     </button>
                   </div>
 
-                  <p class="text-[11px] text-slate-400 text-center px-4">
-                    Al descargar la imagen se guarda en tu galería lista para enviar a tus padres o a la abuela en formato de tarjeta postal de lujo.
+                  <p class="text-[11px] text-slate-400 text-center px-3">
+                    El <strong>PDF Interactivo</strong> incluye botones clicables de <strong>Confirmar Asistencia</strong> (directo al listado de esa familia) y <strong>Ubicación GPS</strong> para enviar por WhatsApp.
                   </p>
 
                 </div>
@@ -2284,8 +2286,8 @@
                 🎨
               </div>
               <div>
-                <span class="text-xs font-bold text-purple-900 block leading-tight">Estudio Gráfico PNG</span>
-                <span class="text-[11px] text-purple-800/80 mt-0.5 block">Diseñá y descargá tu tarjeta en imagen HD 1080×1350 px.</span>
+                <span class="text-xs font-bold text-purple-900 block leading-tight">Estudio de Tarjetas PDF</span>
+                <span class="text-[11px] text-purple-800/80 mt-0.5 block">Diseñá y descargá tu tarjeta en PDF interactivo con botones clicables.</span>
               </div>
             </button>
           </div>
@@ -2455,7 +2457,7 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <button type="button" id="btn-open-card-from-invitation-view" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 font-bold text-xs transition-all flex items-center gap-1.5 shadow-sm">
-              <span>🎨 Diseñar Tarjeta PNG</span>
+              <span>📄 Diseñar Tarjeta PDF</span>
             </button>
             <button type="button" id="btn-invitacion-share-wa-top" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs transition-all flex items-center gap-1.5 shadow-sm">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.303-.058.116-.087.188-.173.289l-.26.303c-.087.087-.179.182-.077.357.101.174.452.744.97 1.206.666.594 1.229.778 1.403.865.174.087.275.072.376-.043.101-.116.433-.506.549-.68.116-.173.231-.144.39-.087s1.011.477 1.184.564.289.13.332.202c.043.072.043.419-.101.824z"/></svg>
@@ -3528,6 +3530,89 @@ ON CONFLICT (id) DO NOTHING;
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm">Guardar Cambios</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Modal Exclusivo: Confirmación Rápida desde PDF Interactivo -->
+  <div id="modal-pdf-rsvp" class="hidden fixed inset-0 z-[80] flex items-center justify-center p-3 sm:p-5 bg-slate-950/75 backdrop-blur-md overflow-y-auto">
+    <div class="bg-white rounded-[2rem] max-w-md w-full p-6 sm:p-7 shadow-apple-float border border-amber-200/80 space-y-5 my-auto relative">
+      <!-- Top Event Pill -->
+      <div class="text-center space-y-2">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-md">
+          👑
+        </div>
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest bg-amber-100 text-amber-900 border border-amber-200">
+          1 de Enero 2027 • Quinta Kera Yvoty, Caazapá
+        </span>
+        <h3 id="pdf-rsvp-title" class="text-2xl font-extrabold text-slate-900 tracking-tight">
+          Confirmá tu Asistencia
+        </h3>
+        <p id="pdf-rsvp-subtitle" class="text-xs sm:text-sm text-slate-500">
+          Tocá cada integrante de tu familia que va a acompañarnos.
+        </p>
+      </div>
+
+      <!-- Family Switcher (helpful if generic PDF or forwarded) -->
+      <div class="bg-slate-50 p-3 rounded-2xl border border-slate-200/80 space-y-1">
+        <label for="pdf-rsvp-family-select" class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider">Familia seleccionada:</label>
+        <select id="pdf-rsvp-family-select" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-900 font-bold text-sm outline-none focus:ring-2 focus:ring-emerald-200 focus:border-emerald-500">
+          <!-- Populated via JS -->
+        </select>
+      </div>
+
+      <!-- STEP 1: Checklist View -->
+      <div id="pdf-rsvp-checklist-view" class="space-y-4">
+        <div class="flex items-center justify-between text-xs px-1">
+          <span id="pdf-rsvp-count-label" class="font-bold text-emerald-700">0 confirmados</span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-pdf-rsvp-select-all" class="font-bold text-blue-600 hover:underline">Marcar todos</button>
+            <span class="text-slate-300">•</span>
+            <button type="button" id="btn-pdf-rsvp-clear-all" class="font-semibold text-slate-500 hover:underline">Ninguno</button>
+          </div>
+        </div>
+
+        <div id="pdf-rsvp-members-list" class="space-y-2.5 max-h-[42vh] overflow-y-auto pr-1">
+          <!-- Big tappable member toggles rendered via JS -->
+        </div>
+
+        <button type="button" id="btn-pdf-rsvp-save" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition-all flex items-center justify-center gap-2">
+          <span>✅ Guardar mi Confirmación</span>
+        </button>
+
+        <button type="button" id="btn-pdf-rsvp-close-skip" class="w-full py-2 text-xs font-semibold text-slate-400 hover:text-slate-600 transition-all">
+          Ir a la plataforma completa →
+        </button>
+      </div>
+
+      <!-- STEP 2: Success Confirmation View -->
+      <div id="pdf-rsvp-success-view" class="hidden space-y-4 text-center">
+        <div class="p-5 rounded-3xl bg-emerald-50 border border-emerald-200 space-y-2">
+          <span class="text-4xl block">🎉</span>
+          <h4 class="font-extrabold text-emerald-900 text-lg">¡Confirmación Registrada!</h4>
+          <p id="pdf-rsvp-success-summary" class="text-xs sm:text-sm text-emerald-800 leading-relaxed">
+            ¡Los esperamos el 1 de enero en la Quinta Kera Yvoty!
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <button type="button" id="btn-pdf-rsvp-wa-jorge" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
+            <span>📲 Avisar a Jorge por WhatsApp</span>
+          </button>
+
+          <a id="btn-pdf-rsvp-gps" href="https://share.google/pjj1BzNUJ9KyJBnMn" target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-2xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs sm:text-sm transition-all flex items-center justify-center gap-2">
+            <span>📍 Ver Ubicación de la Quinta (GPS)</span>
+          </a>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button type="button" id="btn-pdf-rsvp-edit-again" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all">
+              ✏️ Cambiar lista
+            </button>
+            <button type="button" id="btn-pdf-rsvp-enter-app" class="flex-1 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+              Entrar a la App →
+            </button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -6774,19 +6859,28 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       }
 
       let destinatario = 'Doña Angelina Sosa';
+      let familiaId = '';
       if (currentCardMode === 'abuela') {
         destinatario = 'Doña Angelina Sosa';
+        familiaId = 'f_paiva_sosa';
       } else if (currentCardMode === 'padres') {
         const selPadres = document.getElementById('select-card-dest-padres');
         destinatario = selPadres ? selPadres.value : 'Mamá Olga Paiva & Papá Cresencio Ramírez';
         if (destinatario === 'custom') {
           destinatario = document.getElementById('input-card-dest-padres-custom')?.value.trim() || 'Queridos Papá y Mamá';
         }
+        // Try matching a family from the sender or parents name
+        const matchedPerson = (appState.asistentes || []).find(a =>
+          normalizeStr(destinatario).includes(normalizeStr(a.nombre)) ||
+          normalizeStr(a.nombre) === normalizeStr(emisor)
+        );
+        if (matchedPerson) familiaId = matchedPerson.familia_id || '';
       } else {
         const selFam = document.getElementById('select-card-dest-familia');
         const famId = selFam ? selFam.value : (appState.familias[0]?.id || '');
         const famObj = appState.familias.find(f => f.id === famId);
         destinatario = famObj ? `Familia ${famObj.nombre}` : 'Familia';
+        familiaId = famObj ? famObj.id : '';
       }
 
       const radioTheme = document.querySelector('input[name="radio-card-theme"]:checked');
@@ -6799,6 +6893,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
         tipo: currentCardMode,
         emisor,
         destinatario,
+        familiaId,
         tema: currentCardTheme,
         mensaje,
         fecha: '1 de Enero de 2027',
@@ -7085,17 +7180,181 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       ctx.restore();
     }
 
-    function downloadCardPNG() {
+    function buildInteractiveCardPDF() {
       const canvas = document.getElementById('canvas-card-preview');
-      if (!canvas) return;
-      const data = getCardDataFromForm();
-      const filename = `tarjeta_invitacion_${data.tipo}_${normalizeStr(data.emisor).replace(/\s+/g, '_')}.png`;
+      if (!canvas) return null;
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast("No se pudo cargar el generador de PDF. Revisá tu conexión a internet.", true);
+        return null;
+      }
 
-      const link = document.createElement('a');
-      link.download = filename;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast("¡Tarjeta descargada en tu celular con éxito!");
+      drawCanvasCard();
+      const data = getCardDataFromForm();
+      const baseUrl = window.location.origin && window.location.origin !== 'null'
+        ? (window.location.origin + window.location.pathname)
+        : window.location.href.split('?')[0];
+
+      const rsvpUrl = data.familiaId
+        ? `${baseUrl}?pdf_rsvp=1&familia=${encodeURIComponent(data.familiaId)}`
+        : `${baseUrl}?pdf_rsvp=1`;
+      const gpsUrl = (appState.evento && appState.evento.google_maps_url) || 'https://share.google/pjj1BzNUJ9KyJBnMn';
+
+      const { jsPDF } = window.jspdf;
+      const pageW = 140;
+      const cardH = 175;
+      const footerH = 27;
+      const pageH = cardH + footerH;
+
+      const doc = new jsPDF({
+        orientation: 'portrait',
+        unit: 'mm',
+        format: [pageW, pageH]
+      });
+
+      const imgData = canvas.toDataURL('image/jpeg', 0.94);
+      doc.addImage(imgData, 'JPEG', 0, 0, pageW, cardH);
+
+      if (data.tema === 'borgona_oro') {
+        doc.setFillColor(24, 3, 9);
+      } else if (data.tema === 'esmeralda_oro') {
+        doc.setFillColor(3, 23, 15);
+      } else {
+        doc.setFillColor(243, 237, 226);
+      }
+      doc.rect(0, cardH, pageW, footerH, 'F');
+
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(7.5);
+      if (data.tema === 'oro_marfil') {
+        doc.setTextColor(120, 53, 15);
+      } else {
+        doc.setTextColor(253, 224, 71);
+      }
+      doc.text('TOCA LOS BOTONES PARA CONFIRMAR TU ASISTENCIA O VER EL MAPA:', pageW / 2, cardH + 6.2, { align: 'center' });
+
+      const btnY = cardH + 9.5;
+      const btnH = 13;
+      const marginX = 8;
+      const gapX = 5;
+      const btnW = (pageW - marginX * 2 - gapX) / 2;
+
+      doc.setFillColor(5, 150, 105);
+      doc.roundedRect(marginX, btnY, btnW, btnH, 3.5, 3.5, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.text('CONFIRMAR ASISTENCIA', marginX + btnW / 2, btnY + 8, { align: 'center' });
+      doc.link(marginX, btnY, btnW, btnH, { url: rsvpUrl });
+
+      const btn2X = marginX + btnW + gapX;
+      doc.setFillColor(29, 78, 216);
+      doc.roundedRect(btn2X, btnY, btnW, btnH, 3.5, 3.5, 'F');
+      doc.setTextColor(255, 255, 255);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(9.5);
+      doc.text('COMO LLEGAR (GPS)', btn2X + btnW / 2, btnY + 8, { align: 'center' });
+      doc.link(btn2X, btnY, btnW, btnH, { url: gpsUrl });
+
+      const safeDest = normalizeStr(data.destinatario || 'invitacion').replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const filename = `invitacion_interactiva_${safeDest || 'encuentro_2027'}.pdf`;
+      return { doc, filename, data };
+    }
+
+    function downloadCardInteractivePDF() {
+      const built = buildInteractiveCardPDF();
+      if (!built) return;
+      built.doc.save(built.filename);
+      showToast(`📄 PDF interactivo descargado (${built.data.destinatario}) con botones clicables.`);
+    }
+
+    // ========================================================
+    // MODAL EXCLUSIVO DE CONFIRMACIÓN DESDE PDF INTERACTIVO
+    // ========================================================
+    let pdfRsvpActiveFamilyId = null;
+    let pdfRsvpDraftMap = {}; // { personId: boolean }
+
+    function renderPdfRsvpMembers(famId) {
+      const fam = (appState.familias || []).find(f => f.id === famId) || (appState.familias || [])[0];
+      if (!fam) return;
+      pdfRsvpActiveFamilyId = fam.id;
+
+      const titleEl = document.getElementById('pdf-rsvp-title');
+      if (titleEl) titleEl.textContent = `¡Hola, Familia ${fam.nombre}!`;
+
+      const members = (appState.asistentes || []).filter(a => a.familia_id === fam.id);
+      pdfRsvpDraftMap = {};
+      members.forEach(m => {
+        pdfRsvpDraftMap[m.id] = !!m.confirmado;
+      });
+
+      paintPdfRsvpList();
+    }
+
+    function paintPdfRsvpList() {
+      const listEl = document.getElementById('pdf-rsvp-members-list');
+      const countEl = document.getElementById('pdf-rsvp-count-label');
+      if (!listEl) return;
+
+      const members = (appState.asistentes || []).filter(a => a.familia_id === pdfRsvpActiveFamilyId);
+      const confirmedCount = members.filter(m => pdfRsvpDraftMap[m.id]).length;
+      if (countEl) countEl.textContent = `${confirmedCount} de ${members.length} confirmados`;
+
+      if (members.length === 0) {
+        listEl.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">No hay integrantes registrados en esta familia.</p>';
+        return;
+      }
+
+      listEl.innerHTML = members.map(m => {
+        const isChecked = !!pdfRsvpDraftMap[m.id];
+        return `
+          <button type="button" class="btn-pdf-rsvp-toggle w-full p-3.5 rounded-2xl border-2 transition-all flex items-center justify-between gap-3 text-left ${isChecked ? 'bg-emerald-50/90 border-emerald-400 shadow-sm' : 'bg-white border-slate-200 hover:border-slate-300'}" data-person-id="${m.id}">
+            <div class="min-w-0">
+              <span class="font-extrabold text-slate-900 text-sm sm:text-base block truncate">${m.nombre}</span>
+              <span class="text-[11px] font-medium text-slate-500 block">${m.categoria || 'Adulto'}</span>
+            </div>
+            <span class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition-all ${isChecked ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600'}">
+              ${isChecked ? '✅ SÍ ASISTE' : 'Tocar para confirmar'}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.btn-pdf-rsvp-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const pid = btn.getAttribute('data-person-id');
+          pdfRsvpDraftMap[pid] = !pdfRsvpDraftMap[pid];
+          paintPdfRsvpList();
+        });
+      });
+    }
+
+    function openPdfRsvpModal(initialFamId = null) {
+      const modal = document.getElementById('modal-pdf-rsvp');
+      const selectEl = document.getElementById('pdf-rsvp-family-select');
+      const checklistView = document.getElementById('pdf-rsvp-checklist-view');
+      const successView = document.getElementById('pdf-rsvp-success-view');
+      const gpsBtn = document.getElementById('btn-pdf-rsvp-gps');
+      if (!modal || !selectEl) return;
+
+      const fams = [...(appState.familias || [])].sort((a, b) => (a.nombre || '').localeCompare(b.nombre || ''));
+      selectEl.innerHTML = fams.map(f => `<option value="${f.id}">Familia ${f.nombre}</option>`).join('');
+
+      const targetFam = (initialFamId && fams.find(f => f.id === initialFamId || normalizeStr(f.nombre) === normalizeStr(initialFamId)))
+        || (currentUserSession?.familyId && fams.find(f => f.id === currentUserSession.familyId))
+        || fams[0];
+
+      if (targetFam) {
+        selectEl.value = targetFam.id;
+        renderPdfRsvpMembers(targetFam.id);
+      }
+
+      if (gpsBtn && appState.evento?.google_maps_url) {
+        gpsBtn.href = appState.evento.google_maps_url;
+      }
+
+      checklistView?.classList.remove('hidden');
+      successView?.classList.add('hidden');
+      modal.classList.remove('hidden');
     }
 
     async function shareCardWhatsApp() {
@@ -7109,32 +7368,32 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       } else if (data.tipo === 'padres') {
         msg = `❤️ *INVITACIÓN DE HONOR FILIAL • PARA MIS AMADOS PADRES* 🌴\n_De su hijo(a): ${data.emisor}_\n\n"${data.mensaje}"\n\nQueridos Papá y Mamá (${data.destinatario}): Los esperamos este *1 de Enero de 2027 en la Quinta Kera Yvoty*. Su única tarea es venir a disfrutar; todo el encuentro es un regalo de sus hijos y nietos. ¡Los amamos! 🥩🏊✨`;
       } else {
-        msg = `🌴 *INVITACIÓN DE HONOR • ENCUENTRO FAMILIAR 2027* 👑\n_Para la querida ${data.destinatario}_\n_De parte de: ${data.emisor}_\n\n"${data.mensaje}"\n\nNos vemos el *1 de Enero de 2027* en la Quinta Kera Yvoty (CDE) de 9am a 9pm. Ubicación: https://share.google/pjj1BzNUJ9KyJBnMn ¡Pileta, gran asado y reencuentro de todas las generaciones! 🎉`;
+        msg = `🌴 *INVITACIÓN DE HONOR • ENCUENTRO FAMILIAR 2027* 👑\n_Para la querida ${data.destinatario}_\n_De parte de: ${data.emisor}_\n\n"${data.mensaje}"\n\nNos vemos el *1 de Enero de 2027* en la Quinta Kera Yvoty (Caazapá) de 9am a 9pm. Tocá el botón dentro del PDF para confirmar tu asistencia o abrir el GPS: https://share.google/pjj1BzNUJ9KyJBnMn 🎉`;
       }
 
-      if (navigator.share && canvas.toBlob) {
-        canvas.toBlob(async (blob) => {
-          if (blob) {
-            const file = new File([blob], 'tarjeta_homenaje_2027.png', { type: 'image/png' });
-            if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              try {
-                await navigator.share({
-                  title: 'Tarjeta de Invitación y Homenaje',
-                  text: msg,
-                  files: [file]
-                });
-                showToast("Tarjeta compartida con éxito");
-                return;
-              } catch (e) {
-                if (e.name !== 'AbortError') console.warn(e);
-              }
-            }
+      const built = buildInteractiveCardPDF();
+      if (!built) {
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        return;
+      }
+
+      const pdfBlob = built.doc.output('blob');
+      const pdfFile = new File([pdfBlob], built.filename, { type: 'application/pdf' });
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        navigator.share({
+          title: `Invitación PDF - ${built.data.destinatario}`,
+          text: msg,
+          files: [pdfFile]
+        }).then(() => {
+          showToast("📄 PDF interactivo compartido con éxito");
+        }).catch((e) => {
+          if (e && e.name !== 'AbortError') {
+            built.doc.save(built.filename);
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
           }
-          downloadCardPNG();
-          window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
-        }, 'image/png');
+        });
       } else {
-        downloadCardPNG();
+        built.doc.save(built.filename);
         window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
       }
     }
@@ -7609,7 +7868,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
         drawCanvasCard();
       });
 
-      document.getElementById('btn-download-card-png')?.addEventListener('click', downloadCardPNG);
+      document.getElementById('btn-download-card-pdf')?.addEventListener('click', downloadCardInteractivePDF);
       document.getElementById('btn-share-card-whatsapp')?.addEventListener('click', shareCardWhatsApp);
       document.getElementById('btn-save-to-mural-abuela')?.addEventListener('click', saveCardToMuralAbuela);
 
@@ -8884,8 +9143,9 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       appState = loadLocalState();
 
       const urlParams = new URLSearchParams(window.location.search);
-      const famParam = urlParams.get('familia');
-      const invParam = urlParams.get('invitacion');
+      const famParam = urlParams.get('familia') || urlParams.get('fam');
+      const invParam = urlParams.get('invitacion') || urlParams.get('inv');
+      const pdfRsvpParam = urlParams.get('pdf_rsvp');
 
       if (famParam) {
         const matchingFam = appState.familias.find(f => f.id === famParam || normalizeStr(f.nombre) === normalizeStr(famParam));
@@ -9929,12 +10189,80 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
 
       applyUserSession();
 
-      if (invParam === '1' || invParam === 'true') {
+      // Wire Exclusive PDF RSVP Modal Events
+      document.getElementById('pdf-rsvp-family-select')?.addEventListener('change', (e) => {
+        renderPdfRsvpMembers(e.target.value);
+      });
+      document.getElementById('btn-pdf-rsvp-select-all')?.addEventListener('click', () => {
+        Object.keys(pdfRsvpDraftMap).forEach(k => { pdfRsvpDraftMap[k] = true; });
+        paintPdfRsvpList();
+      });
+      document.getElementById('btn-pdf-rsvp-clear-all')?.addEventListener('click', () => {
+        Object.keys(pdfRsvpDraftMap).forEach(k => { pdfRsvpDraftMap[k] = false; });
+        paintPdfRsvpList();
+      });
+      document.getElementById('btn-pdf-rsvp-save')?.addEventListener('click', () => {
+        const fam = (appState.familias || []).find(f => f.id === pdfRsvpActiveFamilyId);
+        const members = (appState.asistentes || []).filter(a => a.familia_id === pdfRsvpActiveFamilyId);
+        const nowIso = new Date().toISOString();
+        const confirmedNames = [];
+        members.forEach(m => {
+          const nextVal = !!pdfRsvpDraftMap[m.id];
+          m.confirmado = nextVal;
+          if (nextVal) {
+            m.fecha_confirmacion = nowIso;
+            confirmedNames.push(m.nombre);
+          }
+          autoSyncRecord('asistentes', m, false);
+        });
+        saveLocalState();
+        renderAll();
+
+        const summaryEl = document.getElementById('pdf-rsvp-success-summary');
+        if (summaryEl) {
+          if (confirmedNames.length > 0) {
+            summaryEl.innerHTML = `<strong>Familia ${fam ? fam.nombre : ''}</strong>: confirmaron asistencia <strong>${confirmedNames.length} persona(s)</strong> (${confirmedNames.join(', ')}). ¡Los esperamos el 1 de enero en Quinta Kera Yvoty!`;
+          } else {
+            summaryEl.innerHTML = `Se actualizó la lista de <strong>Familia ${fam ? fam.nombre : ''}</strong> (0 confirmados por ahora). Podés volver a modificarla cuando quieras.`;
+          }
+        }
+        document.getElementById('pdf-rsvp-checklist-view')?.classList.add('hidden');
+        document.getElementById('pdf-rsvp-success-view')?.classList.remove('hidden');
+        showToast("✅ ¡Confirmación guardada y sincronizada!");
+      });
+      document.getElementById('btn-pdf-rsvp-wa-jorge')?.addEventListener('click', () => {
+        const fam = (appState.familias || []).find(f => f.id === pdfRsvpActiveFamilyId);
+        const confirmedNames = (appState.asistentes || [])
+          .filter(a => a.familia_id === pdfRsvpActiveFamilyId && a.confirmado)
+          .map(a => a.nombre);
+        const msg = confirmedNames.length > 0
+          ? `¡Hola Jorge! Desde la invitación de la Familia ${fam ? fam.nombre : ''} confirmamos asistencia para el Encuentro Familiar 2027: ${confirmedNames.join(', ')} (${confirmedNames.length} personas). ¡Nos vemos en Quinta Kera Yvoty! 👑`
+          : `¡Hola Jorge! Actualizamos la lista de asistencia de la Familia ${fam ? fam.nombre : ''} para el Encuentro Familiar 2027.`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+      });
+      document.getElementById('btn-pdf-rsvp-edit-again')?.addEventListener('click', () => {
+        document.getElementById('pdf-rsvp-success-view')?.classList.add('hidden');
+        document.getElementById('pdf-rsvp-checklist-view')?.classList.remove('hidden');
+      });
+      const closePdfRsvp = () => document.getElementById('modal-pdf-rsvp')?.classList.add('hidden');
+      document.getElementById('btn-pdf-rsvp-close-skip')?.addEventListener('click', closePdfRsvp);
+      document.getElementById('btn-pdf-rsvp-enter-app')?.addEventListener('click', closePdfRsvp);
+
+      if (pdfRsvpParam === '1' || pdfRsvpParam === 'true') {
+        openPdfRsvpModal(famParam);
+      } else if (invParam === '1' || invParam === 'true') {
         const famIdToOpen = famParam || currentUserSession?.familyId || (appState.familias[0] ? appState.familias[0].id : null);
         openInvitacionView(famIdToOpen);
       }
 
-      syncFromSupabase(true);
+      syncFromSupabase(true).then(() => {
+        if ((pdfRsvpParam === '1' || pdfRsvpParam === 'true') && !document.getElementById('modal-pdf-rsvp')?.classList.contains('hidden')) {
+          const isSuccessVisible = !document.getElementById('pdf-rsvp-success-view')?.classList.contains('hidden');
+          if (!isSuccessVisible && pdfRsvpActiveFamilyId) {
+            renderPdfRsvpMembers(pdfRsvpActiveFamilyId);
+          }
+        }
+      });
 
       window.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'hidden') {

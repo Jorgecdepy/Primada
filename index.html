@@ -1541,8 +1541,9 @@
                       <option value="custom">✍️ Escribir otro nombre personalizado...</option>
                     </select>
 
-                    <div id="container-card-emisor-custom" class="hidden pt-1">
-                      <input type="text" id="input-card-emisor-custom" placeholder="Ingresá tu nombre y apellido..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-500">
+                    <div id="container-card-emisor-custom" class="pt-1">
+                      <label for="input-card-emisor-custom" class="block text-[11px] font-semibold text-purple-700 mb-1">✍️ Nombre exacto que aparecerá en la tarjeta (editable):</label>
+                      <input type="text" id="input-card-emisor-custom" value="Jorge Armando Ramírez Paiva" placeholder="Ej. Jorge y Familia, Todos tus Nietos..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-slate-900 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-500">
                     </div>
                   </div>
 
@@ -1553,13 +1554,13 @@
                     </label>
 
                     <!-- Select for Abuela Mode -->
-                    <div id="wrapper-dest-abuela">
-                      <input type="text" id="input-dest-abuela-text" value="Doña Angelina Sosa" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 font-bold text-xs sm:text-sm">
-                      <p class="text-[11px] text-slate-400 mt-1">Nuestra querida Abuela y reina de la fiesta.</p>
+                    <div id="wrapper-dest-abuela" class="space-y-1">
+                      <input type="text" id="input-dest-abuela-text" value="Doña Angelina Sosa" placeholder="Ej. Querida Abuela Angelina..." class="w-full px-3.5 py-2.5 rounded-xl bg-amber-50/70 border border-amber-300 text-amber-950 font-bold text-xs sm:text-sm outline-none focus:bg-white focus:ring-2 focus:ring-amber-200 focus:border-amber-500">
+                      <p class="text-[11px] text-slate-500">Podés editar el nombre exactamente como querés que aparezca en la tarjeta.</p>
                     </div>
 
                     <!-- Select for Padres Mode -->
-                    <div id="wrapper-dest-padres" class="hidden space-y-1">
+                    <div id="wrapper-dest-padres" class="hidden space-y-2">
                       <select id="select-card-dest-padres" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-500">
                         <option value="Mamá Olga Paiva & Papá Cresencio Ramírez" selected>Mamá Olga Paiva & Papá Cresencio Ramírez (Padres de Jorge, Jonathan y Junior)</option>
                         <option value="Mamá Digna Paiva">Mamá Digna Paiva (Madre de Denis y Luján)</option>
@@ -1573,14 +1574,24 @@
                         <option value="Papá Nelson Báez & Mamá Carolina">Papá Nelson Báez & Mamá Carolina</option>
                         <option value="custom">✍️ Escribir nombres de padres personalizados...</option>
                       </select>
-                      <input type="text" id="input-card-dest-padres-custom" placeholder="Ej. Queridos Papá y Mamá..." class="hidden w-full px-3.5 py-2 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs font-medium outline-none">
+                      <div>
+                        <label for="input-card-dest-padres-custom" class="block text-[11px] font-semibold text-purple-700 mb-1">✍️ Nombre exacto que aparecerá en la tarjeta (editable):</label>
+                        <input type="text" id="input-card-dest-padres-custom" value="Mamá Olga Paiva & Papá Cresencio Ramírez" placeholder="Ej. Queridos Papá y Mamá..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-slate-900 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-500">
+                      </div>
                     </div>
 
                     <!-- Select for Familia Mode -->
-                    <div id="wrapper-dest-familia" class="hidden space-y-1">
-                      <select id="select-card-dest-familia" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-500">
-                        <!-- Populated by JS -->
-                      </select>
+                    <div id="wrapper-dest-familia" class="hidden space-y-2">
+                      <div>
+                        <label for="select-card-dest-familia" class="block text-[11px] font-medium text-slate-500 mb-1">Familia vinculada al botón Confirmar Asistencia del PDF:</label>
+                        <select id="select-card-dest-familia" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-900 text-xs sm:text-sm font-semibold outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-500">
+                          <!-- Populated by JS -->
+                        </select>
+                      </div>
+                      <div>
+                        <label for="input-card-dest-familia-custom" class="block text-[11px] font-semibold text-purple-700 mb-1">✍️ Nombre exacto que aparecerá en la tarjeta (editable):</label>
+                        <input type="text" id="input-card-dest-familia-custom" placeholder="Ej. Tío Darío, Tía Balbina y Familia" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-purple-200 text-slate-900 text-xs sm:text-sm font-bold outline-none focus:ring-2 focus:ring-purple-100 focus:border-purple-500">
+                      </div>
                     </div>
                   </div>
 
@@ -6820,6 +6831,12 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       } else {
         if (labelDest) labelDest.textContent = "3. Familia Agasajada:";
         if (wrapperFam) wrapperFam.classList.remove('hidden');
+        const selFamNow = document.getElementById('select-card-dest-familia');
+        const famInputNow = document.getElementById('input-card-dest-familia-custom');
+        if (selFamNow && famInputNow && !famInputNow.value.trim()) {
+          const fNow = (appState.familias || []).find(f => f.id === selFamNow.value);
+          if (fNow) famInputNow.value = `Familia ${fNow.nombre}`;
+        }
       }
 
       const textarea = document.getElementById('textarea-card-mensaje');
@@ -6853,23 +6870,18 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
 
     function getCardDataFromForm() {
       const selectEmisor = document.getElementById('select-card-emisor');
-      let emisor = selectEmisor ? selectEmisor.value : 'Jorge Armando Ramírez Paiva';
-      if (emisor === 'custom') {
-        emisor = document.getElementById('input-card-emisor-custom')?.value.trim() || 'Un Nieto Con Cariño';
-      }
+      const customEmisorVal = document.getElementById('input-card-emisor-custom')?.value.trim();
+      let emisor = customEmisorVal || (selectEmisor && selectEmisor.value !== 'custom' ? selectEmisor.value : 'Jorge Armando Ramírez Paiva');
 
       let destinatario = 'Doña Angelina Sosa';
       let familiaId = '';
       if (currentCardMode === 'abuela') {
-        destinatario = 'Doña Angelina Sosa';
+        destinatario = document.getElementById('input-dest-abuela-text')?.value.trim() || 'Doña Angelina Sosa';
         familiaId = 'f_paiva_sosa';
       } else if (currentCardMode === 'padres') {
         const selPadres = document.getElementById('select-card-dest-padres');
-        destinatario = selPadres ? selPadres.value : 'Mamá Olga Paiva & Papá Cresencio Ramírez';
-        if (destinatario === 'custom') {
-          destinatario = document.getElementById('input-card-dest-padres-custom')?.value.trim() || 'Queridos Papá y Mamá';
-        }
-        // Try matching a family from the sender or parents name
+        const customPadresVal = document.getElementById('input-card-dest-padres-custom')?.value.trim();
+        destinatario = customPadresVal || (selPadres && selPadres.value !== 'custom' ? selPadres.value : 'Queridos Papá y Mamá');
         const matchedPerson = (appState.asistentes || []).find(a =>
           normalizeStr(destinatario).includes(normalizeStr(a.nombre)) ||
           normalizeStr(a.nombre) === normalizeStr(emisor)
@@ -6879,7 +6891,8 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
         const selFam = document.getElementById('select-card-dest-familia');
         const famId = selFam ? selFam.value : (appState.familias[0]?.id || '');
         const famObj = appState.familias.find(f => f.id === famId);
-        destinatario = famObj ? `Familia ${famObj.nombre}` : 'Familia';
+        const customFamVal = document.getElementById('input-card-dest-familia-custom')?.value.trim();
+        destinatario = customFamVal || (famObj ? `Familia ${famObj.nombre}` : 'Familia');
         familiaId = famObj ? famObj.id : '';
       }
 
@@ -7831,29 +7844,42 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       });
 
       document.getElementById('select-card-emisor')?.addEventListener('change', (e) => {
-        const customDiv = document.getElementById('container-card-emisor-custom');
-        if (e.target.value === 'custom') {
-          customDiv?.classList.remove('hidden');
-          document.getElementById('input-card-emisor-custom')?.focus();
-        } else {
-          customDiv?.classList.add('hidden');
+        const inputE = document.getElementById('input-card-emisor-custom');
+        if (inputE) {
+          if (e.target.value === 'custom') {
+            inputE.value = '';
+            inputE.focus();
+          } else {
+            inputE.value = e.target.value;
+          }
         }
         drawCanvasCard();
       });
       document.getElementById('input-card-emisor-custom')?.addEventListener('input', drawCanvasCard);
 
+      document.getElementById('input-dest-abuela-text')?.addEventListener('input', drawCanvasCard);
       document.getElementById('select-card-dest-padres')?.addEventListener('change', (e) => {
         const customP = document.getElementById('input-card-dest-padres-custom');
-        if (e.target.value === 'custom') {
-          customP?.classList.remove('hidden');
-          customP?.focus();
-        } else {
-          customP?.classList.add('hidden');
+        if (customP) {
+          if (e.target.value === 'custom') {
+            customP.value = '';
+            customP.focus();
+          } else {
+            customP.value = e.target.value;
+          }
         }
         drawCanvasCard();
       });
       document.getElementById('input-card-dest-padres-custom')?.addEventListener('input', drawCanvasCard);
-      document.getElementById('select-card-dest-familia')?.addEventListener('change', drawCanvasCard);
+      document.getElementById('select-card-dest-familia')?.addEventListener('change', (e) => {
+        const famObj = (appState.familias || []).find(f => f.id === e.target.value);
+        const famInput = document.getElementById('input-card-dest-familia-custom');
+        if (famInput && famObj) {
+          famInput.value = `Familia ${famObj.nombre}`;
+        }
+        drawCanvasCard();
+      });
+      document.getElementById('input-card-dest-familia-custom')?.addEventListener('input', drawCanvasCard);
 
       document.querySelectorAll('input[name="radio-card-theme"]').forEach(r => {
         r.addEventListener('change', drawCanvasCard);

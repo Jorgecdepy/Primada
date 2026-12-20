@@ -1686,6 +1686,9 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <button type="button" id="btn-open-presentacion-abuela-admin" class="px-4 py-3 rounded-2xl bg-slate-950/90 text-amber-300 border border-amber-300/40 font-extrabold text-xs sm:text-sm shadow-md hover:bg-slate-900 transition-all flex items-center gap-2">
+                    <span>🎬 Presentar en Pantalla</span>
+                  </button>
                   <button type="button" id="btn-open-discurso-abuela-admin" class="px-4 py-3 rounded-2xl bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-md hover:bg-amber-200 transition-all flex items-center gap-2">
                     <span>📜 Discurso para la Abuela</span>
                   </button>
@@ -3428,6 +3431,9 @@ ON CONFLICT (id) DO NOTHING;
       <div id="modal-discurso-abuela-actions" class="pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
         <span class="text-[11px] text-slate-500">Se actualiza automáticamente con todas las tarjetas del mural.</span>
         <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="btn-launch-presentacion-from-discurso" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 text-slate-950 font-extrabold text-xs shadow-sm transition-all flex items-center gap-1.5">
+            <span>🎬 Modo Presentación</span>
+          </button>
           <button type="button" id="btn-copy-discurso-abuela" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5">
             <span>📋 Copiar Discurso</span>
           </button>
@@ -3436,6 +3442,92 @@ ON CONFLICT (id) DO NOTHING;
           </button>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Modal: Modo Presentación / Lectura en Pantalla Grande del Homenaje -->
+  <div id="modal-presentacion-abuela" class="hidden fixed inset-0 z-[70] flex flex-col bg-gradient-to-br from-slate-950 via-[#220a14] to-slate-950 text-white select-none">
+    <!-- Top Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-8 py-4 border-b border-white/10 bg-black/25 backdrop-blur-md">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-amber-400 to-rose-500 text-slate-950 flex items-center justify-center text-lg shadow-md">👑</span>
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300 block">Homenaje a Doña Angelina Sosa</span>
+          <span id="pres-slide-counter" class="text-xs sm:text-sm font-bold text-white/90">Apertura</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="inline-flex items-center rounded-xl bg-white/10 border border-white/15 p-0.5 text-xs font-bold">
+          <button type="button" id="btn-pres-font-down" class="px-2.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90" title="Achicar letra">A−</button>
+          <button type="button" id="btn-pres-font-up" class="px-2.5 py-1.5 rounded-lg hover:bg-white/15 text-white/90" title="Agrandar letra">A+</button>
+        </div>
+        <button type="button" id="btn-pres-fullscreen" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-bold text-white">
+          <span>⛶ Pantalla Completa</span>
+        </button>
+        <button type="button" id="btn-close-presentacion-abuela" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/30 text-rose-100 text-xs font-bold">
+          ✕ Salir
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Slide Stage -->
+    <div class="flex-1 flex items-center justify-center p-5 sm:p-10 overflow-y-auto">
+      <div id="pres-slide-stage" class="max-w-4xl w-full text-center space-y-6">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+
+    <!-- Bottom Controls & Progress -->
+    <div class="px-4 sm:px-8 py-4 border-t border-white/10 bg-black/30 backdrop-blur-md space-y-3">
+      <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden max-w-4xl mx-auto">
+        <div id="pres-progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-rose-400 to-amber-300 transition-all duration-300" style="width: 0%"></div>
+      </div>
+      <div class="max-w-4xl mx-auto flex items-center justify-between gap-3">
+        <button type="button" id="btn-pres-prev" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 disabled:opacity-30 text-white font-extrabold text-xs sm:text-sm border border-white/15 transition-all flex items-center gap-2">
+          <span>◀</span> <span>Anterior</span>
+        </button>
+        <span class="text-[11px] text-white/50 hidden sm:inline">Usá las flechas ◀ ▶ del teclado o los botones para avanzar</span>
+        <button type="button" id="btn-pres-next" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-rose-400 hover:from-amber-300 hover:to-rose-300 disabled:opacity-30 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition-all flex items-center gap-2">
+          <span>Siguiente</span> <span>▶</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Editar Dedicatoria del Mural (Moderación Admin) -->
+  <div id="modal-edit-mural-card" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-900/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-apple-float border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="font-extrabold text-slate-900 text-base">✏️ Editar Dedicatoria del Mural</h3>
+          <p class="text-xs text-slate-500">Moderación de administrador • Se sincroniza con Supabase</p>
+        </div>
+        <button type="button" id="btn-close-modal-edit-mural" class="text-slate-400 hover:text-slate-700 p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+      <form id="form-edit-mural-card" class="space-y-3.5 text-xs sm:text-sm">
+        <input type="hidden" id="edit-mural-card-id">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="edit-mural-card-emisor" class="block font-semibold text-slate-700 mb-1">Nombre:</label>
+            <input type="text" id="edit-mural-card-emisor" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500">
+          </div>
+          <div>
+            <label for="edit-mural-card-rol" class="block font-semibold text-slate-700 mb-1">Parentesco / Rol:</label>
+            <input type="text" id="edit-mural-card-rol" placeholder="Ej. Nieto(a), Hijo(a), Yerno..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500">
+          </div>
+        </div>
+        <div>
+          <label for="edit-mural-card-mensaje" class="block font-semibold text-slate-700 mb-1">Dedicatoria para la Abuela:</label>
+          <textarea id="edit-mural-card-mensaje" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 outline-none focus:bg-white focus:ring-2 focus:ring-amber-100 focus:border-amber-500"></textarea>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-100">
+          <button type="button" id="btn-cancel-edit-mural" class="px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 font-semibold">Cancelar</button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold shadow-sm">Guardar Cambios</button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -7184,6 +7276,149 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
       modal.classList.remove('hidden');
     }
 
+    // ========================================================
+    // MODO PRESENTACIÓN HOMENAJE & MODERACIÓN DEL MURAL
+    // ========================================================
+    let presSlideIndex = 0;
+    let presFontScale = 1; // 0 = normal, 1 = large, 2 = xl
+
+    function getPresentacionSlides() {
+      const cards = [...(appState.mural_abuela || [])].reverse(); // orden cronológico para leer
+      const slides = [
+        {
+          type: 'intro',
+          badge: '👑 Homenaje Oficial • 1 de Enero de 2027',
+          title: 'Para Nuestra Querida Abuela Angelina Sosa',
+          subtitle: 'Quinta Kera Yvoty • Caazapá, Paraguay',
+          body: 'Hoy nos reunimos tus hijos, nietos, yernos, nueras, tíos y bisnietos para celebrarte en vida y leerte las palabras que cada uno escribió desde el corazón.'
+        }
+      ];
+      cards.forEach((c, idx) => {
+        slides.push({
+          type: 'dedicatoria',
+          index: idx + 1,
+          total: cards.length,
+          emisor: c.emisor || 'Familiar',
+          rol: c.emisor_rol || 'Familia Paiva',
+          body: c.mensaje || ''
+        });
+      });
+      slides.push({
+        type: 'outro',
+        badge: '🥂 Gran Brindis Familiar',
+        title: '¡Gracias por Tanto Amor, Abuela Angelina!',
+        subtitle: 'Con todo el cariño de tu gran familia Paiva',
+        body: 'Que Dios te siga bendiciendo con salud, alegría y muchos años más rodeada de todos los que te amamos. ❤️'
+      });
+      return slides;
+    }
+
+    function renderPresentacionSlide() {
+      const stage = document.getElementById('pres-slide-stage');
+      const counter = document.getElementById('pres-slide-counter');
+      const bar = document.getElementById('pres-progress-bar');
+      const btnPrev = document.getElementById('btn-pres-prev');
+      const btnNext = document.getElementById('btn-pres-next');
+      if (!stage) return;
+
+      const slides = getPresentacionSlides();
+      if (presSlideIndex < 0) presSlideIndex = 0;
+      if (presSlideIndex >= slides.length) presSlideIndex = slides.length - 1;
+
+      const s = slides[presSlideIndex];
+      const pct = slides.length > 1 ? Math.round((presSlideIndex / (slides.length - 1)) * 100) : 100;
+      if (bar) bar.style.width = pct + '%';
+      if (btnPrev) btnPrev.disabled = presSlideIndex === 0;
+      if (btnNext) btnNext.disabled = presSlideIndex === slides.length - 1;
+
+      const quoteSizeClass = presFontScale === 0
+        ? 'text-xl sm:text-3xl leading-relaxed'
+        : (presFontScale === 2 ? 'text-3xl sm:text-5xl leading-snug' : 'text-2xl sm:text-4xl leading-relaxed');
+
+      if (s.type === 'intro' || s.type === 'outro') {
+        if (counter) counter.textContent = s.type === 'intro' ? 'Apertura del Homenaje' : 'Cierre y Brindis';
+        stage.innerHTML = `
+          <div class="space-y-6 py-4">
+            <span class="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold uppercase tracking-widest bg-amber-400/15 text-amber-300 border border-amber-300/30">
+              ${s.badge}
+            </span>
+            <h2 class="text-3xl sm:text-6xl font-extrabold font-serif text-white tracking-tight leading-tight">
+              ${s.title}
+            </h2>
+            <p class="text-sm sm:text-lg text-amber-200/90 font-semibold">${s.subtitle}</p>
+            <p class="${quoteSizeClass} font-serif italic text-white/90 max-w-3xl mx-auto pt-4">
+              “${s.body}”
+            </p>
+          </div>
+        `;
+      } else {
+        if (counter) counter.textContent = `Dedicatoria ${s.index} de ${s.total}`;
+        stage.innerHTML = `
+          <div class="space-y-6 py-4">
+            <div class="flex flex-col items-center gap-2">
+              <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-widest bg-amber-400/15 text-amber-300 border border-amber-300/30">
+                Dedicatoria ${s.index} de ${s.total} • ${s.rol}
+              </span>
+              <h2 class="text-2xl sm:text-4xl font-extrabold text-amber-200 tracking-tight">
+                ${s.emisor}
+              </h2>
+            </div>
+            <div class="p-6 sm:p-10 rounded-[2rem] bg-white/5 border border-amber-300/25 shadow-2xl backdrop-blur-md">
+              <p class="${quoteSizeClass} font-serif italic text-white">
+                “${s.body}”
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function openPresentacionAbuelaModal() {
+      const modal = document.getElementById('modal-presentacion-abuela');
+      if (!modal) return;
+      document.getElementById('modal-discurso-abuela')?.classList.add('hidden');
+      presSlideIndex = 0;
+      renderPresentacionSlide();
+      modal.classList.remove('hidden');
+    }
+
+    function closePresentacionAbuelaModal() {
+      document.getElementById('modal-presentacion-abuela')?.classList.add('hidden');
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function openEditMuralCardModal(cardId) {
+      if (currentUserSession && currentUserSession.role !== 'admin') {
+        showToast("Solo el administrador puede moderar el mural.", true);
+        return;
+      }
+      const card = (appState.mural_abuela || []).find(c => c.id === cardId);
+      if (!card) return;
+      document.getElementById('edit-mural-card-id').value = card.id;
+      document.getElementById('edit-mural-card-emisor').value = card.emisor || '';
+      document.getElementById('edit-mural-card-rol').value = card.emisor_rol || '';
+      document.getElementById('edit-mural-card-mensaje').value = card.mensaje || '';
+      document.getElementById('modal-edit-mural-card')?.classList.remove('hidden');
+    }
+
+    function deleteMuralCard(cardId) {
+      if (currentUserSession && currentUserSession.role !== 'admin') {
+        showToast("Solo el administrador puede eliminar dedicatorias.", true);
+        return;
+      }
+      const card = (appState.mural_abuela || []).find(c => c.id === cardId);
+      if (!card) return;
+      if (!confirm(`¿Eliminar la dedicatoria de "${card.emisor}" del mural?`)) return;
+      appState.mural_abuela = (appState.mural_abuela || []).filter(c => c.id !== cardId);
+      saveLocalState();
+      autoSyncDelete('tarjetas_homenaje', cardId);
+      renderMuralAbuela();
+      renderGuestMuralPreview();
+      showToast("Dedicatoria eliminada del mural.");
+    }
+
     function renderMuralAbuela() {
       prefillQuickMuralNames();
       const grid = document.getElementById('mural-abuela-grid');
@@ -7229,7 +7464,7 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
               </div>
 
               <div>
-                <span class="text-xs text-slate-500 font-medium block">De su nieto(a):</span>
+                <span class="text-xs text-slate-500 font-medium block">Dedicatoria de:</span>
                 <h4 class="font-bold text-slate-900 text-base leading-tight">${c.emisor}</h4>
                 ${c.emisor_rol ? `<span class="text-[11px] text-purple-700 font-semibold block">${c.emisor_rol}</span>` : ''}
               </div>
@@ -7239,14 +7474,23 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
               </div>
             </div>
 
-            <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
-              <button type="button" class="btn-mural-load-studio px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs transition-all flex items-center gap-1" data-emisor="${encodeURIComponent(c.emisor)}" data-mensaje="${encodeURIComponent(c.mensaje)}" data-tema="${c.tema || 'oro_marfil'}">
-                <span>🎨 Ver en Estudio</span>
-              </button>
-
-              <button type="button" class="btn-mural-share-wa px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all flex items-center gap-1" data-emisor="${encodeURIComponent(c.emisor)}" data-mensaje="${encodeURIComponent(c.mensaje)}">
-                <span>📲 WhatsApp</span>
-              </button>
+            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="btn-mural-load-studio px-2.5 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 font-bold text-xs transition-all flex items-center gap-1" data-emisor="${encodeURIComponent(c.emisor)}" data-mensaje="${encodeURIComponent(c.mensaje)}" data-tema="${c.tema || 'oro_marfil'}">
+                  <span>🎨 Estudio</span>
+                </button>
+                <button type="button" class="btn-mural-share-wa px-2.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition-all flex items-center gap-1" data-emisor="${encodeURIComponent(c.emisor)}" data-mensaje="${encodeURIComponent(c.mensaje)}">
+                  <span>📲 WA</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" class="btn-mural-edit-card p-1.5 rounded-xl bg-slate-100 hover:bg-amber-100 text-slate-600 hover:text-amber-800 text-xs transition-all" data-card-id="${c.id}" title="Editar dedicatoria">
+                  ✏️
+                </button>
+                <button type="button" class="btn-mural-delete-card p-1.5 rounded-xl bg-slate-100 hover:bg-rose-100 text-slate-500 hover:text-rose-700 text-xs transition-all" data-card-id="${c.id}" title="Eliminar dedicatoria">
+                  🗑️
+                </button>
+              </div>
             </div>
           </div>
         `;
@@ -7294,6 +7538,18 @@ ${alDia ? `*Aportantes al Día (${totals.aportantesAlDia}):*\n${alDia}\n\n` : ''
           const mensaje = decodeURIComponent(btn.getAttribute('data-mensaje'));
           const msg = `👑 *HOMENAJE A LA ABUELA ANGELINA EN EL MURAL FAMILIAR* 🌸\n_De su nieto(a): ${emisor}_\n\n"${mensaje}"\n\n📍 *1 de Enero de 2027 • Quinta Kera Yvoty (Caazapá)* • 9am a 9pm • GPS: https://share.google/pjj1BzNUJ9KyJBnMn\nOrganizado con amor por todos sus nietos ❤️`;
           window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        });
+      });
+
+      grid.querySelectorAll('.btn-mural-edit-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          openEditMuralCardModal(btn.getAttribute('data-card-id'));
+        });
+      });
+
+      grid.querySelectorAll('.btn-mural-delete-card').forEach(btn => {
+        btn.addEventListener('click', () => {
+          deleteMuralCard(btn.getAttribute('data-card-id'));
         });
       });
     }
@@ -9570,6 +9826,52 @@ Concepto: Encuentro Familiar 2027 - Fam. ${famName}`;
 
       document.getElementById('btn-guest-mural-add-card')?.addEventListener('click', () => {
         openCardStudio('card-studio', 'abuela');
+      });
+
+      document.getElementById('btn-open-presentacion-abuela-admin')?.addEventListener('click', openPresentacionAbuelaModal);
+      document.getElementById('btn-launch-presentacion-from-discurso')?.addEventListener('click', openPresentacionAbuelaModal);
+      document.getElementById('btn-close-presentacion-abuela')?.addEventListener('click', closePresentacionAbuelaModal);
+      document.getElementById('btn-pres-prev')?.addEventListener('click', () => { presSlideIndex--; renderPresentacionSlide(); });
+      document.getElementById('btn-pres-next')?.addEventListener('click', () => { presSlideIndex++; renderPresentacionSlide(); });
+      document.getElementById('btn-pres-font-down')?.addEventListener('click', () => { presFontScale = Math.max(0, presFontScale - 1); renderPresentacionSlide(); });
+      document.getElementById('btn-pres-font-up')?.addEventListener('click', () => { presFontScale = Math.min(2, presFontScale + 1); renderPresentacionSlide(); });
+      document.getElementById('btn-pres-fullscreen')?.addEventListener('click', () => {
+        const el = document.getElementById('modal-presentacion-abuela');
+        if (!el) return;
+        if (!document.fullscreenElement) {
+          el.requestFullscreen?.().catch(() => {});
+        } else {
+          document.exitFullscreen?.().catch(() => {});
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        const modal = document.getElementById('modal-presentacion-abuela');
+        if (!modal || modal.classList.contains('hidden')) return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); presSlideIndex++; renderPresentacionSlide(); }
+        else if (e.key === 'ArrowLeft') { e.preventDefault(); presSlideIndex--; renderPresentacionSlide(); }
+        else if (e.key === 'Escape') { closePresentacionAbuelaModal(); }
+      });
+
+      document.getElementById('btn-close-modal-edit-mural')?.addEventListener('click', () => {
+        document.getElementById('modal-edit-mural-card')?.classList.add('hidden');
+      });
+      document.getElementById('btn-cancel-edit-mural')?.addEventListener('click', () => {
+        document.getElementById('modal-edit-mural-card')?.classList.add('hidden');
+      });
+      document.getElementById('form-edit-mural-card')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const cid = document.getElementById('edit-mural-card-id')?.value;
+        const card = (appState.mural_abuela || []).find(c => c.id === cid);
+        if (!card) return;
+        card.emisor = (document.getElementById('edit-mural-card-emisor')?.value || '').trim();
+        card.emisor_rol = (document.getElementById('edit-mural-card-rol')?.value || '').trim();
+        card.mensaje = (document.getElementById('edit-mural-card-mensaje')?.value || '').trim();
+        saveLocalState();
+        autoSyncRecord('tarjetas_homenaje', card);
+        renderMuralAbuela();
+        renderGuestMuralPreview();
+        document.getElementById('modal-edit-mural-card')?.classList.add('hidden');
+        showToast("Dedicatoria actualizada y sincronizada.");
       });
 
       document.getElementById('btn-open-discurso-abuela-admin')?.addEventListener('click', openDiscursoAbuelaModal);
